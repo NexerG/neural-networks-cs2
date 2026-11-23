@@ -1,0 +1,35 @@
+{
+ "channels": [
+  "d_yaw",
+  "d_pitch",
+  "ang_speed",
+  "ang_accel",
+  "ang_jerk",
+  "xhair_err",
+  "d_xhair_err",
+  "firing",
+  "speed_2d"
+ ],
+ "mean": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "std": [
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ]
+}

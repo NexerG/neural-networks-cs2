@@ -1,0 +1,1 @@
+{"epoch": 1, "step": 159, "train_loss": 1.1212925940939464, "val_loss": 1.0240185260772705, "val_pr_auc": 0.48043294008467047, "val_roc_auc": 0.7802092760180994, "epoch_s": 5.6, "elapsed_s": 5.6, "stopped": null}

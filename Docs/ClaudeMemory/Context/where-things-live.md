@@ -1,0 +1,45 @@
+# Where things live
+
+| Concept | Module / path | Notes |
+|---|---|---|
+| Raw data (CSDS, 1,215 folders = 1,041 distinct matches, Dec 2023) | `Scraper/kaggle/50GigDataset/csds/YYYY/MM/DD/<match_id>/` | one Parquet file per table, no extension; `csds` file in each dir is gzipped JSON bookkeeping; duplicates share `header.match_date` |
+| Raw holdout (office, wingman) | `Scraper/kaggle/50GigDataset/holdout/` | not used |
+| Per-tick channel maths | `features/channels.py` | `CHANNELS`, `kill_channels`, `eye_positions`, `view_vectors` |
+| Kill-window extraction (50 GB pass) | `ingest/extract_windows.py` + `configs/extract.yaml` | resumable; log at `<out_dir>/extract.log` |
+| Window shards (current: 5 s + 1 s) | `Scraper/kaggle/50GigDataset/windows/kill_5s1s/<match_id>.parquet` | not in Git; `kill_v1` = old 3 s windows; `kill_5s1s_orphan_teleport_run` = unused |
+| Split manifest | `data/split_manifest.json` (built by `data/split.py`, deduplicated) | committed; built once |
+| Window loading, normalisation | `data/windows.py` | `load_split`, `fit_norm` |
+| CNN autoencoder | `models/cnn_ae.py` | `CnnAutoencoder` |
+| GRU autoencoder (forward-only) | `models/gru_ae.py` | `GruAutoencoder` |
+| Training loop, logging | `train/train_ae.py` | `python -m train.train_ae --config <yaml>`; `build_model` picks the model from `model.type` |
+| Run configs | `configs/cnn_ae.yaml` (30-min pilot), `configs/test1/*.yaml` (2 h variants), `configs/gru/gru_base.yaml` | |
+| Run outputs | `runs/<timestamp>_<config>/` | not in Git |
+| Run summary tables (report numbers) | `eval/summarise_run.py` | `python -m eval.summarise_run runs/<id> ...`; evaluates `best.pt` on val |
+| CS:GO labelled set (raw) | `Scraper/kaggle/cheaters/cheaters.npy`, `Scraper/kaggle/legit/legit.npy` | `(players, 30, 192, 5)`, 32 Hz |
+| CS:GO → 32 Hz Parquet | `ingest/convert_csgo.py` + `configs/convert_csgo.yaml` → `Scraper/kaggle/csgo_32hz8/csgo.parquet` | columns `player, label, engagement, x` (192 × 8); not in Git |
+| 32 Hz channel maths | `features/channels.py` | `CHANNELS_32HZ`, `channels_32hz`, `cs2_to_32hz`, `csgo_to_32hz` |
+| 32 Hz training | `configs/csgo/cnn_32hz.yaml` | `data.rate_32hz: true` downsamples CS2 at load |
+| CS:GO check | `eval/csgo_check.py` | `python -m eval.csgo_check runs/<id>`; writes `csgo_check.jsonl` |
+| CS2CD raw (795 matches) | `Scraper/kaggle/CS2CD/{with,no}_cheater_present/<N>.{parquet,json}` | demoparser2 ticks + events; not in Git |
+| CS2CD kill windows | `ingest/extract_cs2cd.py` + `configs/extract_cs2cd.yaml` → `Scraper/kaggle/CS2CD/windows/kill_5s1s/<w\|n><N>.parquet` | CSDS shard format + `cheater` column |
+| CS2CD check | `eval/cs2cd_check.py` | `python -m eval.cs2cd_check --windows <dir> runs/<id> ...`; writes `cs2cd_check.jsonl` |
+| CS2CD split manifest | `data/split_cs2cd.py` → `data/cs2cd_split_manifest.json` | committed; built once; match-disjoint, stratified by folder |
+| Supervised MIL CNN | `models/cnn_mil.py` (`CnnMil`), `train/train_mil.py`, `configs/mil/cnn_mil.yaml` | `python -m train.train_mil --config configs/mil/cnn_mil.yaml` |
+| MIL test evaluation | `eval/mil_eval.py` | `python -m eval.mil_eval runs/<mil id> --ae-run runs/<ae id>`; writes `test_eval.jsonl`, `test_attention.parquet` |
+| MIL yes/no cut-offs vs AE | `eval/mil_cutoffs.py` | `python -m eval.mil_cutoffs runs/<mil id> --ae-run runs/<ae id>`; lines fixed on val; writes `test_cutoffs.jsonl` |
+| Raw-input autoencoders | `configs/raw/*.yaml` (`data.raw: true`, 4 min) | norm_stats written as mean 0 / std 1 |
+| Combined training report | `reports/stage3/training_runs_report.md` | every run, grouped by training length |
+| Environment | `.venv` (Python 3.13), `requirements.txt` | torch from the cu128 index |
+
+## CSDS columns used
+| Table | Columns |
+|---|---|
+| `player_vector` | tick, player_id_fixed, x_pos, y_pos, z_pos, phi_ang, theta_ang, duck_amount |
+| `player_death` | round, tick, player_id_fixed (victim), attacker_id_fixed, player/attacker_team_code, weapon_name, is_headshot |
+| `weapon_fire` | tick, player_id_fixed |
+| `header` | map_name, tick_rate, t_/ct_starters_avg_rank, match_date (dedup key) |
+| `round_state` | tick, event_type (`round_start` = reset tick for the window cut) |
+
+- `player_id_fixed` = per-match slot 1..10, stable within a match, no identity across matches.
+- `theta_ang` = yaw (deg); `phi_ang` = 90 − pitch elevation (deg).
+- `player_vector` rows every tick while alive; within a round, missing ticks are mostly single; a `round` label can carry over past a respawn.

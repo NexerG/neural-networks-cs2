@@ -1,0 +1,10 @@
+01:12:27 run 20261123-011227_cnn_mil | {'config_path': 'configs\\raw\\cnn_mil.yaml', 'python': '3.13.3', 'torch': '2.11.0+cu128', 'cuda': '12.8', 'gpu': 'NVIDIA GeForce RTX 3080'} | seed 0
+01:12:31 data: train (60256, 384, 9) windows, 5074 bags (891 cheater) | val (13430, 384, 9) windows, 1084 bags (200 cheater) | pos_weight 4.695 | loaded in 0:00:04
+01:12:32 model: 129,538 parameters | {'width': 64, 'dilations': [1, 2, 4, 8, 16, 32], 'attn_dim': 64} | {'lr': 0.001, 'bags_per_batch': 32, 'time_budget_min': 4, 'patience_epochs': 25, 'log_every': 50}
+01:12:34 epoch 1 step 50/159 loss 1.1688 | 905 bags/s | 0:00:01/0:04:00 | gpu 2.76 GB
+01:12:35 epoch 1 step 100/159 loss 1.1333 | 1,079 bags/s | 0:00:03/0:04:00 | gpu 2.76 GB
+01:12:37 epoch 1 step 150/159 loss 1.0770 | 1,033 bags/s | 0:00:04/0:04:00 | gpu 2.76 GB
+01:12:38 epoch 1 done | train 1.1213 val 1.0240 | val PR-AUC 0.4804 ROC-AUC 0.7802 | 0:00:05 | 0:00:05/0:04:00
+01:12:39 epoch 2 step 50/159 loss 1.0440 | 1,115 bags/s | 0:00:07/0:04:00 | gpu 2.76 GB
+01:12:41 epoch 2 step 100/159 loss 1.0286 | 1,025 bags/s | 0:00:08/0:04:00 | gpu 2.76 GB
+01:12:42 epoch 2 step 150/159 loss 1.0739 | 1,069 bags/s | 0:00:10/0:04:00 | gpu 2.76 GB

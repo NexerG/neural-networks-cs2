@@ -1,0 +1,24 @@
+paths:
+  windows_dir: Scraper/kaggle/50GigDataset/windows/kill_5s1s
+  manifest: data/split_manifest.json
+  runs_dir: runs
+seed: 0
+model:
+  width: 128
+  latent: 16
+  dilations:
+  - 1
+  - 2
+  - 4
+  - 8
+train:
+  lr: 0.001
+  batch_size: 256
+  time_budget_min: 120
+  log_every: 200
+env:
+  config_path: configs\test1\width128.yaml
+  python: 3.13.3
+  torch: 2.11.0+cu128
+  cuda: '12.8'
+  gpu: NVIDIA GeForce RTX 3080

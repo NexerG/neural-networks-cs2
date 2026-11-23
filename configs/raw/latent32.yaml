@@ -1,0 +1,16 @@
+paths:
+  windows_dir: Scraper/kaggle/50GigDataset/windows/kill_5s1s
+  manifest: data/split_manifest.json
+  runs_dir: runs
+seed: 0
+model:
+  width: 64
+  latent: 32
+  dilations: [1, 2, 4, 8]
+train:
+  lr: 0.001
+  batch_size: 256
+  time_budget_min: 4
+  log_every: 200
+data:
+  raw: true

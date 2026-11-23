@@ -1,0 +1,38 @@
+# allowlist: everything at the root is ignored unless re-included below
+/*
+!/.gitignore
+!/CLAUDE.md
+!/CS2_anomaly_detection_Option6_proposal.pdf
+!/requirements.txt
+
+# documentation
+!/Docs/
+!/reports/
+
+# source code and configs
+!/configs/
+!/data/
+!/eval/
+!/features/
+!/ingest/
+!/models/
+!/train/
+
+# run results
+!/runs/
+/runs/*/*
+!/runs/*/config.yaml
+!/runs/*/metrics.jsonl
+!/runs/*/norm_stats.json
+!/runs/*/train.log
+!/runs/*/*_eval.jsonl
+!/runs/*/*_cutoffs.jsonl
+!/runs/*/cs2cd_check.jsonl
+
+# never committed
+__pycache__/
+*.pt
+*.parquet
+*.dem
+*.rar
+.env

@@ -1,0 +1,17 @@
+paths:
+  windows_dir: Scraper/kaggle/CS2CD/windows/kill_5s1s
+  manifest: data/cs2cd_split_manifest.json
+  runs_dir: runs
+seed: 0
+model:
+  width: 64
+  dilations: [1, 2, 4, 8, 16, 32]
+  attn_dim: 64
+train:
+  lr: 0.001
+  bags_per_batch: 32
+  time_budget_min: 4
+  patience_epochs: 25
+  log_every: 50
+data:
+  raw: true

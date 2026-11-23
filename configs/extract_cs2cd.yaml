@@ -1,0 +1,4 @@
+cs2cd_root: Scraper/kaggle/CS2CD
+out_dir: Scraper/kaggle/CS2CD/windows/kill_5s1s
+ticks_before: 320
+ticks_after: 64

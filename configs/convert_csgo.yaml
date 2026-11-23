@@ -1,0 +1,4 @@
+cheaters: Scraper/kaggle/cheaters/cheaters.npy
+legit: Scraper/kaggle/legit/legit.npy
+out: Scraper/kaggle/csgo_32hz8/csgo.parquet
+chunk_players: 1000

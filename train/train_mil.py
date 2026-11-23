@@ -1,0 +1,168 @@
+import argparse
+import json
+import logging
+import math
+import platform
+import time
+from datetime import datetime
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import torch
+import torch.nn.functional as F
+import yaml
+from sklearn.metrics import average_precision_score, roc_auc_score
+
+from data.windows import fit_norm
+from eval.cs2cd_check import load_shards
+from features.channels import CHANNELS
+from models.cnn_mil import CnnMil
+from train.train_ae import hms, seed_everything, setup_logging
+
+BAG_COLS = ["match_id", "attacker", "cheater", "kill_tick"]
+
+log = logging.getLogger("train")
+
+
+# Bags = (match, killer). Returns padded window indices (bags, max bag) with -1 padding, labels (bags,)
+# and one meta row per bag.
+def build_bags(meta: pd.DataFrame) -> tuple[torch.Tensor, torch.Tensor, pd.DataFrame]:
+    groups = meta.groupby(["match_id", "attacker"], sort=True).indices
+    keys = list(groups)
+    longest = max(len(v) for v in groups.values())
+    idx = torch.full((len(keys), longest), -1, dtype=torch.long)
+    for i, k in enumerate(keys):
+        idx[i, :len(groups[k])] = torch.from_numpy(groups[k])
+    labels = torch.tensor([meta["cheater"].iat[groups[k][0]] for k in keys], dtype=torch.float32)
+    return idx, labels, pd.DataFrame(keys, columns=["match_id", "attacker"])
+
+
+# One padded batch from windows x (n, window, channel) and bag rows idx (batch, max bag).
+def gather(x: torch.Tensor, idx: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    idx = idx[:, :int((idx >= 0).sum(dim=1).max())]
+    mask = idx >= 0
+    return x[idx.clamp(min=0)], mask  # (batch, bag, window, channel), (batch, bag)
+
+
+# Logits and attention for every bag, in order.
+@torch.no_grad()
+def bag_outputs(model: CnnMil, x: torch.Tensor, idx: torch.Tensor, batch: int) -> tuple[torch.Tensor, list]:
+    model.eval()
+    logits, attn = [], []
+    for i in range(0, len(idx), batch):
+        xb, mask = gather(x, idx[i:i + batch])
+        lb, ab = model(xb, mask)
+        logits.append(lb)
+        attn += [a[m].cpu() for a, m in zip(ab, mask)]
+    model.train()
+    return torch.cat(logits), attn
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", required=True)
+    cfg_path = Path(ap.parse_args().config)
+    cfg = yaml.safe_load(cfg_path.read_text())
+    paths, mcfg, tcfg = cfg["paths"], cfg["model"], cfg["train"]
+
+    run_dir = Path(paths["runs_dir"]) / f"{datetime.now():%Y%m%d-%H%M%S}_{cfg_path.stem}"
+    run_dir.mkdir(parents=True)
+    setup_logging(run_dir / "train.log")
+    seed_everything(cfg["seed"])
+    device = torch.device("cuda")
+    cfg["env"] = {"config_path": str(cfg_path), "python": platform.python_version(), "torch": str(torch.__version__),
+                  "cuda": torch.version.cuda, "gpu": torch.cuda.get_device_name(0)}
+    (run_dir / "config.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False))
+    log.info(f"run {run_dir.name} | {cfg['env']} | seed {cfg['seed']}")
+
+    # data, standardised with train-only statistics
+    t_load = time.monotonic()
+    splits = json.loads(Path(paths["manifest"]).read_text())["splits"]
+    windows_dir = Path(paths["windows_dir"])
+    x_train, meta_train = load_shards([windows_dir / f"{m}.parquet" for m in splits["train"]], BAG_COLS)
+    x_val, meta_val = load_shards([windows_dir / f"{m}.parquet" for m in splits["val"]], BAG_COLS)
+    mean, std = fit_norm(x_train)
+    if cfg.get("data", {}).get("raw", False):
+        mean, std = np.zeros_like(mean), np.ones_like(std)
+    (run_dir / "norm_stats.json").write_text(json.dumps(
+        {"channels": CHANNELS, "mean": mean.tolist(), "std": std.tolist()}, indent=1))
+    x_train = torch.from_numpy((x_train - mean) / std).to(device)  # (n, window, channel)
+    x_val = torch.from_numpy((x_val - mean) / std).to(device)
+    idx_train, y_train, _ = build_bags(meta_train)
+    idx_val, y_val, _ = build_bags(meta_val)
+    idx_train, y_train, idx_val, y_val = idx_train.to(device), y_train.to(device), idx_val.to(device), y_val.to(device)
+    pos_weight = (y_train == 0).sum() / y_train.sum()
+    log.info(f"data: train {tuple(x_train.shape)} windows, {len(y_train)} bags ({int(y_train.sum())} cheater) | "
+             f"val {tuple(x_val.shape)} windows, {len(y_val)} bags ({int(y_val.sum())} cheater) | "
+             f"pos_weight {pos_weight.item():.3f} | loaded in {hms(time.monotonic() - t_load)}")
+
+    model = CnnMil(len(CHANNELS), mcfg["width"], mcfg["dilations"], mcfg["attn_dim"]).to(device)
+    opt = torch.optim.Adam(model.parameters(), lr=tcfg["lr"])
+    log.info(f"model: {sum(p.numel() for p in model.parameters()):,} parameters | {mcfg} | {tcfg}")
+
+    bs, log_every = tcfg["bags_per_batch"], tcfg["log_every"]
+    budget = tcfg["time_budget_min"] * 60
+    patience = tcfg.get("patience_epochs")
+    steps_per_epoch = math.ceil(len(y_train) / bs)
+    gen = torch.Generator(device=device).manual_seed(cfg["seed"])
+    best, best_epoch, step, epoch, stopped = -1.0, 0, 0, 0, False
+    metrics = (run_dir / "metrics.jsonl").open("a")
+    t0 = time.monotonic()
+    while not stopped:
+        epoch += 1
+        t_epoch = t_log = time.monotonic()
+        perm = torch.randperm(len(y_train), device=device, generator=gen)
+        epoch_loss = torch.zeros((), device=device)
+        log_loss = torch.zeros((), device=device)
+        for b in range(steps_per_epoch):
+            rows = perm[b * bs:(b + 1) * bs]
+            xb, mask = gather(x_train, idx_train[rows])
+            logits, _ = model(xb, mask)
+            loss = F.binary_cross_entropy_with_logits(logits, y_train[rows], pos_weight=pos_weight)
+            opt.zero_grad(set_to_none=True)
+            loss.backward()
+            opt.step()
+            epoch_loss += loss.detach()
+            log_loss += loss.detach()
+            step += 1
+            if (b + 1) % log_every == 0:
+                dt = time.monotonic() - t_log
+                log.info(f"epoch {epoch} step {b + 1}/{steps_per_epoch} loss {log_loss.item() / log_every:.4f} | "
+                         f"{log_every * bs / dt:,.0f} bags/s | {hms(time.monotonic() - t0)}/{hms(budget)} | "
+                         f"gpu {torch.cuda.max_memory_allocated() / 2**30:.2f} GB")
+                log_loss.zero_()
+                t_log = time.monotonic()
+
+        # epoch end: validate, record, checkpoint; stop on budget or patience
+        val_logits, _ = bag_outputs(model, x_val, idx_val, bs)
+        val_loss = F.binary_cross_entropy_with_logits(val_logits, y_val, pos_weight=pos_weight).item()
+        yv, sv = y_val.cpu().numpy(), val_logits.cpu().numpy()
+        val_pr, val_roc = average_precision_score(yv, sv), roc_auc_score(yv, sv)
+        elapsed = time.monotonic() - t0
+        improved = val_pr > best
+        reason = ("time_budget" if elapsed >= budget else
+                  "no_improvement" if patience and not improved and epoch - best_epoch >= patience else None)
+        stopped = reason is not None
+        train_loss = epoch_loss.item() / (b + 1)
+        metrics.write(json.dumps({"epoch": epoch, "step": step, "train_loss": train_loss, "val_loss": val_loss,
+                                  "val_pr_auc": val_pr, "val_roc_auc": val_roc,
+                                  "epoch_s": round(time.monotonic() - t_epoch, 1), "elapsed_s": round(elapsed, 1),
+                                  "stopped": reason}) + "\n")
+        metrics.flush()
+        log.info(f"epoch {epoch} done | train {train_loss:.4f} val {val_loss:.4f} | val PR-AUC {val_pr:.4f} "
+                 f"ROC-AUC {val_roc:.4f} | {hms(time.monotonic() - t_epoch)} | {hms(elapsed)}/{hms(budget)}")
+        ckpt = {"model": model.state_dict(), "optimizer": opt.state_dict(), "epoch": epoch, "step": step,
+                "val_pr_auc": val_pr}
+        torch.save(ckpt, run_dir / "last.pt")
+        if improved:
+            best, best_epoch = val_pr, epoch
+            torch.save(ckpt, run_dir / "best.pt")
+
+    metrics.close()
+    log.info(f"stopped on {reason.replace('_', ' ')} after {epoch} epochs ({step} steps) | training time "
+             f"{hms(time.monotonic() - t0)} | best val PR-AUC {best:.4f} at epoch {best_epoch}")
+
+
+if __name__ == "__main__":
+    main()
