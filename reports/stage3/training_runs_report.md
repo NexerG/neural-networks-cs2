@@ -61,8 +61,8 @@ Full layer tables: `cs2cd_cnn_report.md`, section *Layers*.
 
 | Run | Model | Settings | Scaling | Params | Epochs | Best val MSE (epoch, time) | Final val MSE |
 |---|---|---|---|---|---|---|---|
-| `20261120-165434_cnn_ae` | Autoencoder | width 64, code 16, dilations [1, 2, 4, 8], lr 1e-3 | scaled | 202,009 | 399 | 0.0028 (251, 18:52) | 0.0038 |
-| `20261120-153127_cnn_ae` | Autoencoder, 3 s windows | not comparable: its split had duplicate matches across train / val / test | scaled | | 604 | invalid | invalid |
+| `cnn_ae` | Autoencoder | width 64, code 16, dilations [1, 2, 4, 8], lr 1e-3 | scaled | 202,009 | 399 | 0.0028 (251, 18:52) | 0.0038 |
+| `cnn_ae_3s` | Autoencoder, 3 s windows | not comparable: its split had duplicate matches across train / val / test | scaled | | 604 | invalid | invalid |
 
 - There is only one valid 30-minute run, so this group has no head-to-head. It showed the pipeline works and the model doesn't memorise its training matches: train and val error stay together.
 - Not scored on CS2CD.
@@ -75,19 +75,19 @@ The four autoencoder settings that detected cheaters best in the 2-hour group, r
 
 | Run | Width | Code size | Dilations | Learning rate | Params |
 |---|---|---|---|---|---|
-| `20261123-003102_dil_1_32` | 64 | 16 | [1, 2, 4, 8, 16, 32] | 1e-3 | 251,417 |
-| `20261123-003513_width32` | 32 | 16 | [1, 2, 4, 8] | 1e-3 | 51,865 |
-| `20261123-003922_base` | 64 | 16 | [1, 2, 4, 8] | 1e-3 | 202,009 |
-| `20261123-004334_latent32` | 64 | 32 | [1, 2, 4, 8] | 1e-3 | 204,073 |
+| `dil_1_32` | 64 | 16 | [1, 2, 4, 8, 16, 32] | 1e-3 | 251,417 |
+| `width32` | 32 | 16 | [1, 2, 4, 8] | 1e-3 | 51,865 |
+| `base` | 64 | 16 | [1, 2, 4, 8] | 1e-3 | 202,009 |
+| `latent32` | 64 | 32 | [1, 2, 4, 8] | 1e-3 | 204,073 |
 
 ### Rebuilding CSDS val
 
 | Run | Epochs in 4 min | Best val MSE, raw units (epoch) | Share of channel variation left, mean of 9 channels |
 |---|---|---|---|
-| `20261123-003102_dil_1_32` | 41 | 1.26772 (41) | 0.670 |
-| `20261123-003513_width32` | 99 | 0.87160 (97) | 0.611 |
-| `20261123-003922_base` | 53 | 0.91724 (53) | 0.621 |
-| `20261123-004334_latent32` | 53 | 0.92227 (51) | 0.628 |
+| `dil_1_32` | 41 | 1.26772 (41) | 0.670 |
+| `width32` | 99 | 0.87160 (97) | 0.611 |
+| `base` | 53 | 0.91724 (53) | 0.621 |
+| `latent32` | 53 | 0.92227 (51) | 0.628 |
 
 Share of each channel's variation left unexplained (1.0 = learned nothing):
 
@@ -138,7 +138,7 @@ Flagged = score above the 99th percentile of CSDS val players (1% of normal play
 
 ### Supervised CNN, 4 minutes, raw values
 
-Run `runs/20261123-005226_cnn_mil` (`configs/raw/cnn_mil.yaml`): same settings and seed as the 2-hour supervised CNN in 6b, unscaled inputs, 4-minute budget. 44 epochs; best val PR-AUC 0.6990 at epoch 18 (1:35). The rescaled supervised CNN reached its best (val 0.7179) at epoch 9 (1:21), inside the first 4 minutes of its 2-hour run, so its saved model is listed here too. The test split is the same 1,089 player-matches for every row.
+Run `cnn_mil` (`configs/raw/cnn_mil.yaml`): same settings and seed as the 2-hour supervised CNN in 6b, unscaled inputs, 4-minute budget. 44 epochs; best val PR-AUC 0.6990 at epoch 18 (1:35). The rescaled supervised CNN reached its best (val 0.7179) at epoch 9 (1:21), inside the first 4 minutes of its 2-hour run, so its saved model is listed here too. The test split is the same 1,089 player-matches for every row.
 
 | Model | Inputs | Matches | PR-AUC | PR-AUC 95% CI | ROC-AUC | Precision@50 | Precision@100 | Recall at 1% FPR |
 |---|---|---|---|---|---|---|---|---|
@@ -171,14 +171,14 @@ Configs `configs/test1/*.yaml`.
 
 | Run | Width | Code size | Dilations | Learning rate | Params | Epochs | Windows/s |
 |---|---|---|---|---|---|---|---|
-| `20261120-174513_base` | 64 | 16 | [1, 2, 4, 8] | 1e-3 | 202,009 | 1,629 | 21,386 |
-| `20261120-194845_width32` | 32 | 16 | [1, 2, 4, 8] | 1e-3 | 51,865 | 3,041 | 39,953 |
-| `20261121-134031_width128` | 128 | 16 | [1, 2, 4, 8] | 1e-3 | 797,209 | 606 | 7,898 |
-| `20261121-154536_latent8` | 64 | 8 | [1, 2, 4, 8] | 1e-3 | 200,977 | 1,580 | 20,996 |
-| `20261121-192648_latent32` | 64 | 32 | [1, 2, 4, 8] | 1e-3 | 204,073 | 1,572 | 20,575 |
-| `20261121-215530_dil_1_2` | 64 | 16 | [1, 2] | 1e-3 | 152,601 | 2,408 | 31,785 |
-| `20261122-095255_dil_1_32` | 64 | 16 | [1, 2, 4, 8, 16, 32] | 1e-3 | 251,417 | 1,237 | 16,203 |
-| `20261122-121755_lr3e-4` | 64 | 16 | [1, 2, 4, 8] | 3e-4 | 202,009 | 1,610 | 21,378 |
+| `base` | 64 | 16 | [1, 2, 4, 8] | 1e-3 | 202,009 | 1,629 | 21,386 |
+| `width32` | 32 | 16 | [1, 2, 4, 8] | 1e-3 | 51,865 | 3,041 | 39,953 |
+| `width128` | 128 | 16 | [1, 2, 4, 8] | 1e-3 | 797,209 | 606 | 7,898 |
+| `latent8` | 64 | 8 | [1, 2, 4, 8] | 1e-3 | 200,977 | 1,580 | 20,996 |
+| `latent32` | 64 | 32 | [1, 2, 4, 8] | 1e-3 | 204,073 | 1,572 | 20,575 |
+| `dil_1_2` | 64 | 16 | [1, 2] | 1e-3 | 152,601 | 2,408 | 31,785 |
+| `dil_1_32` | 64 | 16 | [1, 2, 4, 8, 16, 32] | 1e-3 | 251,417 | 1,237 | 16,203 |
+| `lr3e-4` | 64 | 16 | [1, 2, 4, 8] | 3e-4 | 202,009 | 1,610 | 21,378 |
 
 **Rebuilding CSDS val**, sorted best first:
 
@@ -213,7 +213,7 @@ Configs `configs/test1/*.yaml`.
 
 | Run | Settings | Scaling | Params | Epochs | Best epoch (time) | Best val PR-AUC |
 |---|---|---|---|---|---|---|
-| `20261122-210637_cnn_mil` | width 64, dilations [1, 2, 4, 8, 16, 32] (as `dil_1_32`), attention size 64, lr 1e-3, 32 bags per batch | scaled with CS2CD train | 129,538 | 1,277 | 9 (1.3 min) | 0.7179 |
+| `cnn_mil` | width 64, dilations [1, 2, 4, 8, 16, 32] (as `dil_1_32`), attention size 64, lr 1e-3, 32 bags per batch | scaled with CS2CD train | 129,538 | 1,277 | 9 (1.3 min) | 0.7179 |
 
 After epoch ~20 the model memorises its 5,074 training player-matches: train loss reaches 0 and val PR-AUC drops to ~0.55–0.59. The saved model is from epoch 9.
 

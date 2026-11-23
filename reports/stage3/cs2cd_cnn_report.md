@@ -82,17 +82,17 @@ From each run's `metrics.jsonl`; the best epoch matches the epoch stored in `bes
 
 | Run | Model | Best picked by | Best epoch | Minutes to best | Total epochs | Total minutes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `20261120-153127_cnn_ae` | Autoencoder, 30-min pilot | lowest val loss | 220 | 11.1 | 604 | 30.0 |
-| `20261120-165434_cnn_ae` | Autoencoder, 30-min pilot | lowest val loss | 251 | 18.9 | 399 | 30.0 |
-| `20261120-174513_base` | Autoencoder, test 1 | lowest val loss | 581 | 42.9 | 1,629 | 120.1 |
-| `20261120-194845_width32` | Autoencoder, test 1 | lowest val loss | 2,547 | 100.6 | 3,041 | 120.0 |
-| `20261121-134031_width128` | Autoencoder, test 1 | lowest val loss | 546 | 108.3 | 606 | 120.1 |
-| `20261121-154536_latent8` | Autoencoder, test 1 | lowest val loss | 1,217 | 92.4 | 1,580 | 120.0 |
-| `20261121-192648_latent32` | Autoencoder, test 1 | lowest val loss | 1,535 | 117.1 | 1,572 | 120.1 |
-| `20261121-215530_dil_1_2` | Autoencoder, test 1 | lowest val loss | 2,154 | 107.3 | 2,408 | 120.0 |
-| `20261122-095255_dil_1_32` | Autoencoder, test 1 | lowest val loss | 1,110 | 107.8 | 1,237 | 120.1 |
-| `20261122-121755_lr3e-4` | Autoencoder, test 1 | lowest val loss | 1,586 | 118.3 | 1,610 | 120.1 |
-| `20261122-210637_cnn_mil` | Supervised CNN | highest val PR-AUC | 9 | 1.3 | 1,277 | 120.1 |
+| `cnn_ae_3s` | Autoencoder, 30-min pilot | lowest val loss | 220 | 11.1 | 604 | 30.0 |
+| `cnn_ae` | Autoencoder, 30-min pilot | lowest val loss | 251 | 18.9 | 399 | 30.0 |
+| `base` | Autoencoder, test 1 | lowest val loss | 581 | 42.9 | 1,629 | 120.1 |
+| `width32` | Autoencoder, test 1 | lowest val loss | 2,547 | 100.6 | 3,041 | 120.0 |
+| `width128` | Autoencoder, test 1 | lowest val loss | 546 | 108.3 | 606 | 120.1 |
+| `latent8` | Autoencoder, test 1 | lowest val loss | 1,217 | 92.4 | 1,580 | 120.0 |
+| `latent32` | Autoencoder, test 1 | lowest val loss | 1,535 | 117.1 | 1,572 | 120.1 |
+| `dil_1_2` | Autoencoder, test 1 | lowest val loss | 2,154 | 107.3 | 2,408 | 120.0 |
+| `dil_1_32` | Autoencoder, test 1 | lowest val loss | 1,110 | 107.8 | 1,237 | 120.1 |
+| `lr3e-4` | Autoencoder, test 1 | lowest val loss | 1,586 | 118.3 | 1,610 | 120.1 |
+| `cnn_mil` | Supervised CNN | highest val PR-AUC | 9 | 1.3 | 1,277 | 120.1 |
 
 - 6 of 8 test-1 autoencoders reached their best after 90+ minutes; they were still improving when the 2 h budget ended.
 - The supervised CNN peaked at 1.3 minutes: it is limited by its 5,074 labelled bags, not by training time.
@@ -114,7 +114,7 @@ From each run's `metrics.jsonl`; the best epoch matches the epoch stored in `bes
 
 - **Random guessing** = the score from flagging players at random.
 - **Supervised CNN** = `cnn_mil`, this run.
-- **Autoencoder** = `ae_dil_1_32`, the best test-1 autoencoder (`runs/20261122-095255_dil_1_32`), never shown a cheater label; score = how badly it rebuilds the player's windows.
+- **Autoencoder** = `ae_dil_1_32`, the best test-1 autoencoder (`dil_1_32`), never shown a cheater label; score = how badly it rebuilds the player's windows.
 - **Simple baseline** = `logreg`, logistic regression on 18 numbers per player-match: the mean and spread of each of the 9 channels.
 - **Hand-checked only** = the 47 test matches where every player was reviewed by hand. **All** = all 119 test matches, unreviewed players counted as legit.
 

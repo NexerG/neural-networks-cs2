@@ -30,7 +30,7 @@ It says **nothing about detecting cheaters**: the dataset has no labels (see [Wh
 
 | Run | Epochs | Steps | Training time | Best val MSE (epoch) | Final train MSE | Final val MSE |
 |---|---|---|---|---|---|---|
-| `20261120-165434_cnn_ae` | 399 (the last 44% complete) | 134,673 | 30:00 | 0.0028 (251, at 18:52) | 0.0032 | 0.0038 |
+| `cnn_ae` | 399 (the last 44% complete) | 134,673 | 30:00 | 0.0028 (251, at 18:52) | 0.0032 | 0.0038 |
 
 - **Speed:** median 21,200 training windows/s (range 18,503–21,475). Each epoch took 4.5 s on average, including validation.
 - **Memory:** peak GPU memory 1.71 GB. Loading the data took 4 s.
@@ -98,7 +98,7 @@ It says **nothing about detecting cheaters**: the dataset has no labels (see [Wh
 
 ## Earlier run (not comparable)
 
-`runs/20261120-153127_cnn_ae` (3 s windows) used a split that contained duplicate matches across train, val and test. Its validation numbers are invalid. It only showed that the time budget and logging work: 604 epochs in 30:00 at about 37,000 windows/s.
+`cnn_ae_3s` (3 s windows) used a split that contained duplicate matches across train, val and test. Its validation numbers are invalid. It only showed that the time budget and logging work: 604 epochs in 30:00 at about 37,000 windows/s.
 
 ## Sources
 

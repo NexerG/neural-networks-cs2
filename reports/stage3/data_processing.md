@@ -144,7 +144,7 @@ Each channel is rescaled to mean 0 and standard deviation 1. The mean and standa
 ## 10. History and mistakes
 
 - **Window length:** the first version used 3 s windows (2.5 s before + 0.5 s after; `windows/kill_v1/`). They were replaced by 5 s + 1 s.
-- **Leaky first split:** the first split assigned folders, not distinct matches. 59 duplicate groups straddled the split: 30 val and 31 test matches had an identical copy in train. The first 30-minute training run (`runs/20261120-153127_cnn_ae`) used that split, so its validation numbers are **invalid**. Its timing is still valid.
+- **Leaky first split:** the first split assigned folders, not distinct matches. 59 duplicate groups straddled the split: 30 val and 31 test matches had an identical copy in train. The first 30-minute training run (`cnn_ae_3s`) used that split, so its validation numbers are **invalid**. Its timing is still valid.
 - **Orphaned shards:** a rolled-back change once left shards on disk made by code no longer in the repository (`windows/kill_5s1s_orphan_teleport_run/`, unused). The current shards were re-made from the current code.
 
 ## 11. Output format and how to reproduce
