@@ -1,6 +1,6 @@
 # All training runs: what they learned from, how they differ, what they gave
 
-**Status:** every run so far, 2026-11-20 to 2026-11-23 · **Seed:** 0 for all · **Hardware:** NVIDIA RTX 3080 (10 GB), Python 3.13.3, PyTorch 2.11.0 + CUDA 12.8 · **Commit:** none (the project isn't a git repository yet)
+**Status:** every run so far, 2026-11-20 to 2026-11-25 · **Seed:** 0 for all · **Hardware:** NVIDIA RTX 3080 (10 GB), Python 3.13.3, PyTorch 2.11.0 + CUDA 12.8 · **Commit:** none (the project isn't a git repository yet)
 
 Runs are only compared with runs of the same length: 30 minutes with 30 minutes, 4 minutes with 4 minutes, 2 hours with 2 hours. No run is a reference that the others are measured against; every run is listed with its full settings. Config names such as `base` are just file names.
 
@@ -10,7 +10,7 @@ Runs are only compared with runs of the same length: 30 minutes with 30 minutes,
 |---|---|---|
 | What it is | CS2 matches from December 2023, 1,041 distinct matches after removing duplicates | CS2 matches from Hugging Face `CS2CD/CS2CD.Counter-Strike_2_Cheat_Detection`, 795 matches, 64 tick |
 | Labels | none | per player per match: listed as cheater or not. The 317 matches with a cheater were checked by hand; the 478 without were not |
-| Used by | all autoencoders (training and val) | the supervised CNN (training, val, test); the autoencoders are only scored on it, never trained on it |
+| Used by | all autoencoders (training and val); indirectly dil_1_32 fitted, whose encoder starts from dil_1_32 | the supervised CNN (training, val, test); the autoencoders are only scored on it, never trained on it |
 | Overlap | | none: 0 of 795 CS2CD matches share ≥ 80% of their kills with a CSDS match |
 | Split | by match, seed 0: train 679 matches / 86,481 windows, val 146 / 18,315, test not used | by match, seed 0, 70/15/15: train 555 matches / 5,074 player-matches (891 cheaters), val 119 / 1,084 (200), test 119 / 1,089 (188) |
 
@@ -213,9 +213,12 @@ Configs `configs/test1/*.yaml`.
 
 | Run | Settings | Scaling | Params | Epochs | Best epoch (time) | Best val PR-AUC |
 |---|---|---|---|---|---|---|
-| `cnn_mil` | width 64, dilations [1, 2, 4, 8, 16, 32] (as `dil_1_32`), attention size 64, lr 1e-3, 32 bags per batch | scaled with CS2CD train | 129,538 | 1,277 | 9 (1.3 min) | 0.7179 |
+| Supervised CNN (`cnn_mil`) | width 64, dilations [1, 2, 4, 8, 16, 32] (as `dil_1_32`), attention size 64, lr 1e-3, 32 bags per batch | scaled with CS2CD train | 129,538 | 1,277 | 9 (1.3 min) | 0.7179 |
+| dil_1_32 fitted (`cnn_mil_ae_init`) | as Supervised CNN, but the encoder layers start from dil_1_32's trained encoder instead of random values; stops after 30 min without a better val PR-AUC | scaled with CSDS train (dil_1_32's) | 129,538 | 368 (stopped at 32 min) | 22 (2.0 min) | 0.7246 |
 
 After epoch ~20 the model memorises its 5,074 training player-matches: train loss reaches 0 and val PR-AUC drops to ~0.55–0.59. The saved model is from epoch 9.
+
+dil_1_32 fitted starts higher (val PR-AUC 0.690 after epoch 1, against 0.621 for the Supervised CNN) and also memorises its training set: train loss reaches 0 and val PR-AUC settles near 0.60. It stopped 30 min after its best epoch. The Supervised CNN never beat its epoch-9 value in 2 h, so the same 30-minute stop would have kept the same saved model.
 
 **Test split, same 1,089 player-matches for every model.** Two other scorers are included for comparison:
 - the best 2-hour autoencoder (`dil_1_32`);
@@ -224,24 +227,29 @@ After epoch ~20 the model memorises its 5,074 training player-matches: train los
 | Model | Matches | PR-AUC | PR-AUC 95% CI | ROC-AUC | Precision@50 | Precision@100 | Recall at 1% FPR |
 |---|---|---|---|---|---|---|---|
 | Random guessing | Hand-checked | 0.4653 | | 0.5000 | 0.4653 | 0.4653 | 0.0100 |
+| dil_1_32 fitted | Hand-checked | 0.8944 | 0.839–0.934 | 0.8888 | 1.00 | 0.96 | 0.3830 |
 | Supervised CNN | Hand-checked | 0.8363 | 0.763–0.894 | 0.8565 | 0.94 | 0.88 | 0.1596 |
 | Simple baseline | Hand-checked | 0.8293 | 0.757–0.893 | 0.8568 | 0.92 | 0.87 | 0.1755 |
-| Autoencoder `dil_1_32` | Hand-checked | 0.6768 | 0.594–0.758 | 0.6658 | 0.82 | 0.70 | 0.1436 |
+| dil_1_32 | Hand-checked | 0.6768 | 0.594–0.758 | 0.6658 | 0.82 | 0.70 | 0.1436 |
 | Random guessing | All | 0.1726 | | 0.5000 | 0.1726 | 0.1726 | 0.0100 |
+| dil_1_32 fitted | All | 0.6849 | 0.564–0.805 | 0.9045 | 0.78 | 0.78 | 0.1915 |
 | Supervised CNN | All | 0.6293 | 0.505–0.750 | 0.8917 | 0.72 | 0.71 | 0.0957 |
 | Simple baseline | All | 0.6356 | 0.513–0.749 | 0.8969 | 0.72 | 0.72 | 0.1223 |
-| Autoencoder `dil_1_32` | All | 0.2991 | 0.209–0.412 | 0.6222 | 0.50 | 0.40 | 0.0479 |
+| dil_1_32 | All | 0.2991 | 0.209–0.412 | 0.6222 | 0.50 | 0.40 | 0.0479 |
 
-**Yes / no answers on the test split** (all 119 matches: 188 cheaters, 901 legit). Each line was fixed on val before test was scored. The 50% rule uses the CNN's own 50% line; the autoencoder gets the line that flags the same share of val legit players (11.8%).
+**Yes / no answers on the test split** (all 119 matches: 188 cheaters, 901 legit). Each line was fixed on val before test was scored. The 50% rule uses each CNN's own 50% line, which flags 11.9% of val legit players for the Supervised CNN and 7.7% for dil_1_32 fitted; dil_1_32 gets the line that flags the same share as the Supervised CNN (11.8%).
 
-| Cut-off rule | Model | Cheaters caught | Legit wrongly accused | Real cheaters among "yes" |
-|---|---|---|---|---|
-| 1% false alarms | Supervised CNN | 36/188 (19.1%) | 14/901 (1.6%) | 72.0% |
-| 1% false alarms | Autoencoder `dil_1_32` | 5/188 (2.7%) | 5/901 (0.6%) | 50.0% |
-| 5% false alarms | Supervised CNN | 106/188 (56.4%) | 50/901 (5.5%) | 67.9% |
-| 5% false alarms | Autoencoder `dil_1_32` | 29/188 (15.4%) | 37/901 (4.1%) | 43.9% |
-| CNN 50% line | Supervised CNN | 150/188 (79.8%) | 105/901 (11.7%) | 58.8% |
-| CNN 50% line | Autoencoder `dil_1_32` | 53/188 (28.2%) | 102/901 (11.3%) | 34.2% |
+| Cut-off rule | Model | Cheaters caught | Cheaters missed | Legit wrongly accused | Real cheaters among "yes" |
+|---|---|---|---|---|---|
+| 1% false alarms | Supervised CNN | 36/188 (19.1%) | 152 | 14/901 (1.6%) | 72.0% |
+| 1% false alarms | dil_1_32 | 5/188 (2.7%) | 183 | 5/901 (0.6%) | 50.0% |
+| 1% false alarms | dil_1_32 fitted | 31/188 (16.5%) | 157 | 9/901 (1.0%) | 77.5% |
+| 5% false alarms | Supervised CNN | 106/188 (56.4%) | 82 | 50/901 (5.5%) | 67.9% |
+| 5% false alarms | dil_1_32 | 29/188 (15.4%) | 159 | 37/901 (4.1%) | 43.9% |
+| 5% false alarms | dil_1_32 fitted | 123/188 (65.4%) | 65 | 43/901 (4.8%) | 74.1% |
+| CNN 50% line | Supervised CNN | 150/188 (79.8%) | 38 | 105/901 (11.7%) | 58.8% |
+| CNN 50% line | dil_1_32 | 53/188 (28.2%) | 135 | 102/901 (11.3%) | 34.2% |
+| CNN 50% line | dil_1_32 fitted | 139/188 (73.9%) | 49 | 78/901 (8.7%) | 64.1% |
 
 ### What the 2-hour group shows
 
@@ -249,8 +257,9 @@ After epoch ~20 the model memorises its 5,074 training player-matches: train los
 - **Among autoencoders, the detection order is `dil_1_32`, `width32`, `base`, `latent32`, then a cluster of three at ~0.604, then `latent8`.** The top four are 0.65–0.68 hand-checked PR-AUC. Only one seed each, so close neighbours may swap on a rerun.
 - **Most autoencoders were still improving at 2 h.** 6 of 8 reached their best rebuild after 90+ minutes.
 - **Labels help far more than any autoencoder setting.** On the same test players, the supervised CNN catches 2.8–7.2× as many cheaters as `dil_1_32` at the same false-alarm rate (150 vs 53, 106 vs 29, 36 vs 5).
-- **The supervised CNN ties the simple baseline** on every measure. It has not yet shown that reading the aim over time adds anything beyond per-player averages.
-- **The supervised CNN is limited by data, not time.** It peaked at 1.3 minutes of the 2 h.
+- **The Supervised CNN ties the simple baseline** on every measure. It has not yet shown that reading the aim over time adds anything beyond per-player averages.
+- **The Supervised CNN is limited by data, not time.** It peaked at 1.3 minutes of the 2 h.
+- **dil_1_32 fitted ranks best on every measure in the ranking table, but its yes / no answers are mixed.** Hand-checked PR-AUC is 0.894, against 0.836 for the Supervised CNN and 0.829 for the simple baseline. The PR-AUC intervals still overlap and there is one seed, so this is not yet a clear win. Recall at 1% FPR draws its line on test itself. With the line fixed on val first, at 1% false alarms it catches fewer cheaters than the Supervised CNN (31 vs 36) and accuses fewer legit players (9 vs 14); at 5% it is better on both (123 vs 106 caught, 43 vs 50 accused).
 
 ## 7. Limits
 
@@ -271,3 +280,4 @@ After epoch ~20 the model memorises its 5,074 training player-matches: train los
 | Scaled, first 4 minutes | lowest `val_loss` with `elapsed_s` ≤ 240 in each 2-hour run's `metrics.jsonl` |
 | 2-hour autoencoders | `test1_report.md`, `cs2cd_check_report.md`, each run's `metrics.jsonl` and `cs2cd_check.jsonl` |
 | Supervised CNN | `runs/20261122-210637_cnn_mil/metrics.jsonl`, `test_eval.jsonl`, `test_cutoffs.jsonl`; `cs2cd_cnn_report.md` |
+| dil_1_32 fitted | `runs/20261125-163200_cnn_mil_ae_init/metrics.jsonl`, `test_eval.jsonl` (`python -m eval.mil_eval runs/20261125-163200_cnn_mil_ae_init --ae-run runs/20261122-095255_dil_1_32`), `test_cutoffs.jsonl` (`python -m eval.mil_cutoffs` with the same arguments) |

@@ -59,6 +59,15 @@ def bag_outputs(model: CnnMil, x: torch.Tensor, idx: torch.Tensor, batch: int) -
     return torch.cat(logits), attn
 
 
+# Copies an autoencoder run's encoder weights into model.encoder. Returns (copied, skipped) tensor counts.
+def load_ae_encoder(model: CnnMil, ae_dir: Path) -> tuple[int, int]:
+    enc = {k.removeprefix("encoder."): v for k, v in torch.load(ae_dir / "best.pt", map_location="cpu")["model"].items()
+           if k.startswith("encoder.")}
+    own = model.encoder.state_dict()
+    model.encoder.load_state_dict({k: v for k, v in enc.items() if k in own})
+    return len(own), len(enc) - len(own)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
@@ -85,6 +94,11 @@ def main() -> None:
     mean, std = fit_norm(x_train)
     if cfg.get("data", {}).get("raw", False):
         mean, std = np.zeros_like(mean), np.ones_like(std)
+    ae_dir = Path(paths["init_ae_run"]) if paths.get("init_ae_run") else None
+    if ae_dir:
+        ae_norm = json.loads((ae_dir / "norm_stats.json").read_text())
+        assert ae_norm["channels"] == CHANNELS
+        mean, std = np.array(ae_norm["mean"], dtype=np.float32), np.array(ae_norm["std"], dtype=np.float32)
     (run_dir / "norm_stats.json").write_text(json.dumps(
         {"channels": CHANNELS, "mean": mean.tolist(), "std": std.tolist()}, indent=1))
     x_train = torch.from_numpy((x_train - mean) / std).to(device)  # (n, window, channel)
@@ -98,15 +112,21 @@ def main() -> None:
              f"pos_weight {pos_weight.item():.3f} | loaded in {hms(time.monotonic() - t_load)}")
 
     model = CnnMil(len(CHANNELS), mcfg["width"], mcfg["dilations"], mcfg["attn_dim"]).to(device)
+    if ae_dir:
+        ae_mcfg = yaml.safe_load((ae_dir / "config.yaml").read_text())["model"]
+        assert (ae_mcfg["width"], ae_mcfg["dilations"]) == (mcfg["width"], mcfg["dilations"])
+        copied, skipped = load_ae_encoder(model, ae_dir)
+        log.info(f"encoder from {ae_dir}: {copied} tensors copied, {skipped} skipped | norm stats from {ae_dir}")
     opt = torch.optim.Adam(model.parameters(), lr=tcfg["lr"])
     log.info(f"model: {sum(p.numel() for p in model.parameters()):,} parameters | {mcfg} | {tcfg}")
 
     bs, log_every = tcfg["bags_per_batch"], tcfg["log_every"]
     budget = tcfg["time_budget_min"] * 60
     patience = tcfg.get("patience_epochs")
+    patience_s = tcfg.get("patience_min", 0) * 60
     steps_per_epoch = math.ceil(len(y_train) / bs)
     gen = torch.Generator(device=device).manual_seed(cfg["seed"])
-    best, best_epoch, step, epoch, stopped = -1.0, 0, 0, 0, False
+    best, best_epoch, best_t, step, epoch, stopped = -1.0, 0, 0.0, 0, 0, False
     metrics = (run_dir / "metrics.jsonl").open("a")
     t0 = time.monotonic()
     while not stopped:
@@ -142,7 +162,8 @@ def main() -> None:
         elapsed = time.monotonic() - t0
         improved = val_pr > best
         reason = ("time_budget" if elapsed >= budget else
-                  "no_improvement" if patience and not improved and epoch - best_epoch >= patience else None)
+                  "no_improvement" if not improved and (patience and epoch - best_epoch >= patience or
+                                                        patience_s and elapsed - best_t >= patience_s) else None)
         stopped = reason is not None
         train_loss = epoch_loss.item() / (b + 1)
         metrics.write(json.dumps({"epoch": epoch, "step": step, "train_loss": train_loss, "val_loss": val_loss,
@@ -156,7 +177,7 @@ def main() -> None:
                 "val_pr_auc": val_pr}
         torch.save(ckpt, run_dir / "last.pt")
         if improved:
-            best, best_epoch = val_pr, epoch
+            best, best_epoch, best_t = val_pr, epoch, elapsed
             torch.save(ckpt, run_dir / "best.pt")
 
     metrics.close()

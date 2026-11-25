@@ -13,7 +13,7 @@
 - Window encoder = `CnnAutoencoder`'s encoder layers without the latent 1×1 (input conv → dilated stack → 3 stride-2 convs), then mean over time → `width` vector per window.
 - Attention pooling: linear(width→attn_dim) → tanh → linear(→1), masked softmax over the bag. Weighted sum → linear → logit. Returns logits and per-window weights.
 - Settings from test-1 `dil_1_32` (best CS2CD detector among the autoencoders): width 64, dilations [1, 2, 4, 8, 16, 32], Adam lr 1e-3. New: attn_dim 64, 32 bags per batch (padded to the longest in the batch).
-- Rejected for now: starting from the `dil_1_32` autoencoder's encoder weights (would mix two questions).
+- Rejected for now: starting from the `dil_1_32` autoencoder's encoder weights (would mix two questions). Run 2026-11-25: `cnn-mil-ae-init.md`.
 
 ## Training (`train/train_mil.py`, `configs/mil/cnn_mil.yaml`)
 - BCE with logits, `pos_weight` = legit / cheater train bags (4,183 / 891 = 4.69). Focal loss not run.

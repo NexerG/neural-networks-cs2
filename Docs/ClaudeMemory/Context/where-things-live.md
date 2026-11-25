@@ -25,6 +25,7 @@
 | CS2CD check | `eval/cs2cd_check.py` | `python -m eval.cs2cd_check --windows <dir> runs/<id> ...`; writes `cs2cd_check.jsonl` |
 | CS2CD split manifest | `data/split_cs2cd.py` → `data/cs2cd_split_manifest.json` | committed; built once; match-disjoint, stratified by folder |
 | Supervised MIL CNN | `models/cnn_mil.py` (`CnnMil`), `train/train_mil.py`, `configs/mil/cnn_mil.yaml` | `python -m train.train_mil --config configs/mil/cnn_mil.yaml` |
+| Supervised MIL CNN from AE encoder | `configs/mil/cnn_mil_ae_init.yaml` | `paths.init_ae_run` copies the AE's encoder and norm stats (`load_ae_encoder`); `train.patience_min` = wall-clock early stop |
 | MIL test evaluation | `eval/mil_eval.py` | `python -m eval.mil_eval runs/<mil id> --ae-run runs/<ae id>`; writes `test_eval.jsonl`, `test_attention.parquet` |
 | MIL yes/no cut-offs vs AE | `eval/mil_cutoffs.py` | `python -m eval.mil_cutoffs runs/<mil id> --ae-run runs/<ae id>`; lines fixed on val; writes `test_cutoffs.jsonl` |
 | Raw-input autoencoders | `configs/raw/*.yaml` (`data.raw: true`, 4 min) | norm_stats written as mean 0 / std 1 |
