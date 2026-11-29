@@ -6,7 +6,12 @@
 
 ## Labels
 - `cheaters` list per JSON (`Player_N`), only in the 317 reviewed matches: 1,309 cheater player-matches, 1–10 per match (41% of players in those matches).
-- Reviewed by hand, conservative ("beyond reasonable doubt", unsure → not cheater). The 478 no-cheater matches are unreviewed (authors' 50-match sample: 97.2% of players clean).
+- Folder split = VAC ban seen on csstats.gg at scrape/download time (matches 2–32 days old): `with_cheater_present` = ≥ 1 VAC-banned player, `no_cheater_present` = none.
+- `with_cheater_present`: "manually labelled and verified" (card). Who labelled the 317 and by what rule: in neither source. 1,309 cheaters ≈ 4 per match, more than bans alone (inference).
+- `no_cheater_present`: not reviewed. Authors' sample of 50 no-ban matches, drawn from all 10,732 scraped (not the released 478): 14 of 500 players cheating "beyond a reasonable doubt" → "not cheater" precision 97.2%.
+- Authors' sample of 50 VAC-ban matches: ban as cheater label precision 92.6%, recall 24.7%; unbanned players 55.6% clean (trust-factor matchmaking). Authors recommend "unknown" for unbanned players in these matches; the card says these files were hand-labelled instead.
+- "Beyond a reasonable doubt" is stated only for the 100-match sample. An earlier version of this note said "unsure → not cheater": in neither source, removed 2026-11-29.
+- Sources: HF card README warning block; Loo & Lužkov, "Counter-Strike 2 Game data collection with cheat labelling" (ITU Copenhagen, linked from the card), §4.1.4, §4.2, §5.1.1 Table 3, §7.
 - `Player_N` is a per-match slot; no identity across matches.
 
 ## Conventions (measured on 20 cheater matches, 1,470 kills)

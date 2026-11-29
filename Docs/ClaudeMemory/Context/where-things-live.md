@@ -30,6 +30,7 @@
 | MIL yes/no cut-offs vs AE | `eval/mil_cutoffs.py` | `python -m eval.mil_cutoffs runs/<mil id> --ae-run runs/<ae id>`; lines fixed on val; writes `test_cutoffs.jsonl` |
 | Raw-input autoencoders | `configs/raw/*.yaml` (`data.raw: true`, 4 min) | norm_stats written as mean 0 / std 1 |
 | Combined training report | `reports/stage3/training_runs_report.md` | every run, grouped by training length |
+| P3 part 1 (data first look) | `reports/p3/p3_part1.ipynb` → `p3_part1.pdf` | `python -m nbconvert --to notebook --execute --inplace`; PDF = nbconvert HTML + print `<style>` before `</head>` (`@page` A4 landscape 10 mm; print: zoom 0.85, overflow visible, `pre-wrap` code, img max-height 180 mm) + Edge headless `--print-to-pdf` |
 | Environment | `.venv` (Python 3.13), `requirements.txt` | torch from the cu128 index |
 
 ## CSDS columns used

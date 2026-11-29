@@ -12,7 +12,7 @@ Test 1 measured how well each autoencoder rebuilds normal killer aim. This check
 |---|---|
 | Source | CS2CD (Hugging Face `CS2CD/CS2CD.Counter-Strike_2_Cheat_Detection`): 795 CS2 matches, 64 tick, parsed with demoparser2 |
 | Overlap with CSDS | none: 0 of 795 matches share ≥ 80% of their kills with any CSDS match |
-| Labels | per player per match. In the 317 matches with a cheater, every player was reviewed by hand (conservative: unsure → not cheater). The 478 matches without a cheater were not reviewed |
+| Labels | per player per match. In the 317 matches with a cheater, every player was reviewed by hand. The 478 matches without a cheater were not reviewed |
 | Windows | the same as CSDS: killer view, 5 s before + 1 s after the kill, `(384, 9)`, same channels and drop rules. Conventions in `docs/ClaudeMemory/Decisions/cs2cd-extraction.md` |
 | Extraction | 795 matches → 794 shards (1 has 9 players), 0 failed, **86,734 windows** (17,797 cheater, 68,937 legit). Drops: attacker_gap 3,842, world 3,243, teamkill 859, suicide 227, team_unknown 18, victim_unknown 9; restart_cut 25 |
 | Player-matches | 7,247 with ≥ 1 kill window. 1,279 cheaters (of the 1,309 listed, 30 have no kill window) |
