@@ -31,7 +31,7 @@
 | Raw-input autoencoders | `configs/raw/*.yaml` (`data.raw: true`, 4 min) | norm_stats written as mean 0 / std 1 |
 | Combined training report | `reports/stage3/training_runs_report.md` | every run, grouped by training length |
 | P3 part 2 (default-setting baselines) | `reports/p3/p3_part2.ipynb` → `p3_part2.pdf` | same execute and print steps as part 1; results only in the notebook, no `runs/` dir |
-| P3 part 1 (data first look) | `reports/p3/p3_part1.ipynb` → `p3_part1.pdf` | `python -m nbconvert --to notebook --execute --inplace`; PDF = nbconvert HTML + print `<style>` before `</head>` (`@page` A4 landscape 10 mm; print: zoom 0.85, overflow visible, `pre-wrap` code, img max-height 180 mm) + Edge headless `--print-to-pdf` |
+| P3 part 1 (data first look) | `reports/p3/p3_part1.ipynb` → `p3_part1.pdf` | `.venv` `python -m nbconvert --to notebook --execute --inplace`; PDF = nbconvert HTML + print `<style>` before `</head>` (`@page` A4 landscape 10 mm; print: body zoom 0.85, overflow visible on `.jp-Cell, .jp-OutputArea-output, .jp-RenderedHTMLCommon` only (on `*` Edge shrinks pages to ~2/3), `pre-wrap` on `pre`, img max-height 180 mm) + Edge headless `--no-pdf-header-footer --print-to-pdf` |
 | Environment | `.venv` (Python 3.13), `requirements.txt` | torch from the cu128 index |
 
 ## CSDS columns used
