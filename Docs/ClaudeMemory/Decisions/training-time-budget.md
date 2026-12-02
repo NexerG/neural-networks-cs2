@@ -5,8 +5,8 @@
 |---|---|---|---|
 | Pilot | baseline CNN AE, killer windows | 30 min | `configs/cnn_ae.yaml` |
 | Test 1 | CNN variables, one factor at a time from baseline (8 runs) | 120 min | `configs/test1/*.yaml` |
-| GRU | forward-only GRU autoencoder, killer windows; replaces test 3, runs before test 2 ([gru-autoencoder.md](gru-autoencoder.md)) | 120 min | `configs/gru/gru_base.yaml` |
-| Test 2 | victim-view windows | tbd | — |
+| GRU | forward-only GRU autoencoder, killer windows; replaces test 3 ([gru-autoencoder.md](gru-autoencoder.md)) | 120 min | `configs/gru/gru_base.yaml` |
+| Transformer | Transformer autoencoder, killer windows ([transformer.md](transformer.md)) | 120 min | `configs/transformer/tf_base.yaml` |
 | ~~Test 3~~ | ~~best test-1 performers, 240 min~~ - dropped 2026-11-22 for the GRU | — | — |
 
 Test 1 variants: base (width 64, latent 16, dilations [1,2,4,8], lr 1e-3); width 32/128; latent 8/32; dilations [1,2] / [1..32]; lr 3e-4.

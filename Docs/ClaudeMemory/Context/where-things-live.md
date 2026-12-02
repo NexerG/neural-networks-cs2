@@ -11,8 +11,9 @@
 | Window loading, normalisation | `data/windows.py` | `load_split`, `fit_norm` |
 | CNN autoencoder | `models/cnn_ae.py` | `CnnAutoencoder` |
 | GRU autoencoder (forward-only) | `models/gru_ae.py` | `GruAutoencoder` |
+| Transformer autoencoder | `models/tf_ae.py` | `TransformerAutoencoder`; `TickEncoder` shared with `TransformerMil` |
 | Training loop, logging | `train/train_ae.py` | `python -m train.train_ae --config <yaml>`; `build_model` picks the model from `model.type` |
-| Run configs | `configs/cnn_ae.yaml` (30-min pilot), `configs/test1/*.yaml` (2 h variants), `configs/gru/gru_base.yaml` | |
+| Run configs | `configs/cnn_ae.yaml` (30-min pilot), `configs/test1/*.yaml` (2 h variants), `configs/gru/gru_base.yaml`, `configs/transformer/tf_base.yaml` | |
 | Run outputs | `runs/<timestamp>_<config>/` | not in Git |
 | Run summary tables (report numbers) | `eval/summarise_run.py` | `python -m eval.summarise_run runs/<id> ...`; evaluates `best.pt` on val |
 | CS:GO labelled set (raw) | `Scraper/kaggle/cheaters/cheaters.npy`, `Scraper/kaggle/legit/legit.npy` | `(players, 30, 192, 5)`, 32 Hz |
@@ -26,10 +27,17 @@
 | CS2CD split manifest | `data/split_cs2cd.py` → `data/cs2cd_split_manifest.json` | committed; built once; match-disjoint, stratified by folder |
 | Supervised MIL CNN | `models/cnn_mil.py` (`CnnMil`), `train/train_mil.py`, `configs/mil/cnn_mil.yaml` | `python -m train.train_mil --config configs/mil/cnn_mil.yaml` |
 | Supervised MIL CNN from AE encoder | `configs/mil/cnn_mil_ae_init.yaml` | `paths.init_ae_run` copies the AE's encoder and norm stats (`load_ae_encoder`); `train.patience_min` = wall-clock early stop |
-| MIL test evaluation | `eval/mil_eval.py` | `python -m eval.mil_eval runs/<mil id> --ae-run runs/<ae id>`; writes `test_eval.jsonl`, `test_attention.parquet` |
-| MIL yes/no cut-offs vs AE | `eval/mil_cutoffs.py` | `python -m eval.mil_cutoffs runs/<mil id> --ae-run runs/<ae id>`; lines fixed on val; writes `test_cutoffs.jsonl` |
+| Supervised MIL GRU | `models/gru_mil.py` (`GruMil`), `configs/mil/gru_mil.yaml` | `train_mil.build_mil` picks it from `model.type: gru` |
+| Supervised MIL GRU from GRU AE encoder | `configs/mil/gru_mil_ae_init.yaml` | `load_ae_encoder` copies the GRU AE's `enc.*` |
+| Supervised MIL Transformer | `models/tf_mil.py` (`TransformerMil`), `configs/mil/tf_mil.yaml` | `train_mil.build_mil` picks it from `model.type: transformer` |
+| Supervised MIL Transformer from Transformer AE encoder | `configs/mil/tf_mil_ae_init.yaml` | `init_ae_run: runs/20261202-141830_tf_base`; `load_ae_encoder` copies `enc.*` |
+| MIL test evaluation | `eval/mil_eval.py` | `python -m eval.mil_eval runs/<mil id> --ae-run runs/<ae id>`; writes `test_eval.jsonl`, `test_attention.parquet`; score key `cnn_mil`, `gru_mil` or `tf_mil` |
+| MIL yes/no cut-offs vs AE | `eval/mil_cutoffs.py` | `python -m eval.mil_cutoffs runs/<mil id> --ae-run runs/<ae id>`; lines fixed on val; writes `test_cutoffs.jsonl`; CNN, GRU or Transformer runs (`build_mil`), key `cnn_mil` / `gru_mil` / `tf_mil` |
 | Raw-input autoencoders | `configs/raw/*.yaml` (`data.raw: true`, 4 min) | norm_stats written as mean 0 / std 1 |
 | Combined training report | `reports/stage3/training_runs_report.md` | every run, grouped by training length |
+| GRU report | `reports/stage3/gru_report.md` | GRU autoencoder, Supervised GRU, GRU fitted, with the CNN counterparts' rows |
+| Transformer report | `reports/stage3/transformer_report.md` | Transformer autoencoder, Supervised Transformer, Transformer fitted, against the best CNN and GRU of each kind |
+| P3 part 3 (EDA, lecture `Docs/P4.pdf`) | `reports/p3/p3_part3.ipynb` → `p3_part3.pdf` | same execute and print steps as part 1; train parts only; reads CS2CD event JSONs for raw rating and cheater lists |
 | P3 part 2 (default-setting baselines) | `reports/p3/p3_part2.ipynb` → `p3_part2.pdf` | same execute and print steps as part 1; results only in the notebook, no `runs/` dir |
 | P3 part 1 (data first look) | `reports/p3/p3_part1.ipynb` → `p3_part1.pdf` | `.venv` `python -m nbconvert --to notebook --execute --inplace`; PDF = nbconvert HTML + print `<style>` before `</head>` (`@page` A4 landscape 10 mm; print: body zoom 0.85, overflow visible on `.jp-Cell, .jp-OutputArea-output, .jp-RenderedHTMLCommon` only (on `*` Edge shrinks pages to ~2/3), `pre-wrap` on `pre`, img max-height 180 mm) + Edge headless `--no-pdf-header-footer --print-to-pdf` |
 | Environment | `.venv` (Python 3.13), `requirements.txt` | torch from the cu128 index |

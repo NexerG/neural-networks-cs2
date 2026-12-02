@@ -1,0 +1,612 @@
+18:47:35 run 20261201-184735_tf_mil | {'config_path': 'configs\\mil\\tf_mil.yaml', 'python': '3.13.3', 'torch': '2.11.0+cu128', 'cuda': '12.8', 'gpu': 'NVIDIA GeForce RTX 3080'} | seed 0
+18:47:38 data: train (60256, 384, 9) windows, 5074 bags (891 cheater) | val (13430, 384, 9) windows, 1084 bags (200 cheater) | pos_weight 4.695 | loaded in 0:00:03
+18:47:39 model: 105,026 parameters | {'type': 'transformer', 'd_model': 64, 'heads': 4, 'ff': 256, 'layers': 2, 'attn_dim': 64} | {'lr': 0.001, 'bags_per_batch': 32, 'time_budget_min': 120, 'patience_min': 30, 'log_every': 50}
+18:47:43 epoch 1 step 50/159 loss 0.9996 | 402 bags/s | 0:00:04/2:00:00 | gpu 2.54 GB
+18:47:47 epoch 1 step 100/159 loss 0.6573 | 416 bags/s | 0:00:07/2:00:00 | gpu 2.54 GB
+18:47:51 epoch 1 step 150/159 loss 0.6664 | 427 bags/s | 0:00:11/2:00:00 | gpu 2.54 GB
+18:47:52 epoch 1 done | train 0.7719 val 0.6819 | val PR-AUC 0.6943 ROC-AUC 0.8971 | 0:00:13 | 0:00:13/2:00:00
+18:47:56 epoch 2 step 50/159 loss 0.6640 | 420 bags/s | 0:00:17/2:00:00 | gpu 2.54 GB
+18:48:00 epoch 2 step 100/159 loss 0.6606 | 419 bags/s | 0:00:20/2:00:00 | gpu 2.54 GB
+18:48:04 epoch 2 step 150/159 loss 0.6689 | 423 bags/s | 0:00:24/2:00:00 | gpu 2.54 GB
+18:48:05 epoch 2 done | train 0.6615 val 0.7200 | val PR-AUC 0.6996 ROC-AUC 0.9017 | 0:00:13 | 0:00:26/2:00:00
+18:48:09 epoch 3 step 50/159 loss 0.6449 | 419 bags/s | 0:00:30/2:00:00 | gpu 2.54 GB
+18:48:13 epoch 3 step 100/159 loss 0.6443 | 416 bags/s | 0:00:34/2:00:00 | gpu 2.54 GB
+18:48:17 epoch 3 step 150/159 loss 0.6590 | 424 bags/s | 0:00:37/2:00:00 | gpu 2.54 GB
+18:48:19 epoch 3 done | train 0.6505 val 0.6634 | val PR-AUC 0.7132 ROC-AUC 0.9050 | 0:00:13 | 0:00:39/2:00:00
+18:48:22 epoch 4 step 50/159 loss 0.6078 | 418 bags/s | 0:00:43/2:00:00 | gpu 2.54 GB
+18:48:26 epoch 4 step 100/159 loss 0.6404 | 420 bags/s | 0:00:47/2:00:00 | gpu 2.60 GB
+18:48:30 epoch 4 step 150/159 loss 0.6378 | 418 bags/s | 0:00:51/2:00:00 | gpu 2.60 GB
+18:48:32 epoch 4 done | train 0.6324 val 0.7039 | val PR-AUC 0.7100 ROC-AUC 0.9058 | 0:00:13 | 0:00:52/2:00:00
+18:48:36 epoch 5 step 50/159 loss 0.6318 | 413 bags/s | 0:00:56/2:00:00 | gpu 2.60 GB
+18:48:40 epoch 5 step 100/159 loss 0.5880 | 410 bags/s | 0:01:00/2:00:00 | gpu 2.61 GB
+18:48:43 epoch 5 step 150/159 loss 0.6341 | 430 bags/s | 0:01:04/2:00:00 | gpu 2.61 GB
+18:48:45 epoch 5 done | train 0.6170 val 0.6420 | val PR-AUC 0.7243 ROC-AUC 0.9104 | 0:00:13 | 0:01:06/2:00:00
+18:48:49 epoch 6 step 50/159 loss 0.6093 | 417 bags/s | 0:01:09/2:00:00 | gpu 2.61 GB
+18:48:53 epoch 6 step 100/159 loss 0.5132 | 416 bags/s | 0:01:13/2:00:00 | gpu 2.61 GB
+18:48:57 epoch 6 step 150/159 loss 0.6870 | 422 bags/s | 0:01:17/2:00:00 | gpu 2.61 GB
+18:48:58 epoch 6 done | train 0.6143 val 0.7327 | val PR-AUC 0.7030 ROC-AUC 0.9018 | 0:00:13 | 0:01:19/2:00:00
+18:49:02 epoch 7 step 50/159 loss 0.5888 | 433 bags/s | 0:01:22/2:00:00 | gpu 2.61 GB
+18:49:06 epoch 7 step 100/159 loss 0.5962 | 430 bags/s | 0:01:26/2:00:00 | gpu 2.61 GB
+18:49:09 epoch 7 step 150/159 loss 0.5837 | 432 bags/s | 0:01:30/2:00:00 | gpu 2.61 GB
+18:49:11 epoch 7 done | train 0.5929 val 0.6310 | val PR-AUC 0.7273 ROC-AUC 0.9125 | 0:00:12 | 0:01:31/2:00:00
+18:49:15 epoch 8 step 50/159 loss 0.5572 | 429 bags/s | 0:01:35/2:00:00 | gpu 2.63 GB
+18:49:18 epoch 8 step 100/159 loss 0.5829 | 436 bags/s | 0:01:39/2:00:00 | gpu 2.63 GB
+18:49:22 epoch 8 step 150/159 loss 0.6093 | 432 bags/s | 0:01:43/2:00:00 | gpu 2.63 GB
+18:49:24 epoch 8 done | train 0.5869 val 0.6931 | val PR-AUC 0.7360 ROC-AUC 0.9155 | 0:00:12 | 0:01:44/2:00:00
+18:49:28 epoch 9 step 50/159 loss 0.6323 | 429 bags/s | 0:01:48/2:00:00 | gpu 2.63 GB
+18:49:31 epoch 9 step 100/159 loss 0.5787 | 434 bags/s | 0:01:52/2:00:00 | gpu 2.63 GB
+18:49:35 epoch 9 step 150/159 loss 0.4968 | 428 bags/s | 0:01:56/2:00:00 | gpu 2.63 GB
+18:49:36 epoch 9 done | train 0.5655 val 0.6879 | val PR-AUC 0.7180 ROC-AUC 0.9096 | 0:00:12 | 0:01:57/2:00:00
+18:49:40 epoch 10 step 50/159 loss 0.4845 | 434 bags/s | 0:02:01/2:00:00 | gpu 2.63 GB
+18:49:44 epoch 10 step 100/159 loss 0.5995 | 422 bags/s | 0:02:05/2:00:00 | gpu 2.66 GB
+18:49:48 epoch 10 step 150/159 loss 0.5280 | 438 bags/s | 0:02:08/2:00:00 | gpu 2.66 GB
+18:49:49 epoch 10 done | train 0.5474 val 0.6457 | val PR-AUC 0.7473 ROC-AUC 0.9092 | 0:00:12 | 0:02:10/2:00:00
+18:49:53 epoch 11 step 50/159 loss 0.5324 | 434 bags/s | 0:02:13/2:00:00 | gpu 2.66 GB
+18:49:57 epoch 11 step 100/159 loss 0.5519 | 421 bags/s | 0:02:17/2:00:00 | gpu 2.66 GB
+18:50:01 epoch 11 step 150/159 loss 0.5418 | 439 bags/s | 0:02:21/2:00:00 | gpu 2.66 GB
+18:50:02 epoch 11 done | train 0.5413 val 0.6668 | val PR-AUC 0.7519 ROC-AUC 0.9196 | 0:00:12 | 0:02:22/2:00:00
+18:50:06 epoch 12 step 50/159 loss 0.5455 | 426 bags/s | 0:02:26/2:00:00 | gpu 2.66 GB
+18:50:09 epoch 12 step 100/159 loss 0.5494 | 444 bags/s | 0:02:30/2:00:00 | gpu 2.66 GB
+18:50:13 epoch 12 step 150/159 loss 0.4809 | 428 bags/s | 0:02:34/2:00:00 | gpu 2.66 GB
+18:50:15 epoch 12 done | train 0.5191 val 0.6701 | val PR-AUC 0.7289 ROC-AUC 0.9134 | 0:00:12 | 0:02:35/2:00:00
+18:50:18 epoch 13 step 50/159 loss 0.4960 | 437 bags/s | 0:02:39/2:00:00 | gpu 2.66 GB
+18:50:22 epoch 13 step 100/159 loss 0.5014 | 426 bags/s | 0:02:43/2:00:00 | gpu 2.66 GB
+18:50:26 epoch 13 step 150/159 loss 0.5661 | 423 bags/s | 0:02:47/2:00:00 | gpu 2.66 GB
+18:50:28 epoch 13 done | train 0.5211 val 0.6460 | val PR-AUC 0.7196 ROC-AUC 0.9098 | 0:00:12 | 0:02:48/2:00:00
+18:50:31 epoch 14 step 50/159 loss 0.4486 | 434 bags/s | 0:02:52/2:00:00 | gpu 2.66 GB
+18:50:35 epoch 14 step 100/159 loss 0.5074 | 434 bags/s | 0:02:55/2:00:00 | gpu 2.80 GB
+18:50:39 epoch 14 step 150/159 loss 0.4974 | 427 bags/s | 0:02:59/2:00:00 | gpu 2.80 GB
+18:50:40 epoch 14 done | train 0.4897 val 0.6901 | val PR-AUC 0.7101 ROC-AUC 0.9088 | 0:00:12 | 0:03:01/2:00:00
+18:50:44 epoch 15 step 50/159 loss 0.4788 | 424 bags/s | 0:03:05/2:00:00 | gpu 2.80 GB
+18:50:48 epoch 15 step 100/159 loss 0.4925 | 438 bags/s | 0:03:08/2:00:00 | gpu 2.80 GB
+18:50:52 epoch 15 step 150/159 loss 0.4740 | 426 bags/s | 0:03:12/2:00:00 | gpu 2.80 GB
+18:50:53 epoch 15 done | train 0.4810 val 0.6429 | val PR-AUC 0.7240 ROC-AUC 0.9135 | 0:00:12 | 0:03:14/2:00:00
+18:50:57 epoch 16 step 50/159 loss 0.4459 | 430 bags/s | 0:03:17/2:00:00 | gpu 2.80 GB
+18:51:01 epoch 16 step 100/159 loss 0.4339 | 434 bags/s | 0:03:21/2:00:00 | gpu 2.80 GB
+18:51:04 epoch 16 step 150/159 loss 0.4837 | 428 bags/s | 0:03:25/2:00:00 | gpu 2.80 GB
+18:51:06 epoch 16 done | train 0.4523 val 0.6624 | val PR-AUC 0.7199 ROC-AUC 0.9123 | 0:00:12 | 0:03:26/2:00:00
+18:51:10 epoch 17 step 50/159 loss 0.4766 | 429 bags/s | 0:03:30/2:00:00 | gpu 2.80 GB
+18:51:13 epoch 17 step 100/159 loss 0.4671 | 432 bags/s | 0:03:34/2:00:00 | gpu 2.80 GB
+18:51:17 epoch 17 step 150/159 loss 0.4419 | 436 bags/s | 0:03:38/2:00:00 | gpu 2.80 GB
+18:51:19 epoch 17 done | train 0.4619 val 0.6696 | val PR-AUC 0.7039 ROC-AUC 0.9125 | 0:00:12 | 0:03:39/2:00:00
+18:51:23 epoch 18 step 50/159 loss 0.4478 | 435 bags/s | 0:03:43/2:00:00 | gpu 2.80 GB
+18:51:26 epoch 18 step 100/159 loss 0.4621 | 431 bags/s | 0:03:47/2:00:00 | gpu 2.80 GB
+18:51:30 epoch 18 step 150/159 loss 0.4501 | 427 bags/s | 0:03:51/2:00:00 | gpu 2.80 GB
+18:51:32 epoch 18 done | train 0.4469 val 0.7809 | val PR-AUC 0.6941 ROC-AUC 0.9025 | 0:00:12 | 0:03:52/2:00:00
+18:51:35 epoch 19 step 50/159 loss 0.3327 | 419 bags/s | 0:03:56/2:00:00 | gpu 2.80 GB
+18:51:39 epoch 19 step 100/159 loss 0.4658 | 434 bags/s | 0:04:00/2:00:00 | gpu 2.80 GB
+18:51:43 epoch 19 step 150/159 loss 0.4362 | 435 bags/s | 0:04:03/2:00:00 | gpu 2.80 GB
+18:51:45 epoch 19 done | train 0.4149 val 0.7176 | val PR-AUC 0.7365 ROC-AUC 0.9050 | 0:00:12 | 0:04:05/2:00:00
+18:51:48 epoch 20 step 50/159 loss 0.3939 | 433 bags/s | 0:04:09/2:00:00 | gpu 2.80 GB
+18:51:52 epoch 20 step 100/159 loss 0.3879 | 436 bags/s | 0:04:12/2:00:00 | gpu 2.80 GB
+18:51:56 epoch 20 step 150/159 loss 0.3934 | 424 bags/s | 0:04:16/2:00:00 | gpu 2.80 GB
+18:51:57 epoch 20 done | train 0.3954 val 0.7528 | val PR-AUC 0.6975 ROC-AUC 0.9065 | 0:00:12 | 0:04:18/2:00:00
+18:52:01 epoch 21 step 50/159 loss 0.4081 | 433 bags/s | 0:04:22/2:00:00 | gpu 2.80 GB
+18:52:05 epoch 21 step 100/159 loss 0.3807 | 434 bags/s | 0:04:25/2:00:00 | gpu 2.80 GB
+18:52:09 epoch 21 step 150/159 loss 0.4511 | 425 bags/s | 0:04:29/2:00:00 | gpu 2.80 GB
+18:52:10 epoch 21 done | train 0.4084 val 0.7415 | val PR-AUC 0.7379 ROC-AUC 0.9072 | 0:00:12 | 0:04:31/2:00:00
+18:52:14 epoch 22 step 50/159 loss 0.3611 | 429 bags/s | 0:04:35/2:00:00 | gpu 2.80 GB
+18:52:18 epoch 22 step 100/159 loss 0.3486 | 432 bags/s | 0:04:38/2:00:00 | gpu 2.80 GB
+18:52:22 epoch 22 step 150/159 loss 0.4178 | 433 bags/s | 0:04:42/2:00:00 | gpu 2.80 GB
+18:52:23 epoch 22 done | train 0.3793 val 0.8130 | val PR-AUC 0.6807 ROC-AUC 0.9069 | 0:00:12 | 0:04:44/2:00:00
+18:52:27 epoch 23 step 50/159 loss 0.3556 | 432 bags/s | 0:04:47/2:00:00 | gpu 2.80 GB
+18:52:31 epoch 23 step 100/159 loss 0.3219 | 436 bags/s | 0:04:51/2:00:00 | gpu 2.80 GB
+18:52:34 epoch 23 step 150/159 loss 0.3454 | 425 bags/s | 0:04:55/2:00:00 | gpu 2.80 GB
+18:52:36 epoch 23 done | train 0.3466 val 0.7958 | val PR-AUC 0.7108 ROC-AUC 0.9054 | 0:00:12 | 0:04:56/2:00:00
+18:52:40 epoch 24 step 50/159 loss 0.3157 | 426 bags/s | 0:05:00/2:00:00 | gpu 2.80 GB
+18:52:44 epoch 24 step 100/159 loss 0.3891 | 432 bags/s | 0:05:04/2:00:00 | gpu 2.80 GB
+18:52:47 epoch 24 step 150/159 loss 0.3544 | 436 bags/s | 0:05:08/2:00:00 | gpu 2.80 GB
+18:52:49 epoch 24 done | train 0.3515 val 0.7418 | val PR-AUC 0.6748 ROC-AUC 0.9020 | 0:00:12 | 0:05:09/2:00:00
+18:52:53 epoch 25 step 50/159 loss 0.2312 | 435 bags/s | 0:05:13/2:00:00 | gpu 2.80 GB
+18:52:56 epoch 25 step 100/159 loss 0.3531 | 429 bags/s | 0:05:17/2:00:00 | gpu 2.80 GB
+18:53:00 epoch 25 step 150/159 loss 0.3867 | 433 bags/s | 0:05:21/2:00:00 | gpu 2.80 GB
+18:53:02 epoch 25 done | train 0.3285 val 0.6736 | val PR-AUC 0.6902 ROC-AUC 0.9121 | 0:00:12 | 0:05:22/2:00:00
+18:53:05 epoch 26 step 50/159 loss 0.3111 | 427 bags/s | 0:05:26/2:00:00 | gpu 2.80 GB
+18:53:09 epoch 26 step 100/159 loss 0.3159 | 432 bags/s | 0:05:30/2:00:00 | gpu 2.80 GB
+18:53:13 epoch 26 step 150/159 loss 0.3530 | 434 bags/s | 0:05:33/2:00:00 | gpu 2.80 GB
+18:53:15 epoch 26 done | train 0.3307 val 0.7608 | val PR-AUC 0.6674 ROC-AUC 0.8986 | 0:00:12 | 0:05:35/2:00:00
+18:53:18 epoch 27 step 50/159 loss 0.3341 | 438 bags/s | 0:05:39/2:00:00 | gpu 2.80 GB
+18:53:22 epoch 27 step 100/159 loss 0.2828 | 429 bags/s | 0:05:43/2:00:00 | gpu 2.80 GB
+18:53:26 epoch 27 step 150/159 loss 0.2783 | 426 bags/s | 0:05:46/2:00:00 | gpu 2.80 GB
+18:53:27 epoch 27 done | train 0.2975 val 0.8954 | val PR-AUC 0.6783 ROC-AUC 0.8993 | 0:00:12 | 0:05:48/2:00:00
+18:53:31 epoch 28 step 50/159 loss 0.2844 | 429 bags/s | 0:05:52/2:00:00 | gpu 2.80 GB
+18:53:35 epoch 28 step 100/159 loss 0.2912 | 433 bags/s | 0:05:55/2:00:00 | gpu 2.80 GB
+18:53:39 epoch 28 step 150/159 loss 0.3389 | 434 bags/s | 0:05:59/2:00:00 | gpu 2.80 GB
+18:53:40 epoch 28 done | train 0.3038 val 0.9091 | val PR-AUC 0.6934 ROC-AUC 0.9021 | 0:00:12 | 0:06:01/2:00:00
+18:53:44 epoch 29 step 50/159 loss 0.1865 | 430 bags/s | 0:06:04/2:00:00 | gpu 2.80 GB
+18:53:48 epoch 29 step 100/159 loss 0.2895 | 433 bags/s | 0:06:08/2:00:00 | gpu 2.80 GB
+18:53:51 epoch 29 step 150/159 loss 0.2713 | 432 bags/s | 0:06:12/2:00:00 | gpu 2.80 GB
+18:53:53 epoch 29 done | train 0.2581 val 1.2284 | val PR-AUC 0.6981 ROC-AUC 0.9055 | 0:00:12 | 0:06:13/2:00:00
+18:53:57 epoch 30 step 50/159 loss 0.2578 | 439 bags/s | 0:06:17/2:00:00 | gpu 2.80 GB
+18:54:00 epoch 30 step 100/159 loss 0.2857 | 436 bags/s | 0:06:21/2:00:00 | gpu 2.80 GB
+18:54:04 epoch 30 step 150/159 loss 0.2764 | 416 bags/s | 0:06:25/2:00:00 | gpu 2.80 GB
+18:54:06 epoch 30 done | train 0.2753 val 0.9598 | val PR-AUC 0.7000 ROC-AUC 0.8922 | 0:00:12 | 0:06:26/2:00:00
+18:54:10 epoch 31 step 50/159 loss 0.3055 | 425 bags/s | 0:06:30/2:00:00 | gpu 2.80 GB
+18:54:14 epoch 31 step 100/159 loss 0.2688 | 423 bags/s | 0:06:34/2:00:00 | gpu 2.80 GB
+18:54:17 epoch 31 step 150/159 loss 0.2989 | 447 bags/s | 0:06:38/2:00:00 | gpu 2.80 GB
+18:54:19 epoch 31 done | train 0.2849 val 1.0196 | val PR-AUC 0.6636 ROC-AUC 0.8931 | 0:00:12 | 0:06:39/2:00:00
+18:54:23 epoch 32 step 50/159 loss 0.1976 | 427 bags/s | 0:06:43/2:00:00 | gpu 2.80 GB
+18:54:26 epoch 32 step 100/159 loss 0.1863 | 436 bags/s | 0:06:47/2:00:00 | gpu 2.80 GB
+18:54:30 epoch 32 step 150/159 loss 0.2377 | 428 bags/s | 0:06:51/2:00:00 | gpu 2.80 GB
+18:54:32 epoch 32 done | train 0.2099 val 0.9645 | val PR-AUC 0.6531 ROC-AUC 0.8990 | 0:00:12 | 0:06:52/2:00:00
+18:54:35 epoch 33 step 50/159 loss 0.1873 | 434 bags/s | 0:06:56/2:00:00 | gpu 2.80 GB
+18:54:39 epoch 33 step 100/159 loss 0.2249 | 432 bags/s | 0:06:59/2:00:00 | gpu 2.80 GB
+18:54:43 epoch 33 step 150/159 loss 0.2052 | 431 bags/s | 0:07:03/2:00:00 | gpu 2.80 GB
+18:54:44 epoch 33 done | train 0.2136 val 0.9229 | val PR-AUC 0.6048 ROC-AUC 0.8827 | 0:00:12 | 0:07:05/2:00:00
+18:54:48 epoch 34 step 50/159 loss 0.1925 | 431 bags/s | 0:07:09/2:00:00 | gpu 2.80 GB
+18:54:52 epoch 34 step 100/159 loss 0.2028 | 434 bags/s | 0:07:12/2:00:00 | gpu 2.80 GB
+18:54:56 epoch 34 step 150/159 loss 0.2391 | 428 bags/s | 0:07:16/2:00:00 | gpu 2.80 GB
+18:54:57 epoch 34 done | train 0.2085 val 1.1810 | val PR-AUC 0.6840 ROC-AUC 0.8939 | 0:00:12 | 0:07:18/2:00:00
+18:55:01 epoch 35 step 50/159 loss 0.1907 | 436 bags/s | 0:07:21/2:00:00 | gpu 2.80 GB
+18:55:05 epoch 35 step 100/159 loss 0.3085 | 425 bags/s | 0:07:25/2:00:00 | gpu 2.80 GB
+18:55:08 epoch 35 step 150/159 loss 0.2267 | 433 bags/s | 0:07:29/2:00:00 | gpu 2.80 GB
+18:55:10 epoch 35 done | train 0.2434 val 0.8444 | val PR-AUC 0.6702 ROC-AUC 0.9030 | 0:00:12 | 0:07:31/2:00:00
+18:55:14 epoch 36 step 50/159 loss 0.2261 | 442 bags/s | 0:07:34/2:00:00 | gpu 2.80 GB
+18:55:18 epoch 36 step 100/159 loss 0.2069 | 429 bags/s | 0:07:38/2:00:00 | gpu 2.80 GB
+18:55:21 epoch 36 step 150/159 loss 0.2556 | 424 bags/s | 0:07:42/2:00:00 | gpu 2.80 GB
+18:55:23 epoch 36 done | train 0.2304 val 0.8918 | val PR-AUC 0.6735 ROC-AUC 0.8925 | 0:00:12 | 0:07:43/2:00:00
+18:55:27 epoch 37 step 50/159 loss 0.1555 | 427 bags/s | 0:07:47/2:00:00 | gpu 2.80 GB
+18:55:30 epoch 37 step 100/159 loss 0.1562 | 431 bags/s | 0:07:51/2:00:00 | gpu 2.80 GB
+18:55:34 epoch 37 step 150/159 loss 0.1576 | 436 bags/s | 0:07:55/2:00:00 | gpu 2.80 GB
+18:55:36 epoch 37 done | train 0.1578 val 1.3247 | val PR-AUC 0.6539 ROC-AUC 0.8883 | 0:00:12 | 0:07:56/2:00:00
+18:55:39 epoch 38 step 50/159 loss 0.2259 | 436 bags/s | 0:08:00/2:00:00 | gpu 2.80 GB
+18:55:43 epoch 38 step 100/159 loss 0.3369 | 418 bags/s | 0:08:04/2:00:00 | gpu 2.80 GB
+18:55:47 epoch 38 step 150/159 loss 0.2966 | 446 bags/s | 0:08:07/2:00:00 | gpu 2.80 GB
+18:55:49 epoch 38 done | train 0.2862 val 0.9787 | val PR-AUC 0.6934 ROC-AUC 0.8970 | 0:00:12 | 0:08:09/2:00:00
+18:55:52 epoch 39 step 50/159 loss 0.2054 | 432 bags/s | 0:08:13/2:00:00 | gpu 2.80 GB
+18:55:56 epoch 39 step 100/159 loss 0.1842 | 428 bags/s | 0:08:17/2:00:00 | gpu 2.80 GB
+18:56:00 epoch 39 step 150/159 loss 0.1358 | 429 bags/s | 0:08:20/2:00:00 | gpu 2.80 GB
+18:56:01 epoch 39 done | train 0.1755 val 1.2506 | val PR-AUC 0.6466 ROC-AUC 0.8878 | 0:00:12 | 0:08:22/2:00:00
+18:56:05 epoch 40 step 50/159 loss 0.1362 | 436 bags/s | 0:08:26/2:00:00 | gpu 2.80 GB
+18:56:09 epoch 40 step 100/159 loss 0.1670 | 427 bags/s | 0:08:29/2:00:00 | gpu 2.80 GB
+18:56:13 epoch 40 step 150/159 loss 0.2636 | 428 bags/s | 0:08:33/2:00:00 | gpu 2.80 GB
+18:56:14 epoch 40 done | train 0.1904 val 1.1806 | val PR-AUC 0.6509 ROC-AUC 0.8831 | 0:00:12 | 0:08:35/2:00:00
+18:56:18 epoch 41 step 50/159 loss 0.1941 | 432 bags/s | 0:08:38/2:00:00 | gpu 2.80 GB
+18:56:22 epoch 41 step 100/159 loss 0.1146 | 433 bags/s | 0:08:42/2:00:00 | gpu 2.80 GB
+18:56:25 epoch 41 step 150/159 loss 0.1476 | 424 bags/s | 0:08:46/2:00:00 | gpu 2.80 GB
+18:56:27 epoch 41 done | train 0.1510 val 1.2954 | val PR-AUC 0.6399 ROC-AUC 0.8883 | 0:00:12 | 0:08:47/2:00:00
+18:56:31 epoch 42 step 50/159 loss 0.1687 | 423 bags/s | 0:08:51/2:00:00 | gpu 2.80 GB
+18:56:34 epoch 42 step 100/159 loss 0.1794 | 439 bags/s | 0:08:55/2:00:00 | gpu 2.80 GB
+18:56:38 epoch 42 step 150/159 loss 0.2141 | 424 bags/s | 0:08:59/2:00:00 | gpu 2.80 GB
+18:56:40 epoch 42 done | train 0.1931 val 1.3003 | val PR-AUC 0.6442 ROC-AUC 0.8884 | 0:00:12 | 0:09:00/2:00:00
+18:56:44 epoch 43 step 50/159 loss 0.2355 | 428 bags/s | 0:09:04/2:00:00 | gpu 2.80 GB
+18:56:47 epoch 43 step 100/159 loss 0.2364 | 432 bags/s | 0:09:08/2:00:00 | gpu 2.80 GB
+18:56:51 epoch 43 step 150/159 loss 0.1761 | 432 bags/s | 0:09:12/2:00:00 | gpu 2.80 GB
+18:56:53 epoch 43 done | train 0.2146 val 1.2770 | val PR-AUC 0.6860 ROC-AUC 0.8910 | 0:00:12 | 0:09:13/2:00:00
+18:56:56 epoch 44 step 50/159 loss 0.1538 | 430 bags/s | 0:09:17/2:00:00 | gpu 2.80 GB
+18:57:00 epoch 44 step 100/159 loss 0.2636 | 432 bags/s | 0:09:21/2:00:00 | gpu 2.80 GB
+18:57:04 epoch 44 step 150/159 loss 0.1851 | 433 bags/s | 0:09:24/2:00:00 | gpu 2.80 GB
+18:57:05 epoch 44 done | train 0.1990 val 1.1750 | val PR-AUC 0.6830 ROC-AUC 0.8924 | 0:00:12 | 0:09:26/2:00:00
+18:57:09 epoch 45 step 50/159 loss 0.1243 | 434 bags/s | 0:09:30/2:00:00 | gpu 2.80 GB
+18:57:13 epoch 45 step 100/159 loss 0.1797 | 431 bags/s | 0:09:33/2:00:00 | gpu 2.80 GB
+18:57:17 epoch 45 step 150/159 loss 0.1789 | 434 bags/s | 0:09:37/2:00:00 | gpu 2.80 GB
+18:57:18 epoch 45 done | train 0.1584 val 1.2963 | val PR-AUC 0.6602 ROC-AUC 0.8922 | 0:00:12 | 0:09:39/2:00:00
+18:57:22 epoch 46 step 50/159 loss 0.1205 | 443 bags/s | 0:09:42/2:00:00 | gpu 2.80 GB
+18:57:26 epoch 46 step 100/159 loss 0.1208 | 422 bags/s | 0:09:46/2:00:00 | gpu 2.80 GB
+18:57:29 epoch 46 step 150/159 loss 0.1297 | 428 bags/s | 0:09:50/2:00:00 | gpu 2.80 GB
+18:57:31 epoch 46 done | train 0.1222 val 1.5120 | val PR-AUC 0.6697 ROC-AUC 0.8876 | 0:00:12 | 0:09:51/2:00:00
+18:57:35 epoch 47 step 50/159 loss 0.0861 | 437 bags/s | 0:09:55/2:00:00 | gpu 2.80 GB
+18:57:38 epoch 47 step 100/159 loss 0.1090 | 428 bags/s | 0:09:59/2:00:00 | gpu 2.80 GB
+18:57:42 epoch 47 step 150/159 loss 0.1339 | 429 bags/s | 0:10:03/2:00:00 | gpu 2.80 GB
+18:57:44 epoch 47 done | train 0.1119 val 1.4370 | val PR-AUC 0.6498 ROC-AUC 0.8881 | 0:00:12 | 0:10:04/2:00:00
+18:57:48 epoch 48 step 50/159 loss 0.1428 | 430 bags/s | 0:10:08/2:00:00 | gpu 2.80 GB
+18:57:51 epoch 48 step 100/159 loss 0.1535 | 428 bags/s | 0:10:12/2:00:00 | gpu 2.80 GB
+18:57:55 epoch 48 step 150/159 loss 0.2429 | 433 bags/s | 0:10:16/2:00:00 | gpu 2.80 GB
+18:57:57 epoch 48 done | train 0.1951 val 1.1395 | val PR-AUC 0.6485 ROC-AUC 0.8888 | 0:00:12 | 0:10:17/2:00:00
+18:58:00 epoch 49 step 50/159 loss 0.2454 | 429 bags/s | 0:10:21/2:00:00 | gpu 2.80 GB
+18:58:04 epoch 49 step 100/159 loss 0.2272 | 418 bags/s | 0:10:25/2:00:00 | gpu 2.80 GB
+18:58:08 epoch 49 step 150/159 loss 0.1729 | 447 bags/s | 0:10:28/2:00:00 | gpu 2.80 GB
+18:58:09 epoch 49 done | train 0.2090 val 1.2794 | val PR-AUC 0.6768 ROC-AUC 0.8869 | 0:00:12 | 0:10:30/2:00:00
+18:58:13 epoch 50 step 50/159 loss 0.1106 | 432 bags/s | 0:10:34/2:00:00 | gpu 2.80 GB
+18:58:17 epoch 50 step 100/159 loss 0.0834 | 423 bags/s | 0:10:38/2:00:00 | gpu 2.80 GB
+18:58:21 epoch 50 step 150/159 loss 0.1376 | 432 bags/s | 0:10:41/2:00:00 | gpu 2.80 GB
+18:58:22 epoch 50 done | train 0.1101 val 1.5106 | val PR-AUC 0.6567 ROC-AUC 0.8844 | 0:00:12 | 0:10:43/2:00:00
+18:58:26 epoch 51 step 50/159 loss 0.1903 | 432 bags/s | 0:10:47/2:00:00 | gpu 2.80 GB
+18:58:30 epoch 51 step 100/159 loss 0.3834 | 432 bags/s | 0:10:50/2:00:00 | gpu 2.80 GB
+18:58:34 epoch 51 step 150/159 loss 0.2323 | 426 bags/s | 0:10:54/2:00:00 | gpu 2.80 GB
+18:58:35 epoch 51 done | train 0.2645 val 1.2655 | val PR-AUC 0.6857 ROC-AUC 0.8810 | 0:00:12 | 0:10:56/2:00:00
+18:58:39 epoch 52 step 50/159 loss 0.1693 | 433 bags/s | 0:10:59/2:00:00 | gpu 2.80 GB
+18:58:43 epoch 52 step 100/159 loss 0.1717 | 434 bags/s | 0:11:03/2:00:00 | gpu 2.80 GB
+18:58:46 epoch 52 step 150/159 loss 0.1843 | 427 bags/s | 0:11:07/2:00:00 | gpu 2.80 GB
+18:58:48 epoch 52 done | train 0.1745 val 1.2640 | val PR-AUC 0.6665 ROC-AUC 0.8905 | 0:00:12 | 0:11:08/2:00:00
+18:58:52 epoch 53 step 50/159 loss 0.1063 | 430 bags/s | 0:11:12/2:00:00 | gpu 2.80 GB
+18:58:56 epoch 53 step 100/159 loss 0.1314 | 430 bags/s | 0:11:16/2:00:00 | gpu 2.80 GB
+18:58:59 epoch 53 step 150/159 loss 0.1003 | 436 bags/s | 0:11:20/2:00:00 | gpu 2.80 GB
+18:59:01 epoch 53 done | train 0.1159 val 1.3812 | val PR-AUC 0.6911 ROC-AUC 0.8984 | 0:00:12 | 0:11:21/2:00:00
+18:59:04 epoch 54 step 50/159 loss 0.0851 | 438 bags/s | 0:11:25/2:00:00 | gpu 2.80 GB
+18:59:08 epoch 54 step 100/159 loss 0.2217 | 415 bags/s | 0:11:29/2:00:00 | gpu 2.80 GB
+18:59:12 epoch 54 step 150/159 loss 0.2338 | 439 bags/s | 0:11:33/2:00:00 | gpu 2.80 GB
+18:59:14 epoch 54 done | train 0.1819 val 1.4066 | val PR-AUC 0.6534 ROC-AUC 0.8852 | 0:00:12 | 0:11:34/2:00:00
+18:59:17 epoch 55 step 50/159 loss 0.1439 | 433 bags/s | 0:11:38/2:00:00 | gpu 2.80 GB
+18:59:21 epoch 55 step 100/159 loss 0.1315 | 425 bags/s | 0:11:42/2:00:00 | gpu 2.80 GB
+18:59:25 epoch 55 step 150/159 loss 0.1552 | 428 bags/s | 0:11:46/2:00:00 | gpu 2.80 GB
+18:59:26 epoch 55 done | train 0.1468 val 1.1898 | val PR-AUC 0.6391 ROC-AUC 0.8892 | 0:00:12 | 0:11:47/2:00:00
+18:59:30 epoch 56 step 50/159 loss 0.1530 | 444 bags/s | 0:11:51/2:00:00 | gpu 2.80 GB
+18:59:34 epoch 56 step 100/159 loss 0.1351 | 431 bags/s | 0:11:54/2:00:00 | gpu 2.80 GB
+18:59:38 epoch 56 step 150/159 loss 0.1552 | 420 bags/s | 0:11:58/2:00:00 | gpu 2.80 GB
+18:59:39 epoch 56 done | train 0.1481 val 1.6973 | val PR-AUC 0.6539 ROC-AUC 0.8811 | 0:00:12 | 0:12:00/2:00:00
+18:59:43 epoch 57 step 50/159 loss 0.0816 | 426 bags/s | 0:12:04/2:00:00 | gpu 2.80 GB
+18:59:47 epoch 57 step 100/159 loss 0.2609 | 437 bags/s | 0:12:07/2:00:00 | gpu 2.80 GB
+18:59:50 epoch 57 step 150/159 loss 0.2826 | 437 bags/s | 0:12:11/2:00:00 | gpu 2.80 GB
+18:59:52 epoch 57 done | train 0.2048 val 1.2724 | val PR-AUC 0.7049 ROC-AUC 0.8958 | 0:00:12 | 0:12:12/2:00:00
+18:59:56 epoch 58 step 50/159 loss 0.1377 | 422 bags/s | 0:12:16/2:00:00 | gpu 2.80 GB
+19:00:00 epoch 58 step 100/159 loss 0.1297 | 432 bags/s | 0:12:20/2:00:00 | gpu 2.80 GB
+19:00:03 epoch 58 step 150/159 loss 0.1822 | 440 bags/s | 0:12:24/2:00:00 | gpu 2.80 GB
+19:00:05 epoch 58 done | train 0.1545 val 1.3281 | val PR-AUC 0.6440 ROC-AUC 0.8690 | 0:00:12 | 0:12:25/2:00:00
+19:00:09 epoch 59 step 50/159 loss 0.1079 | 426 bags/s | 0:12:29/2:00:00 | gpu 2.80 GB
+19:00:12 epoch 59 step 100/159 loss 0.1350 | 428 bags/s | 0:12:33/2:00:00 | gpu 2.80 GB
+19:00:16 epoch 59 step 150/159 loss 0.1773 | 443 bags/s | 0:12:36/2:00:00 | gpu 2.80 GB
+19:00:17 epoch 59 done | train 0.1394 val 1.4518 | val PR-AUC 0.6623 ROC-AUC 0.8915 | 0:00:12 | 0:12:38/2:00:00
+19:00:21 epoch 60 step 50/159 loss 0.0969 | 427 bags/s | 0:12:42/2:00:00 | gpu 2.80 GB
+19:00:25 epoch 60 step 100/159 loss 0.1034 | 432 bags/s | 0:12:46/2:00:00 | gpu 2.80 GB
+19:00:29 epoch 60 step 150/159 loss 0.1050 | 437 bags/s | 0:12:49/2:00:00 | gpu 2.80 GB
+19:00:30 epoch 60 done | train 0.1043 val 1.4084 | val PR-AUC 0.6429 ROC-AUC 0.8824 | 0:00:12 | 0:12:51/2:00:00
+19:00:34 epoch 61 step 50/159 loss 0.0730 | 435 bags/s | 0:12:54/2:00:00 | gpu 2.80 GB
+19:00:38 epoch 61 step 100/159 loss 0.1522 | 430 bags/s | 0:12:58/2:00:00 | gpu 2.80 GB
+19:00:42 epoch 61 step 150/159 loss 0.1543 | 429 bags/s | 0:13:02/2:00:00 | gpu 2.80 GB
+19:00:43 epoch 61 done | train 0.1283 val 1.5995 | val PR-AUC 0.6743 ROC-AUC 0.8958 | 0:00:12 | 0:13:04/2:00:00
+19:00:47 epoch 62 step 50/159 loss 0.1162 | 437 bags/s | 0:13:07/2:00:00 | gpu 2.80 GB
+19:00:51 epoch 62 step 100/159 loss 0.0531 | 433 bags/s | 0:13:11/2:00:00 | gpu 2.80 GB
+19:00:54 epoch 62 step 150/159 loss 0.0615 | 426 bags/s | 0:13:15/2:00:00 | gpu 2.80 GB
+19:00:56 epoch 62 done | train 0.0749 val 1.5505 | val PR-AUC 0.6833 ROC-AUC 0.8952 | 0:00:12 | 0:13:16/2:00:00
+19:01:00 epoch 63 step 50/159 loss 0.0589 | 434 bags/s | 0:13:20/2:00:00 | gpu 2.80 GB
+19:01:03 epoch 63 step 100/159 loss 0.1059 | 431 bags/s | 0:13:24/2:00:00 | gpu 2.80 GB
+19:01:07 epoch 63 step 150/159 loss 0.3431 | 427 bags/s | 0:13:28/2:00:00 | gpu 2.80 GB
+19:01:09 epoch 63 done | train 0.1710 val 0.9446 | val PR-AUC 0.6932 ROC-AUC 0.8993 | 0:00:12 | 0:13:29/2:00:00
+19:01:12 epoch 64 step 50/159 loss 0.1836 | 435 bags/s | 0:13:33/2:00:00 | gpu 2.80 GB
+19:01:16 epoch 64 step 100/159 loss 0.1442 | 426 bags/s | 0:13:37/2:00:00 | gpu 2.80 GB
+19:01:20 epoch 64 step 150/159 loss 0.1223 | 434 bags/s | 0:13:40/2:00:00 | gpu 2.80 GB
+19:01:22 epoch 64 done | train 0.1479 val 1.2845 | val PR-AUC 0.6658 ROC-AUC 0.8923 | 0:00:12 | 0:13:42/2:00:00
+19:01:25 epoch 65 step 50/159 loss 0.0971 | 428 bags/s | 0:13:46/2:00:00 | gpu 2.80 GB
+19:01:29 epoch 65 step 100/159 loss 0.1623 | 439 bags/s | 0:13:49/2:00:00 | gpu 2.80 GB
+19:01:33 epoch 65 step 150/159 loss 0.1489 | 430 bags/s | 0:13:53/2:00:00 | gpu 2.80 GB
+19:01:34 epoch 65 done | train 0.1348 val 1.3556 | val PR-AUC 0.6497 ROC-AUC 0.8954 | 0:00:12 | 0:13:55/2:00:00
+19:01:38 epoch 66 step 50/159 loss 0.0993 | 428 bags/s | 0:13:59/2:00:00 | gpu 2.80 GB
+19:01:42 epoch 66 step 100/159 loss 0.1221 | 448 bags/s | 0:14:02/2:00:00 | gpu 2.80 GB
+19:01:45 epoch 66 step 150/159 loss 0.0746 | 426 bags/s | 0:14:06/2:00:00 | gpu 2.80 GB
+19:01:47 epoch 66 done | train 0.0995 val 1.5357 | val PR-AUC 0.6822 ROC-AUC 0.9030 | 0:00:12 | 0:14:07/2:00:00
+19:01:51 epoch 67 step 50/159 loss 0.0402 | 426 bags/s | 0:14:11/2:00:00 | gpu 2.80 GB
+19:01:55 epoch 67 step 100/159 loss 0.0347 | 434 bags/s | 0:14:15/2:00:00 | gpu 2.80 GB
+19:01:58 epoch 67 step 150/159 loss 0.0800 | 438 bags/s | 0:14:19/2:00:00 | gpu 2.80 GB
+19:02:00 epoch 67 done | train 0.0560 val 1.5290 | val PR-AUC 0.6612 ROC-AUC 0.8898 | 0:00:12 | 0:14:20/2:00:00
+19:02:03 epoch 68 step 50/159 loss 0.1213 | 440 bags/s | 0:14:24/2:00:00 | gpu 2.80 GB
+19:02:07 epoch 68 step 100/159 loss 0.1582 | 421 bags/s | 0:14:28/2:00:00 | gpu 2.80 GB
+19:02:11 epoch 68 step 150/159 loss 0.1262 | 440 bags/s | 0:14:31/2:00:00 | gpu 2.80 GB
+19:02:12 epoch 68 done | train 0.1320 val 1.4465 | val PR-AUC 0.6805 ROC-AUC 0.8994 | 0:00:12 | 0:14:33/2:00:00
+19:02:16 epoch 69 step 50/159 loss 0.0561 | 428 bags/s | 0:14:37/2:00:00 | gpu 2.80 GB
+19:02:20 epoch 69 step 100/159 loss 0.0497 | 437 bags/s | 0:14:40/2:00:00 | gpu 2.80 GB
+19:02:24 epoch 69 step 150/159 loss 0.1233 | 436 bags/s | 0:14:44/2:00:00 | gpu 2.80 GB
+19:02:25 epoch 69 done | train 0.0785 val 1.7123 | val PR-AUC 0.6647 ROC-AUC 0.8955 | 0:00:12 | 0:14:46/2:00:00
+19:02:29 epoch 70 step 50/159 loss 0.1047 | 431 bags/s | 0:14:49/2:00:00 | gpu 2.80 GB
+19:02:33 epoch 70 step 100/159 loss 0.0680 | 429 bags/s | 0:14:53/2:00:00 | gpu 2.80 GB
+19:02:37 epoch 70 step 150/159 loss 0.0723 | 432 bags/s | 0:14:57/2:00:00 | gpu 2.80 GB
+19:02:38 epoch 70 done | train 0.0809 val 1.7183 | val PR-AUC 0.6973 ROC-AUC 0.8912 | 0:00:12 | 0:14:59/2:00:00
+19:02:42 epoch 71 step 50/159 loss 0.0500 | 427 bags/s | 0:15:02/2:00:00 | gpu 2.80 GB
+19:02:46 epoch 71 step 100/159 loss 0.0959 | 428 bags/s | 0:15:06/2:00:00 | gpu 2.80 GB
+19:02:49 epoch 71 step 150/159 loss 0.0724 | 437 bags/s | 0:15:10/2:00:00 | gpu 2.80 GB
+19:02:51 epoch 71 done | train 0.0772 val 1.3720 | val PR-AUC 0.6324 ROC-AUC 0.8887 | 0:00:12 | 0:15:11/2:00:00
+19:02:55 epoch 72 step 50/159 loss 0.1155 | 428 bags/s | 0:15:15/2:00:00 | gpu 2.80 GB
+19:02:58 epoch 72 step 100/159 loss 0.1020 | 429 bags/s | 0:15:19/2:00:00 | gpu 2.80 GB
+19:03:02 epoch 72 step 150/159 loss 0.0971 | 435 bags/s | 0:15:23/2:00:00 | gpu 2.80 GB
+19:03:04 epoch 72 done | train 0.1051 val 1.5532 | val PR-AUC 0.6855 ROC-AUC 0.8969 | 0:00:12 | 0:15:24/2:00:00
+19:03:08 epoch 73 step 50/159 loss 0.0461 | 427 bags/s | 0:15:28/2:00:00 | gpu 2.80 GB
+19:03:11 epoch 73 step 100/159 loss 0.0429 | 431 bags/s | 0:15:32/2:00:00 | gpu 2.80 GB
+19:03:15 epoch 73 step 150/159 loss 0.0972 | 430 bags/s | 0:15:36/2:00:00 | gpu 2.80 GB
+19:03:17 epoch 73 done | train 0.0665 val 1.7860 | val PR-AUC 0.6406 ROC-AUC 0.8818 | 0:00:12 | 0:15:37/2:00:00
+19:03:20 epoch 74 step 50/159 loss 0.2097 | 422 bags/s | 0:15:41/2:00:00 | gpu 2.80 GB
+19:03:24 epoch 74 step 100/159 loss 0.1727 | 433 bags/s | 0:15:45/2:00:00 | gpu 2.80 GB
+19:03:28 epoch 74 step 150/159 loss 0.0647 | 433 bags/s | 0:15:48/2:00:00 | gpu 2.80 GB
+19:03:29 epoch 74 done | train 0.1469 val 1.3934 | val PR-AUC 0.6502 ROC-AUC 0.8887 | 0:00:12 | 0:15:50/2:00:00
+19:03:33 epoch 75 step 50/159 loss 0.0867 | 426 bags/s | 0:15:54/2:00:00 | gpu 2.80 GB
+19:03:37 epoch 75 step 100/159 loss 0.0817 | 431 bags/s | 0:15:57/2:00:00 | gpu 2.80 GB
+19:03:41 epoch 75 step 150/159 loss 0.0813 | 436 bags/s | 0:16:01/2:00:00 | gpu 2.80 GB
+19:03:42 epoch 75 done | train 0.0841 val 1.6204 | val PR-AUC 0.6723 ROC-AUC 0.8900 | 0:00:12 | 0:16:03/2:00:00
+19:03:46 epoch 76 step 50/159 loss 0.0615 | 433 bags/s | 0:16:07/2:00:00 | gpu 2.80 GB
+19:03:50 epoch 76 step 100/159 loss 0.0427 | 428 bags/s | 0:16:10/2:00:00 | gpu 2.80 GB
+19:03:54 epoch 76 step 150/159 loss 0.0272 | 429 bags/s | 0:16:14/2:00:00 | gpu 2.80 GB
+19:03:55 epoch 76 done | train 0.0434 val 2.1570 | val PR-AUC 0.7071 ROC-AUC 0.8934 | 0:00:12 | 0:16:16/2:00:00
+19:03:59 epoch 77 step 50/159 loss 0.0177 | 436 bags/s | 0:16:19/2:00:00 | gpu 2.80 GB
+19:04:03 epoch 77 step 100/159 loss 0.0214 | 432 bags/s | 0:16:23/2:00:00 | gpu 2.80 GB
+19:04:07 epoch 77 step 150/159 loss 0.0088 | 422 bags/s | 0:16:27/2:00:00 | gpu 2.80 GB
+19:04:08 epoch 77 done | train 0.0156 val 2.2911 | val PR-AUC 0.6926 ROC-AUC 0.8936 | 0:00:12 | 0:16:29/2:00:00
+19:04:12 epoch 78 step 50/159 loss 0.0032 | 426 bags/s | 0:16:32/2:00:00 | gpu 2.80 GB
+19:04:16 epoch 78 step 100/159 loss 0.0198 | 433 bags/s | 0:16:36/2:00:00 | gpu 2.80 GB
+19:04:19 epoch 78 step 150/159 loss 0.0311 | 432 bags/s | 0:16:40/2:00:00 | gpu 2.80 GB
+19:04:21 epoch 78 done | train 0.0191 val 2.0483 | val PR-AUC 0.6715 ROC-AUC 0.8956 | 0:00:12 | 0:16:41/2:00:00
+19:04:25 epoch 79 step 50/159 loss 0.1518 | 426 bags/s | 0:16:45/2:00:00 | gpu 2.80 GB
+19:04:28 epoch 79 step 100/159 loss 0.1916 | 435 bags/s | 0:16:49/2:00:00 | gpu 2.80 GB
+19:04:32 epoch 79 step 150/159 loss 0.1318 | 429 bags/s | 0:16:53/2:00:00 | gpu 2.80 GB
+19:04:34 epoch 79 done | train 0.1584 val 1.2747 | val PR-AUC 0.6678 ROC-AUC 0.8893 | 0:00:12 | 0:16:54/2:00:00
+19:04:38 epoch 80 step 50/159 loss 0.1084 | 435 bags/s | 0:16:58/2:00:00 | gpu 2.80 GB
+19:04:41 epoch 80 step 100/159 loss 0.0998 | 433 bags/s | 0:17:02/2:00:00 | gpu 2.80 GB
+19:04:45 epoch 80 step 150/159 loss 0.0927 | 426 bags/s | 0:17:06/2:00:00 | gpu 2.80 GB
+19:04:47 epoch 80 done | train 0.1017 val 1.6677 | val PR-AUC 0.6873 ROC-AUC 0.8924 | 0:00:12 | 0:17:07/2:00:00
+19:04:50 epoch 81 step 50/159 loss 0.0748 | 428 bags/s | 0:17:11/2:00:00 | gpu 2.80 GB
+19:04:54 epoch 81 step 100/159 loss 0.1541 | 435 bags/s | 0:17:15/2:00:00 | gpu 2.80 GB
+19:04:58 epoch 81 step 150/159 loss 0.0827 | 424 bags/s | 0:17:18/2:00:00 | gpu 2.80 GB
+19:04:59 epoch 81 done | train 0.1060 val 1.5892 | val PR-AUC 0.7260 ROC-AUC 0.8966 | 0:00:12 | 0:17:20/2:00:00
+19:05:03 epoch 82 step 50/159 loss 0.0532 | 429 bags/s | 0:17:24/2:00:00 | gpu 2.80 GB
+19:05:07 epoch 82 step 100/159 loss 0.0393 | 433 bags/s | 0:17:27/2:00:00 | gpu 2.80 GB
+19:05:11 epoch 82 step 150/159 loss 0.0576 | 425 bags/s | 0:17:31/2:00:00 | gpu 2.80 GB
+19:05:12 epoch 82 done | train 0.0517 val 1.7691 | val PR-AUC 0.6907 ROC-AUC 0.8959 | 0:00:12 | 0:17:33/2:00:00
+19:05:16 epoch 83 step 50/159 loss 0.0324 | 432 bags/s | 0:17:37/2:00:00 | gpu 2.80 GB
+19:05:20 epoch 83 step 100/159 loss 0.0586 | 430 bags/s | 0:17:40/2:00:00 | gpu 2.80 GB
+19:05:24 epoch 83 step 150/159 loss 0.1571 | 423 bags/s | 0:17:44/2:00:00 | gpu 2.80 GB
+19:05:25 epoch 83 done | train 0.0953 val 1.3178 | val PR-AUC 0.6756 ROC-AUC 0.8921 | 0:00:12 | 0:17:46/2:00:00
+19:05:29 epoch 84 step 50/159 loss 0.1331 | 428 bags/s | 0:17:49/2:00:00 | gpu 2.80 GB
+19:05:33 epoch 84 step 100/159 loss 0.1246 | 440 bags/s | 0:17:53/2:00:00 | gpu 2.80 GB
+19:05:36 epoch 84 step 150/159 loss 0.0942 | 428 bags/s | 0:17:57/2:00:00 | gpu 2.80 GB
+19:05:38 epoch 84 done | train 0.1164 val 1.5696 | val PR-AUC 0.6517 ROC-AUC 0.8965 | 0:00:12 | 0:17:58/2:00:00
+19:05:42 epoch 85 step 50/159 loss 0.0817 | 429 bags/s | 0:18:02/2:00:00 | gpu 2.80 GB
+19:05:46 epoch 85 step 100/159 loss 0.0459 | 432 bags/s | 0:18:06/2:00:00 | gpu 2.80 GB
+19:05:49 epoch 85 step 150/159 loss 0.0705 | 433 bags/s | 0:18:10/2:00:00 | gpu 2.80 GB
+19:05:51 epoch 85 done | train 0.0643 val 1.8841 | val PR-AUC 0.6719 ROC-AUC 0.8808 | 0:00:12 | 0:18:11/2:00:00
+19:05:55 epoch 86 step 50/159 loss 0.0587 | 427 bags/s | 0:18:15/2:00:00 | gpu 2.80 GB
+19:05:58 epoch 86 step 100/159 loss 0.0700 | 432 bags/s | 0:18:19/2:00:00 | gpu 2.80 GB
+19:06:02 epoch 86 step 150/159 loss 0.0899 | 430 bags/s | 0:18:23/2:00:00 | gpu 2.80 GB
+19:06:04 epoch 86 done | train 0.0781 val 1.9362 | val PR-AUC 0.6403 ROC-AUC 0.8690 | 0:00:12 | 0:18:24/2:00:00
+19:06:07 epoch 87 step 50/159 loss 0.0815 | 442 bags/s | 0:18:28/2:00:00 | gpu 2.80 GB
+19:06:11 epoch 87 step 100/159 loss 0.0921 | 436 bags/s | 0:18:31/2:00:00 | gpu 2.80 GB
+19:06:15 epoch 87 step 150/159 loss 0.1029 | 423 bags/s | 0:18:35/2:00:00 | gpu 2.80 GB
+19:06:16 epoch 87 done | train 0.0945 val 1.8671 | val PR-AUC 0.6336 ROC-AUC 0.8751 | 0:00:12 | 0:18:37/2:00:00
+19:06:20 epoch 88 step 50/159 loss 0.1225 | 441 bags/s | 0:18:40/2:00:00 | gpu 2.80 GB
+19:06:24 epoch 88 step 100/159 loss 0.1541 | 430 bags/s | 0:18:44/2:00:00 | gpu 2.80 GB
+19:06:28 epoch 88 step 150/159 loss 0.1073 | 425 bags/s | 0:18:48/2:00:00 | gpu 2.80 GB
+19:06:29 epoch 88 done | train 0.1314 val 1.2746 | val PR-AUC 0.6491 ROC-AUC 0.8856 | 0:00:12 | 0:18:50/2:00:00
+19:06:33 epoch 89 step 50/159 loss 0.0650 | 439 bags/s | 0:18:53/2:00:00 | gpu 2.80 GB
+19:06:37 epoch 89 step 100/159 loss 0.0629 | 432 bags/s | 0:18:57/2:00:00 | gpu 2.80 GB
+19:06:40 epoch 89 step 150/159 loss 0.0845 | 426 bags/s | 0:19:01/2:00:00 | gpu 2.80 GB
+19:06:42 epoch 89 done | train 0.0699 val 1.7023 | val PR-AUC 0.6565 ROC-AUC 0.8784 | 0:00:12 | 0:19:02/2:00:00
+19:06:46 epoch 90 step 50/159 loss 0.0874 | 428 bags/s | 0:19:06/2:00:00 | gpu 2.80 GB
+19:06:49 epoch 90 step 100/159 loss 0.0888 | 430 bags/s | 0:19:10/2:00:00 | gpu 2.80 GB
+19:06:53 epoch 90 step 150/159 loss 0.0705 | 440 bags/s | 0:19:14/2:00:00 | gpu 2.80 GB
+19:06:55 epoch 90 done | train 0.0816 val 1.5162 | val PR-AUC 0.6654 ROC-AUC 0.8853 | 0:00:12 | 0:19:15/2:00:00
+19:06:58 epoch 91 step 50/159 loss 0.0704 | 437 bags/s | 0:19:19/2:00:00 | gpu 2.80 GB
+19:07:02 epoch 91 step 100/159 loss 0.0551 | 434 bags/s | 0:19:23/2:00:00 | gpu 2.80 GB
+19:07:06 epoch 91 step 150/159 loss 0.0510 | 428 bags/s | 0:19:26/2:00:00 | gpu 2.80 GB
+19:07:07 epoch 91 done | train 0.0560 val 1.8647 | val PR-AUC 0.6684 ROC-AUC 0.8861 | 0:00:12 | 0:19:28/2:00:00
+19:07:11 epoch 92 step 50/159 loss 0.0168 | 424 bags/s | 0:19:32/2:00:00 | gpu 2.80 GB
+19:07:15 epoch 92 step 100/159 loss 0.0090 | 433 bags/s | 0:19:35/2:00:00 | gpu 2.80 GB
+19:07:19 epoch 92 step 150/159 loss 0.0100 | 442 bags/s | 0:19:39/2:00:00 | gpu 2.80 GB
+19:07:20 epoch 92 done | train 0.0117 val 2.1450 | val PR-AUC 0.6924 ROC-AUC 0.8943 | 0:00:12 | 0:19:41/2:00:00
+19:07:24 epoch 93 step 50/159 loss 0.0074 | 439 bags/s | 0:19:44/2:00:00 | gpu 2.80 GB
+19:07:28 epoch 93 step 100/159 loss 0.0148 | 430 bags/s | 0:19:48/2:00:00 | gpu 2.80 GB
+19:07:31 epoch 93 step 150/159 loss 0.0260 | 432 bags/s | 0:19:52/2:00:00 | gpu 2.80 GB
+19:07:33 epoch 93 done | train 0.0160 val 2.1455 | val PR-AUC 0.7073 ROC-AUC 0.8951 | 0:00:12 | 0:19:53/2:00:00
+19:07:37 epoch 94 step 50/159 loss 0.0097 | 429 bags/s | 0:19:57/2:00:00 | gpu 2.80 GB
+19:07:40 epoch 94 step 100/159 loss 0.0531 | 434 bags/s | 0:20:01/2:00:00 | gpu 2.80 GB
+19:07:44 epoch 94 step 150/159 loss 0.0457 | 439 bags/s | 0:20:05/2:00:00 | gpu 2.80 GB
+19:07:46 epoch 94 done | train 0.0385 val 2.2745 | val PR-AUC 0.6706 ROC-AUC 0.8893 | 0:00:12 | 0:20:06/2:00:00
+19:07:50 epoch 95 step 50/159 loss 0.0365 | 427 bags/s | 0:20:10/2:00:00 | gpu 2.81 GB
+19:07:53 epoch 95 step 100/159 loss 0.1306 | 436 bags/s | 0:20:14/2:00:00 | gpu 2.81 GB
+19:07:57 epoch 95 step 150/159 loss 0.0982 | 428 bags/s | 0:20:18/2:00:00 | gpu 2.81 GB
+19:07:58 epoch 95 done | train 0.0911 val 1.7946 | val PR-AUC 0.6637 ROC-AUC 0.8957 | 0:00:12 | 0:20:19/2:00:00
+19:08:02 epoch 96 step 50/159 loss 0.0669 | 418 bags/s | 0:20:23/2:00:00 | gpu 2.81 GB
+19:08:06 epoch 96 step 100/159 loss 0.0981 | 439 bags/s | 0:20:27/2:00:00 | gpu 2.81 GB
+19:08:10 epoch 96 step 150/159 loss 0.0921 | 434 bags/s | 0:20:30/2:00:00 | gpu 2.81 GB
+19:08:11 epoch 96 done | train 0.0869 val 2.0256 | val PR-AUC 0.6828 ROC-AUC 0.8822 | 0:00:12 | 0:20:32/2:00:00
+19:08:15 epoch 97 step 50/159 loss 0.0725 | 427 bags/s | 0:20:36/2:00:00 | gpu 2.81 GB
+19:08:19 epoch 97 step 100/159 loss 0.0425 | 429 bags/s | 0:20:39/2:00:00 | gpu 2.81 GB
+19:08:23 epoch 97 step 150/159 loss 0.0300 | 438 bags/s | 0:20:43/2:00:00 | gpu 2.81 GB
+19:08:24 epoch 97 done | train 0.0471 val 2.4287 | val PR-AUC 0.6731 ROC-AUC 0.8828 | 0:00:12 | 0:20:45/2:00:00
+19:08:28 epoch 98 step 50/159 loss 0.0601 | 435 bags/s | 0:20:48/2:00:00 | gpu 2.81 GB
+19:08:32 epoch 98 step 100/159 loss 0.1146 | 428 bags/s | 0:20:52/2:00:00 | gpu 2.81 GB
+19:08:35 epoch 98 step 150/159 loss 0.0826 | 430 bags/s | 0:20:56/2:00:00 | gpu 2.81 GB
+19:08:37 epoch 98 done | train 0.0885 val 1.7298 | val PR-AUC 0.6884 ROC-AUC 0.8893 | 0:00:12 | 0:20:57/2:00:00
+19:08:41 epoch 99 step 50/159 loss 0.1638 | 429 bags/s | 0:21:01/2:00:00 | gpu 2.81 GB
+19:08:44 epoch 99 step 100/159 loss 0.1383 | 437 bags/s | 0:21:05/2:00:00 | gpu 2.81 GB
+19:08:48 epoch 99 step 150/159 loss 0.0751 | 427 bags/s | 0:21:09/2:00:00 | gpu 2.81 GB
+19:08:50 epoch 99 done | train 0.1248 val 1.3627 | val PR-AUC 0.6373 ROC-AUC 0.8870 | 0:00:12 | 0:21:10/2:00:00
+19:08:53 epoch 100 step 50/159 loss 0.1598 | 445 bags/s | 0:21:14/2:00:00 | gpu 2.81 GB
+19:08:57 epoch 100 step 100/159 loss 0.0759 | 429 bags/s | 0:21:18/2:00:00 | gpu 2.81 GB
+19:09:01 epoch 100 step 150/159 loss 0.0784 | 422 bags/s | 0:21:21/2:00:00 | gpu 2.81 GB
+19:09:02 epoch 100 done | train 0.1025 val 1.8681 | val PR-AUC 0.7037 ROC-AUC 0.8921 | 0:00:12 | 0:21:23/2:00:00
+19:09:06 epoch 101 step 50/159 loss 0.0432 | 425 bags/s | 0:21:27/2:00:00 | gpu 2.81 GB
+19:09:10 epoch 101 step 100/159 loss 0.0827 | 434 bags/s | 0:21:31/2:00:00 | gpu 2.81 GB
+19:09:14 epoch 101 step 150/159 loss 0.1361 | 425 bags/s | 0:21:34/2:00:00 | gpu 2.81 GB
+19:09:15 epoch 101 done | train 0.0897 val 1.7706 | val PR-AUC 0.6870 ROC-AUC 0.8832 | 0:00:12 | 0:21:36/2:00:00
+19:09:19 epoch 102 step 50/159 loss 0.0678 | 429 bags/s | 0:21:40/2:00:00 | gpu 2.81 GB
+19:09:23 epoch 102 step 100/159 loss 0.0492 | 422 bags/s | 0:21:43/2:00:00 | gpu 2.81 GB
+19:09:27 epoch 102 step 150/159 loss 0.0479 | 412 bags/s | 0:21:47/2:00:00 | gpu 2.81 GB
+19:09:28 epoch 102 done | train 0.0533 val 1.8239 | val PR-AUC 0.6791 ROC-AUC 0.8836 | 0:00:13 | 0:21:49/2:00:00
+19:09:32 epoch 103 step 50/159 loss 0.0184 | 427 bags/s | 0:21:53/2:00:00 | gpu 2.81 GB
+19:09:36 epoch 103 step 100/159 loss 0.0198 | 428 bags/s | 0:21:56/2:00:00 | gpu 2.81 GB
+19:09:40 epoch 103 step 150/159 loss 0.0234 | 439 bags/s | 0:22:00/2:00:00 | gpu 2.81 GB
+19:09:41 epoch 103 done | train 0.0276 val 1.6575 | val PR-AUC 0.6664 ROC-AUC 0.8803 | 0:00:12 | 0:22:02/2:00:00
+19:09:45 epoch 104 step 50/159 loss 0.1071 | 434 bags/s | 0:22:06/2:00:00 | gpu 2.81 GB
+19:09:49 epoch 104 step 100/159 loss 0.1034 | 422 bags/s | 0:22:09/2:00:00 | gpu 2.81 GB
+19:09:53 epoch 104 step 150/159 loss 0.1854 | 433 bags/s | 0:22:13/2:00:00 | gpu 2.81 GB
+19:09:54 epoch 104 done | train 0.1309 val 1.4213 | val PR-AUC 0.6778 ROC-AUC 0.8982 | 0:00:12 | 0:22:15/2:00:00
+19:09:58 epoch 105 step 50/159 loss 0.0964 | 437 bags/s | 0:22:18/2:00:00 | gpu 2.81 GB
+19:10:02 epoch 105 step 100/159 loss 0.0519 | 418 bags/s | 0:22:22/2:00:00 | gpu 2.81 GB
+19:10:05 epoch 105 step 150/159 loss 0.0579 | 433 bags/s | 0:22:26/2:00:00 | gpu 2.81 GB
+19:10:07 epoch 105 done | train 0.0680 val 1.8482 | val PR-AUC 0.6593 ROC-AUC 0.8811 | 0:00:12 | 0:22:27/2:00:00
+19:10:11 epoch 106 step 50/159 loss 0.0378 | 432 bags/s | 0:22:31/2:00:00 | gpu 2.81 GB
+19:10:14 epoch 106 step 100/159 loss 0.0335 | 431 bags/s | 0:22:35/2:00:00 | gpu 2.81 GB
+19:10:18 epoch 106 step 150/159 loss 0.0633 | 426 bags/s | 0:22:39/2:00:00 | gpu 2.81 GB
+19:10:20 epoch 106 done | train 0.0589 val 1.5427 | val PR-AUC 0.6438 ROC-AUC 0.8750 | 0:00:12 | 0:22:40/2:00:00
+19:10:24 epoch 107 step 50/159 loss 0.1300 | 432 bags/s | 0:22:44/2:00:00 | gpu 2.81 GB
+19:10:27 epoch 107 step 100/159 loss 0.0870 | 434 bags/s | 0:22:48/2:00:00 | gpu 2.81 GB
+19:10:31 epoch 107 step 150/159 loss 0.0529 | 427 bags/s | 0:22:52/2:00:00 | gpu 2.81 GB
+19:10:33 epoch 107 done | train 0.0879 val 1.9789 | val PR-AUC 0.6831 ROC-AUC 0.8828 | 0:00:12 | 0:22:53/2:00:00
+19:10:36 epoch 108 step 50/159 loss 0.0132 | 426 bags/s | 0:22:57/2:00:00 | gpu 2.81 GB
+19:10:40 epoch 108 step 100/159 loss 0.0188 | 430 bags/s | 0:23:01/2:00:00 | gpu 2.81 GB
+19:10:44 epoch 108 step 150/159 loss 0.0122 | 438 bags/s | 0:23:04/2:00:00 | gpu 2.81 GB
+19:10:45 epoch 108 done | train 0.0143 val 2.2807 | val PR-AUC 0.6856 ROC-AUC 0.8814 | 0:00:12 | 0:23:06/2:00:00
+19:10:49 epoch 109 step 50/159 loss 0.0034 | 423 bags/s | 0:23:10/2:00:00 | gpu 2.81 GB
+19:10:53 epoch 109 step 100/159 loss 0.0024 | 439 bags/s | 0:23:13/2:00:00 | gpu 2.81 GB
+19:10:57 epoch 109 step 150/159 loss 0.0039 | 428 bags/s | 0:23:17/2:00:00 | gpu 2.81 GB
+19:10:58 epoch 109 done | train 0.0032 val 2.2242 | val PR-AUC 0.7027 ROC-AUC 0.8890 | 0:00:12 | 0:23:19/2:00:00
+19:11:02 epoch 110 step 50/159 loss 0.0026 | 425 bags/s | 0:23:22/2:00:00 | gpu 2.81 GB
+19:11:06 epoch 110 step 100/159 loss 0.0045 | 429 bags/s | 0:23:26/2:00:00 | gpu 2.81 GB
+19:11:10 epoch 110 step 150/159 loss 0.0011 | 432 bags/s | 0:23:30/2:00:00 | gpu 2.81 GB
+19:11:11 epoch 110 done | train 0.0027 val 2.3496 | val PR-AUC 0.7053 ROC-AUC 0.8887 | 0:00:12 | 0:23:31/2:00:00
+19:11:15 epoch 111 step 50/159 loss 0.0008 | 426 bags/s | 0:23:35/2:00:00 | gpu 2.81 GB
+19:11:18 epoch 111 step 100/159 loss 0.0008 | 435 bags/s | 0:23:39/2:00:00 | gpu 2.81 GB
+19:11:22 epoch 111 step 150/159 loss 0.0009 | 428 bags/s | 0:23:43/2:00:00 | gpu 2.81 GB
+19:11:24 epoch 111 done | train 0.0008 val 2.4155 | val PR-AUC 0.7080 ROC-AUC 0.8884 | 0:00:12 | 0:23:44/2:00:00
+19:11:28 epoch 112 step 50/159 loss 0.0006 | 427 bags/s | 0:23:48/2:00:00 | gpu 2.81 GB
+19:11:31 epoch 112 step 100/159 loss 0.0007 | 436 bags/s | 0:23:52/2:00:00 | gpu 2.81 GB
+19:11:35 epoch 112 step 150/159 loss 0.0005 | 440 bags/s | 0:23:55/2:00:00 | gpu 2.81 GB
+19:11:37 epoch 112 done | train 0.0006 val 2.4543 | val PR-AUC 0.7089 ROC-AUC 0.8882 | 0:00:12 | 0:23:57/2:00:00
+19:11:40 epoch 113 step 50/159 loss 0.0005 | 438 bags/s | 0:24:01/2:00:00 | gpu 2.81 GB
+19:11:44 epoch 113 step 100/159 loss 0.0004 | 424 bags/s | 0:24:05/2:00:00 | gpu 2.81 GB
+19:11:48 epoch 113 step 150/159 loss 0.0005 | 430 bags/s | 0:24:08/2:00:00 | gpu 2.81 GB
+19:11:49 epoch 113 done | train 0.0005 val 2.5186 | val PR-AUC 0.7101 ROC-AUC 0.8879 | 0:00:12 | 0:24:10/2:00:00
+19:11:53 epoch 114 step 50/159 loss 0.0004 | 434 bags/s | 0:24:14/2:00:00 | gpu 2.81 GB
+19:11:57 epoch 114 step 100/159 loss 0.0004 | 429 bags/s | 0:24:17/2:00:00 | gpu 2.81 GB
+19:12:01 epoch 114 step 150/159 loss 0.0004 | 433 bags/s | 0:24:21/2:00:00 | gpu 2.81 GB
+19:12:02 epoch 114 done | train 0.0004 val 2.5523 | val PR-AUC 0.7107 ROC-AUC 0.8877 | 0:00:12 | 0:24:23/2:00:00
+19:12:06 epoch 115 step 50/159 loss 0.0004 | 434 bags/s | 0:24:26/2:00:00 | gpu 2.81 GB
+19:12:10 epoch 115 step 100/159 loss 0.0002 | 431 bags/s | 0:24:30/2:00:00 | gpu 2.81 GB
+19:12:13 epoch 115 step 150/159 loss 0.0003 | 430 bags/s | 0:24:34/2:00:00 | gpu 2.81 GB
+19:12:15 epoch 115 done | train 0.0003 val 2.6114 | val PR-AUC 0.7111 ROC-AUC 0.8874 | 0:00:12 | 0:24:35/2:00:00
+19:12:19 epoch 116 step 50/159 loss 0.0003 | 440 bags/s | 0:24:39/2:00:00 | gpu 2.81 GB
+19:12:22 epoch 116 step 100/159 loss 0.0002 | 424 bags/s | 0:24:43/2:00:00 | gpu 2.81 GB
+19:12:26 epoch 116 step 150/159 loss 0.0003 | 431 bags/s | 0:24:47/2:00:00 | gpu 2.81 GB
+19:12:28 epoch 116 done | train 0.0003 val 2.6488 | val PR-AUC 0.7111 ROC-AUC 0.8873 | 0:00:12 | 0:24:48/2:00:00
+19:12:31 epoch 117 step 50/159 loss 0.0002 | 433 bags/s | 0:24:52/2:00:00 | gpu 2.81 GB
+19:12:35 epoch 117 step 100/159 loss 0.0003 | 438 bags/s | 0:24:56/2:00:00 | gpu 2.81 GB
+19:12:39 epoch 117 step 150/159 loss 0.0002 | 429 bags/s | 0:24:59/2:00:00 | gpu 2.81 GB
+19:12:40 epoch 117 done | train 0.0002 val 2.6935 | val PR-AUC 0.7114 ROC-AUC 0.8870 | 0:00:12 | 0:25:01/2:00:00
+19:12:44 epoch 118 step 50/159 loss 0.0002 | 438 bags/s | 0:25:05/2:00:00 | gpu 2.81 GB
+19:12:48 epoch 118 step 100/159 loss 0.0002 | 441 bags/s | 0:25:08/2:00:00 | gpu 2.81 GB
+19:12:52 epoch 118 step 150/159 loss 0.0002 | 423 bags/s | 0:25:12/2:00:00 | gpu 2.81 GB
+19:12:53 epoch 118 done | train 0.0002 val 2.7295 | val PR-AUC 0.7114 ROC-AUC 0.8867 | 0:00:12 | 0:25:14/2:00:00
+19:12:57 epoch 119 step 50/159 loss 0.0002 | 431 bags/s | 0:25:17/2:00:00 | gpu 2.81 GB
+19:13:01 epoch 119 step 100/159 loss 0.0002 | 433 bags/s | 0:25:21/2:00:00 | gpu 2.81 GB
+19:13:05 epoch 119 step 150/159 loss 0.0001 | 427 bags/s | 0:25:25/2:00:00 | gpu 2.81 GB
+19:13:06 epoch 119 done | train 0.0002 val 2.7415 | val PR-AUC 0.7125 ROC-AUC 0.8870 | 0:00:12 | 0:25:27/2:00:00
+19:13:10 epoch 120 step 50/159 loss 0.0001 | 442 bags/s | 0:25:30/2:00:00 | gpu 2.81 GB
+19:13:14 epoch 120 step 100/159 loss 0.0001 | 427 bags/s | 0:25:34/2:00:00 | gpu 2.81 GB
+19:13:17 epoch 120 step 150/159 loss 0.0002 | 433 bags/s | 0:25:38/2:00:00 | gpu 2.81 GB
+19:13:19 epoch 120 done | train 0.0001 val 2.7868 | val PR-AUC 0.7124 ROC-AUC 0.8867 | 0:00:12 | 0:25:39/2:00:00
+19:13:23 epoch 121 step 50/159 loss 0.0002 | 432 bags/s | 0:25:43/2:00:00 | gpu 2.81 GB
+19:13:26 epoch 121 step 100/159 loss 0.0001 | 434 bags/s | 0:25:47/2:00:00 | gpu 2.81 GB
+19:13:30 epoch 121 step 150/159 loss 0.0001 | 428 bags/s | 0:25:51/2:00:00 | gpu 2.81 GB
+19:13:32 epoch 121 done | train 0.0001 val 2.8217 | val PR-AUC 0.7134 ROC-AUC 0.8866 | 0:00:12 | 0:25:52/2:00:00
+19:13:35 epoch 122 step 50/159 loss 0.0001 | 426 bags/s | 0:25:56/2:00:00 | gpu 2.81 GB
+19:13:39 epoch 122 step 100/159 loss 0.0001 | 443 bags/s | 0:26:00/2:00:00 | gpu 2.81 GB
+19:13:43 epoch 122 step 150/159 loss 0.0001 | 430 bags/s | 0:26:03/2:00:00 | gpu 2.81 GB
+19:13:44 epoch 122 done | train 0.0001 val 2.8652 | val PR-AUC 0.7128 ROC-AUC 0.8864 | 0:00:12 | 0:26:05/2:00:00
+19:13:48 epoch 123 step 50/159 loss 0.0001 | 422 bags/s | 0:26:09/2:00:00 | gpu 2.81 GB
+19:13:52 epoch 123 step 100/159 loss 0.0001 | 435 bags/s | 0:26:13/2:00:00 | gpu 2.81 GB
+19:13:56 epoch 123 step 150/159 loss 0.0001 | 436 bags/s | 0:26:16/2:00:00 | gpu 2.81 GB
+19:13:57 epoch 123 done | train 0.0001 val 2.9467 | val PR-AUC 0.7092 ROC-AUC 0.8856 | 0:00:12 | 0:26:18/2:00:00
+19:14:01 epoch 124 step 50/159 loss 0.0001 | 431 bags/s | 0:26:21/2:00:00 | gpu 2.81 GB
+19:14:05 epoch 124 step 100/159 loss 0.0001 | 428 bags/s | 0:26:25/2:00:00 | gpu 2.81 GB
+19:14:08 epoch 124 step 150/159 loss 0.0001 | 436 bags/s | 0:26:29/2:00:00 | gpu 2.81 GB
+19:14:10 epoch 124 done | train 0.0001 val 3.0089 | val PR-AUC 0.7076 ROC-AUC 0.8851 | 0:00:12 | 0:26:30/2:00:00
+19:14:14 epoch 125 step 50/159 loss 0.0001 | 430 bags/s | 0:26:34/2:00:00 | gpu 2.81 GB
+19:14:17 epoch 125 step 100/159 loss 0.0001 | 435 bags/s | 0:26:38/2:00:00 | gpu 2.81 GB
+19:14:21 epoch 125 step 150/159 loss 0.0000 | 422 bags/s | 0:26:42/2:00:00 | gpu 2.81 GB
+19:14:23 epoch 125 done | train 0.0001 val 3.0583 | val PR-AUC 0.7066 ROC-AUC 0.8850 | 0:00:12 | 0:26:43/2:00:00
+19:14:27 epoch 126 step 50/159 loss 0.0000 | 433 bags/s | 0:26:47/2:00:00 | gpu 2.81 GB
+19:14:30 epoch 126 step 100/159 loss 0.0000 | 437 bags/s | 0:26:51/2:00:00 | gpu 2.81 GB
+19:14:34 epoch 126 step 150/159 loss 0.0000 | 417 bags/s | 0:26:55/2:00:00 | gpu 2.81 GB
+19:14:36 epoch 126 done | train 0.0000 val 3.0991 | val PR-AUC 0.7054 ROC-AUC 0.8849 | 0:00:12 | 0:26:56/2:00:00
+19:14:40 epoch 127 step 50/159 loss 0.0000 | 429 bags/s | 0:27:00/2:00:00 | gpu 2.81 GB
+19:14:43 epoch 127 step 100/159 loss 0.0000 | 435 bags/s | 0:27:04/2:00:00 | gpu 2.81 GB
+19:14:47 epoch 127 step 150/159 loss 0.0000 | 422 bags/s | 0:27:08/2:00:00 | gpu 2.81 GB
+19:14:49 epoch 127 done | train 0.0000 val 3.1417 | val PR-AUC 0.7050 ROC-AUC 0.8847 | 0:00:12 | 0:27:09/2:00:00
+19:14:52 epoch 128 step 50/159 loss 0.0000 | 445 bags/s | 0:27:13/2:00:00 | gpu 2.81 GB
+19:14:56 epoch 128 step 100/159 loss 0.0000 | 423 bags/s | 0:27:17/2:00:00 | gpu 2.81 GB
+19:15:00 epoch 128 step 150/159 loss 0.0000 | 424 bags/s | 0:27:20/2:00:00 | gpu 2.81 GB
+19:15:01 epoch 128 done | train 0.0000 val 3.1810 | val PR-AUC 0.7039 ROC-AUC 0.8846 | 0:00:12 | 0:27:22/2:00:00
+19:15:05 epoch 129 step 50/159 loss 0.0000 | 424 bags/s | 0:27:26/2:00:00 | gpu 2.81 GB
+19:15:09 epoch 129 step 100/159 loss 0.0000 | 433 bags/s | 0:27:29/2:00:00 | gpu 2.81 GB
+19:15:13 epoch 129 step 150/159 loss 0.0000 | 431 bags/s | 0:27:33/2:00:00 | gpu 2.81 GB
+19:15:14 epoch 129 done | train 0.0000 val 3.2146 | val PR-AUC 0.7026 ROC-AUC 0.8845 | 0:00:12 | 0:27:35/2:00:00
+19:15:18 epoch 130 step 50/159 loss 0.0000 | 431 bags/s | 0:27:38/2:00:00 | gpu 2.81 GB
+19:15:22 epoch 130 step 100/159 loss 0.0000 | 428 bags/s | 0:27:42/2:00:00 | gpu 2.81 GB
+19:15:25 epoch 130 step 150/159 loss 0.0000 | 429 bags/s | 0:27:46/2:00:00 | gpu 2.81 GB
+19:15:27 epoch 130 done | train 0.0000 val 3.2598 | val PR-AUC 0.7027 ROC-AUC 0.8845 | 0:00:12 | 0:27:47/2:00:00
+19:15:31 epoch 131 step 50/159 loss 0.0000 | 420 bags/s | 0:27:51/2:00:00 | gpu 2.81 GB
+19:15:35 epoch 131 step 100/159 loss 0.0000 | 422 bags/s | 0:27:55/2:00:00 | gpu 2.81 GB
+19:15:39 epoch 131 step 150/159 loss 0.0000 | 404 bags/s | 0:27:59/2:00:00 | gpu 2.81 GB
+19:15:40 epoch 131 done | train 0.0000 val 3.2918 | val PR-AUC 0.7011 ROC-AUC 0.8845 | 0:00:13 | 0:28:01/2:00:00
+19:15:44 epoch 132 step 50/159 loss 0.0000 | 424 bags/s | 0:28:05/2:00:00 | gpu 2.81 GB
+19:15:48 epoch 132 step 100/159 loss 0.0000 | 427 bags/s | 0:28:09/2:00:00 | gpu 2.81 GB
+19:15:52 epoch 132 step 150/159 loss 0.0000 | 439 bags/s | 0:28:12/2:00:00 | gpu 2.81 GB
+19:15:53 epoch 132 done | train 0.0000 val 3.3192 | val PR-AUC 0.7005 ROC-AUC 0.8844 | 0:00:12 | 0:28:14/2:00:00
+19:15:57 epoch 133 step 50/159 loss 0.0000 | 428 bags/s | 0:28:18/2:00:00 | gpu 2.81 GB
+19:16:01 epoch 133 step 100/159 loss 0.0000 | 428 bags/s | 0:28:21/2:00:00 | gpu 2.81 GB
+19:16:05 epoch 133 step 150/159 loss 0.0000 | 439 bags/s | 0:28:25/2:00:00 | gpu 2.81 GB
+19:16:06 epoch 133 done | train 0.0000 val 3.3495 | val PR-AUC 0.6996 ROC-AUC 0.8843 | 0:00:12 | 0:28:27/2:00:00
+19:16:10 epoch 134 step 50/159 loss 0.0000 | 430 bags/s | 0:28:30/2:00:00 | gpu 2.81 GB
+19:16:14 epoch 134 step 100/159 loss 0.0000 | 387 bags/s | 0:28:35/2:00:00 | gpu 2.81 GB
+19:16:18 epoch 134 step 150/159 loss 0.0000 | 422 bags/s | 0:28:39/2:00:00 | gpu 2.81 GB
+19:16:20 epoch 134 done | train 0.0000 val 3.3773 | val PR-AUC 0.6992 ROC-AUC 0.8843 | 0:00:13 | 0:28:40/2:00:00
+19:16:24 epoch 135 step 50/159 loss 0.0000 | 379 bags/s | 0:28:44/2:00:00 | gpu 2.81 GB
+19:16:28 epoch 135 step 100/159 loss 0.0000 | 417 bags/s | 0:28:48/2:00:00 | gpu 2.81 GB
+19:16:32 epoch 135 step 150/159 loss 0.0000 | 418 bags/s | 0:28:52/2:00:00 | gpu 2.81 GB
+19:16:33 epoch 135 done | train 0.0000 val 3.4111 | val PR-AUC 0.6994 ROC-AUC 0.8842 | 0:00:13 | 0:28:54/2:00:00
+19:16:37 epoch 136 step 50/159 loss 0.0000 | 433 bags/s | 0:28:57/2:00:00 | gpu 2.81 GB
+19:16:41 epoch 136 step 100/159 loss 0.0000 | 432 bags/s | 0:29:01/2:00:00 | gpu 2.81 GB
+19:16:44 epoch 136 step 150/159 loss 0.0000 | 434 bags/s | 0:29:05/2:00:00 | gpu 2.81 GB
+19:16:46 epoch 136 done | train 0.0000 val 3.4316 | val PR-AUC 0.6983 ROC-AUC 0.8841 | 0:00:12 | 0:29:07/2:00:00
+19:16:50 epoch 137 step 50/159 loss 0.0000 | 422 bags/s | 0:29:10/2:00:00 | gpu 2.81 GB
+19:16:54 epoch 137 step 100/159 loss 0.0000 | 437 bags/s | 0:29:14/2:00:00 | gpu 2.81 GB
+19:16:57 epoch 137 step 150/159 loss 0.0000 | 437 bags/s | 0:29:18/2:00:00 | gpu 2.81 GB
+19:16:59 epoch 137 done | train 0.0000 val 3.4565 | val PR-AUC 0.6979 ROC-AUC 0.8842 | 0:00:12 | 0:29:19/2:00:00
+19:17:03 epoch 138 step 50/159 loss 0.0000 | 431 bags/s | 0:29:23/2:00:00 | gpu 2.81 GB
+19:17:06 epoch 138 step 100/159 loss 0.0000 | 431 bags/s | 0:29:27/2:00:00 | gpu 2.81 GB
+19:17:10 epoch 138 step 150/159 loss 0.0000 | 428 bags/s | 0:29:31/2:00:00 | gpu 2.81 GB
+19:17:12 epoch 138 done | train 0.0000 val 3.5021 | val PR-AUC 0.6990 ROC-AUC 0.8842 | 0:00:12 | 0:29:32/2:00:00
+19:17:15 epoch 139 step 50/159 loss 0.0000 | 426 bags/s | 0:29:36/2:00:00 | gpu 2.81 GB
+19:17:19 epoch 139 step 100/159 loss 0.0000 | 430 bags/s | 0:29:40/2:00:00 | gpu 2.81 GB
+19:17:23 epoch 139 step 150/159 loss 0.0000 | 438 bags/s | 0:29:43/2:00:00 | gpu 2.81 GB
+19:17:24 epoch 139 done | train 0.0000 val 3.5155 | val PR-AUC 0.6977 ROC-AUC 0.8841 | 0:00:12 | 0:29:45/2:00:00
+19:17:28 epoch 140 step 50/159 loss 0.0000 | 426 bags/s | 0:29:49/2:00:00 | gpu 2.81 GB
+19:17:32 epoch 140 step 100/159 loss 0.0000 | 435 bags/s | 0:29:52/2:00:00 | gpu 2.81 GB
+19:17:36 epoch 140 step 150/159 loss 0.0000 | 428 bags/s | 0:29:56/2:00:00 | gpu 2.81 GB
+19:17:37 epoch 140 done | train 0.0000 val 3.5345 | val PR-AUC 0.6975 ROC-AUC 0.8842 | 0:00:12 | 0:29:58/2:00:00
+19:17:41 epoch 141 step 50/159 loss 0.0000 | 429 bags/s | 0:30:02/2:00:00 | gpu 2.81 GB
+19:17:45 epoch 141 step 100/159 loss 0.0000 | 434 bags/s | 0:30:05/2:00:00 | gpu 2.81 GB
+19:17:49 epoch 141 step 150/159 loss 0.0000 | 429 bags/s | 0:30:09/2:00:00 | gpu 2.81 GB
+19:17:50 epoch 141 done | train 0.0000 val 3.5561 | val PR-AUC 0.6976 ROC-AUC 0.8843 | 0:00:12 | 0:30:11/2:00:00
+19:17:54 epoch 142 step 50/159 loss 0.0000 | 422 bags/s | 0:30:14/2:00:00 | gpu 2.81 GB
+19:17:58 epoch 142 step 100/159 loss 0.0000 | 441 bags/s | 0:30:18/2:00:00 | gpu 2.81 GB
+19:18:01 epoch 142 step 150/159 loss 0.0000 | 435 bags/s | 0:30:22/2:00:00 | gpu 2.81 GB
+19:18:03 epoch 142 done | train 0.0000 val 3.5876 | val PR-AUC 0.6980 ROC-AUC 0.8843 | 0:00:12 | 0:30:23/2:00:00
+19:18:07 epoch 143 step 50/159 loss 0.0000 | 431 bags/s | 0:30:27/2:00:00 | gpu 2.81 GB
+19:18:10 epoch 143 step 100/159 loss 0.0000 | 433 bags/s | 0:30:31/2:00:00 | gpu 2.81 GB
+19:18:14 epoch 143 step 150/159 loss 0.0000 | 429 bags/s | 0:30:35/2:00:00 | gpu 2.81 GB
+19:18:16 epoch 143 done | train 0.0000 val 3.5871 | val PR-AUC 0.6976 ROC-AUC 0.8845 | 0:00:12 | 0:30:36/2:00:00
+19:18:19 epoch 144 step 50/159 loss 0.0000 | 433 bags/s | 0:30:40/2:00:00 | gpu 2.81 GB
+19:18:23 epoch 144 step 100/159 loss 0.0000 | 431 bags/s | 0:30:44/2:00:00 | gpu 2.81 GB
+19:18:27 epoch 144 step 150/159 loss 0.0000 | 436 bags/s | 0:30:47/2:00:00 | gpu 2.81 GB
+19:18:28 epoch 144 done | train 0.0000 val 3.6249 | val PR-AUC 0.6978 ROC-AUC 0.8844 | 0:00:12 | 0:30:49/2:00:00
+19:18:32 epoch 145 step 50/159 loss 0.0000 | 423 bags/s | 0:30:53/2:00:00 | gpu 2.81 GB
+19:18:36 epoch 145 step 100/159 loss 0.0000 | 427 bags/s | 0:30:57/2:00:00 | gpu 2.81 GB
+19:18:40 epoch 145 step 150/159 loss 0.0000 | 440 bags/s | 0:31:00/2:00:00 | gpu 2.81 GB
+19:18:41 epoch 145 done | train 0.0000 val 3.6443 | val PR-AUC 0.6975 ROC-AUC 0.8843 | 0:00:12 | 0:31:02/2:00:00
+19:18:45 epoch 146 step 50/159 loss 0.0000 | 432 bags/s | 0:31:06/2:00:00 | gpu 2.81 GB
+19:18:49 epoch 146 step 100/159 loss 0.0000 | 438 bags/s | 0:31:09/2:00:00 | gpu 2.81 GB
+19:18:53 epoch 146 step 150/159 loss 0.0000 | 429 bags/s | 0:31:13/2:00:00 | gpu 2.81 GB
+19:18:54 epoch 146 done | train 0.0000 val 3.6588 | val PR-AUC 0.6975 ROC-AUC 0.8844 | 0:00:12 | 0:31:15/2:00:00
+19:18:58 epoch 147 step 50/159 loss 0.0000 | 429 bags/s | 0:31:18/2:00:00 | gpu 2.81 GB
+19:19:02 epoch 147 step 100/159 loss 0.0000 | 440 bags/s | 0:31:22/2:00:00 | gpu 2.81 GB
+19:19:05 epoch 147 step 150/159 loss 0.0000 | 426 bags/s | 0:31:26/2:00:00 | gpu 2.81 GB
+19:19:07 epoch 147 done | train 0.0000 val 3.7009 | val PR-AUC 0.6983 ROC-AUC 0.8845 | 0:00:12 | 0:31:27/2:00:00
+19:19:11 epoch 148 step 50/159 loss 0.0000 | 426 bags/s | 0:31:31/2:00:00 | gpu 2.81 GB
+19:19:14 epoch 148 step 100/159 loss 0.0000 | 431 bags/s | 0:31:35/2:00:00 | gpu 2.81 GB
+19:19:18 epoch 148 step 150/159 loss 0.0000 | 434 bags/s | 0:31:39/2:00:00 | gpu 2.81 GB
+19:19:20 epoch 148 done | train 0.0000 val 3.7101 | val PR-AUC 0.6980 ROC-AUC 0.8845 | 0:00:12 | 0:31:40/2:00:00
+19:19:24 epoch 149 step 50/159 loss 0.0000 | 424 bags/s | 0:31:44/2:00:00 | gpu 2.81 GB
+19:19:27 epoch 149 step 100/159 loss 0.0000 | 435 bags/s | 0:31:48/2:00:00 | gpu 2.81 GB
+19:19:31 epoch 149 step 150/159 loss 0.0000 | 440 bags/s | 0:31:51/2:00:00 | gpu 2.81 GB
+19:19:33 epoch 149 done | train 0.0000 val 3.7482 | val PR-AUC 0.6984 ROC-AUC 0.8845 | 0:00:12 | 0:31:53/2:00:00
+19:19:36 epoch 150 step 50/159 loss 0.0000 | 433 bags/s | 0:31:57/2:00:00 | gpu 2.81 GB
+19:19:40 epoch 150 step 100/159 loss 0.0000 | 439 bags/s | 0:32:00/2:00:00 | gpu 2.81 GB
+19:19:44 epoch 150 step 150/159 loss 0.0000 | 421 bags/s | 0:32:04/2:00:00 | gpu 2.81 GB
+19:19:45 epoch 150 done | train 0.0000 val 3.7592 | val PR-AUC 0.6982 ROC-AUC 0.8845 | 0:00:12 | 0:32:06/2:00:00
+19:19:49 epoch 151 step 50/159 loss 0.0000 | 434 bags/s | 0:32:10/2:00:00 | gpu 2.81 GB
+19:19:53 epoch 151 step 100/159 loss 0.0000 | 423 bags/s | 0:32:13/2:00:00 | gpu 2.81 GB
+19:19:57 epoch 151 step 150/159 loss 0.0000 | 436 bags/s | 0:32:17/2:00:00 | gpu 2.81 GB
+19:19:58 epoch 151 done | train 0.0000 val 3.7406 | val PR-AUC 0.6977 ROC-AUC 0.8848 | 0:00:12 | 0:32:19/2:00:00
+19:20:02 epoch 152 step 50/159 loss 0.0000 | 425 bags/s | 0:32:23/2:00:00 | gpu 2.81 GB
+19:20:06 epoch 152 step 100/159 loss 0.0000 | 433 bags/s | 0:32:26/2:00:00 | gpu 2.81 GB
+19:20:09 epoch 152 step 150/159 loss 0.0000 | 438 bags/s | 0:32:30/2:00:00 | gpu 2.81 GB
+19:20:11 epoch 152 done | train 0.0000 val 3.7811 | val PR-AUC 0.6974 ROC-AUC 0.8846 | 0:00:12 | 0:32:31/2:00:00
+19:20:11 stopped on no improvement after 152 epochs (24168 steps) | training time 0:32:31 | best val PR-AUC 0.7519 at epoch 11

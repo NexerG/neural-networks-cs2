@@ -13,11 +13,14 @@ import torch
 import torch.nn.functional as F
 import yaml
 from sklearn.metrics import average_precision_score, roc_auc_score
+from torch import nn
 
 from data.windows import fit_norm
 from eval.cs2cd_check import load_shards
 from features.channels import CHANNELS
 from models.cnn_mil import CnnMil
+from models.gru_mil import GruMil
+from models.tf_mil import TransformerMil
 from train.train_ae import hms, seed_everything, setup_logging
 
 BAG_COLS = ["match_id", "attacker", "cheater", "kill_tick"]
@@ -45,9 +48,18 @@ def gather(x: torch.Tensor, idx: torch.Tensor) -> tuple[torch.Tensor, torch.Tens
     return x[idx.clamp(min=0)], mask  # (batch, bag, window, channel), (batch, bag)
 
 
+# Builds the MIL model named by model.type (default cnn).
+def build_mil(n_channels: int, mcfg: dict) -> nn.Module:
+    if mcfg.get("type") == "gru":
+        return GruMil(n_channels, mcfg["hidden"], mcfg["layers"], mcfg["attn_dim"])
+    if mcfg.get("type") == "transformer":
+        return TransformerMil(n_channels, mcfg["d_model"], mcfg["heads"], mcfg["ff"], mcfg["layers"], mcfg["attn_dim"])
+    return CnnMil(n_channels, mcfg["width"], mcfg["dilations"], mcfg["attn_dim"])
+
+
 # Logits and attention for every bag, in order.
 @torch.no_grad()
-def bag_outputs(model: CnnMil, x: torch.Tensor, idx: torch.Tensor, batch: int) -> tuple[torch.Tensor, list]:
+def bag_outputs(model: nn.Module, x: torch.Tensor, idx: torch.Tensor, batch: int) -> tuple[torch.Tensor, list]:
     model.eval()
     logits, attn = [], []
     for i in range(0, len(idx), batch):
@@ -60,9 +72,11 @@ def bag_outputs(model: CnnMil, x: torch.Tensor, idx: torch.Tensor, batch: int) -
 
 
 # Copies an autoencoder run's encoder weights into model.encoder. Returns (copied, skipped) tensor counts.
-def load_ae_encoder(model: CnnMil, ae_dir: Path) -> tuple[int, int]:
-    enc = {k.removeprefix("encoder."): v for k, v in torch.load(ae_dir / "best.pt", map_location="cpu")["model"].items()
-           if k.startswith("encoder.")}
+def load_ae_encoder(model: nn.Module, ae_dir: Path) -> tuple[int, int]:
+    ae_type = yaml.safe_load((ae_dir / "config.yaml").read_text())["model"].get("type")
+    prefix = "enc." if ae_type in ("gru", "transformer") else "encoder."
+    enc = {k.removeprefix(prefix): v for k, v in torch.load(ae_dir / "best.pt", map_location="cpu")["model"].items()
+           if k.startswith(prefix)}
     own = model.encoder.state_dict()
     model.encoder.load_state_dict({k: v for k, v in enc.items() if k in own})
     return len(own), len(enc) - len(own)
@@ -111,10 +125,13 @@ def main() -> None:
              f"val {tuple(x_val.shape)} windows, {len(y_val)} bags ({int(y_val.sum())} cheater) | "
              f"pos_weight {pos_weight.item():.3f} | loaded in {hms(time.monotonic() - t_load)}")
 
-    model = CnnMil(len(CHANNELS), mcfg["width"], mcfg["dilations"], mcfg["attn_dim"]).to(device)
+    model = build_mil(len(CHANNELS), mcfg).to(device)
     if ae_dir:
         ae_mcfg = yaml.safe_load((ae_dir / "config.yaml").read_text())["model"]
-        assert (ae_mcfg["width"], ae_mcfg["dilations"]) == (mcfg["width"], mcfg["dilations"])
+        shape = {"gru": ("hidden", "layers"), "transformer": ("d_model", "heads", "ff", "layers")}.get(
+            mcfg.get("type"), ("width", "dilations"))
+        assert ae_mcfg.get("type") == mcfg.get("type")
+        assert [ae_mcfg[k] for k in shape] == [mcfg[k] for k in shape]
         copied, skipped = load_ae_encoder(model, ae_dir)
         log.info(f"encoder from {ae_dir}: {copied} tensors copied, {skipped} skipped | norm stats from {ae_dir}")
     opt = torch.optim.Adam(model.parameters(), lr=tcfg["lr"])

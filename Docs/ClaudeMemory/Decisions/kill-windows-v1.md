@@ -1,7 +1,6 @@
 # Kill windows (2026-11-20)
 
-- **Anchor:** kill tick from `player_death`. **Killer view only** (test 1).
-  - Victim view (victim's aim toward their killer) = test 2. Victim has no rows after death, so it needs its own alignment.
+- **Anchor:** kill tick from `player_death`. **Killer view only.**
   - First-visibility windows deferred: need per-player line-of-sight ray-casting; `is_spotted` is team-level.
 - **Span (current, `kill_5s1s`):** 320 ticks before + 64 after = 384 ticks (5 s + 1 s at 64 tick); kill tick at index 320. 3 extra lead ticks feed the differences, then dropped. Set by the user, matching the CS:GO Kaggle set's 5 s + 1 s.
   - Superseded: 160 + 32 = 192 ticks (`kill_v1`), used only by run `20261120-153127_cnn_ae`.

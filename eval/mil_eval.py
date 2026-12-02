@@ -14,9 +14,8 @@ from eval.csgo_check import window_errors
 from eval.cs2cd_check import load_shards
 from eval.summarise_run import table
 from features.channels import CHANNELS
-from models.cnn_mil import CnnMil
 from train.train_ae import build_model
-from train.train_mil import BAG_COLS, bag_outputs, build_bags
+from train.train_mil import BAG_COLS, bag_outputs, build_bags, build_mil
 
 PRECISION_AT = [50, 100]
 FIXED_FPR = 0.01
@@ -77,17 +76,18 @@ def main() -> None:
     # supervised MIL CNN
     norm = json.loads((run_dir / "norm_stats.json").read_text())
     x = torch.from_numpy((x_test - np.float32(norm["mean"])) / np.float32(norm["std"])).cuda()
-    model = CnnMil(len(CHANNELS), mcfg["width"], mcfg["dilations"], mcfg["attn_dim"]).cuda()
+    model = build_mil(len(CHANNELS), mcfg).cuda()
     ckpt = torch.load(run_dir / "best.pt", map_location="cuda")
     model.load_state_dict(ckpt["model"])
     logits, attn = bag_outputs(model, x, idx.cuda(), bs)
     del x
-    scores = {"cnn_mil": logits.cpu().numpy()}
+    key = {"gru": "gru_mil", "transformer": "tf_mil"}.get(mcfg.get("type"), "cnn_mil")
+    scores = {key: logits.cpu().numpy()}
     rows = [(b, w, a.item()) for b, (row, att) in enumerate(zip(idx.numpy(), attn))
             for w, a in zip(row[row >= 0], att)]
     att = pd.DataFrame(rows, columns=["bag", "window", "weight"])
     att = pd.concat([meta.iloc[att["window"]][["match_id", "attacker", "kill_tick", "cheater"]].reset_index(drop=True),
-                     att[["weight"]], pd.Series(scores["cnn_mil"][att["bag"]], name="bag_logit")], axis=1)
+                     att[["weight"]], pd.Series(scores[key][att["bag"]], name="bag_logit")], axis=1)
     att.to_parquet(run_dir / "test_attention.parquet", index=False)
 
     # autoencoder baseline: mean window MSE per bag

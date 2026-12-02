@@ -10,24 +10,23 @@ from eval.csgo_check import window_errors
 from eval.cs2cd_check import load_shards
 from eval.summarise_run import table
 from features.channels import CHANNELS
-from models.cnn_mil import CnnMil
 from train.train_ae import build_model
-from train.train_mil import BAG_COLS, bag_outputs, build_bags
+from train.train_mil import BAG_COLS, bag_outputs, build_bags, build_mil
 
 FALSE_ALARMS = [0.01, 0.05]
 
 
-# CNN logit and AE mean window MSE per bag for one split. Returns (scores, labels, reviewed mask).
-def split_scores(matches: list[str], windows_dir: Path, cnn: CnnMil, cnn_norm: dict, ae: torch.nn.Module,
-                 ae_norm: dict, bs: int) -> tuple[dict, np.ndarray, np.ndarray]:
+# MIL logit and AE mean window MSE per bag for one split. Returns (scores, labels, reviewed mask).
+def split_scores(matches: list[str], windows_dir: Path, mil: torch.nn.Module, key: str, mil_norm: dict,
+                 ae: torch.nn.Module, ae_norm: dict, bs: int) -> tuple[dict, np.ndarray, np.ndarray]:
     x, meta = load_shards([windows_dir / f"{m}.parquet" for m in matches], BAG_COLS)
     idx, y, keys = build_bags(meta)
-    xt = torch.from_numpy((x - np.float32(cnn_norm["mean"])) / np.float32(cnn_norm["std"])).cuda()
-    cnn_score = bag_outputs(cnn, xt, idx.cuda(), bs)[0].cpu().numpy()
+    xt = torch.from_numpy((x - np.float32(mil_norm["mean"])) / np.float32(mil_norm["std"])).cuda()
+    mil_score = bag_outputs(mil, xt, idx.cuda(), bs)[0].cpu().numpy()
     del xt
     err = window_errors(ae, x, torch.tensor(ae_norm["mean"]).cuda(), torch.tensor(ae_norm["std"]).cuda(), 256)
     ae_score = np.array([err[r[r >= 0]].mean() for r in idx.numpy()])
-    return ({"cnn_mil": cnn_score, "ae": ae_score}, y.numpy().astype(bool),
+    return ({key: mil_score, "ae": ae_score}, y.numpy().astype(bool),
             keys["match_id"].str.startswith("w").to_numpy())
 
 
@@ -47,22 +46,26 @@ def main() -> None:
     paths, mcfg, bs = cfg["paths"], cfg["model"], cfg["train"]["bags_per_batch"]
     splits = json.loads(Path(paths["manifest"]).read_text())["splits"]
 
-    cnn = CnnMil(len(CHANNELS), mcfg["width"], mcfg["dilations"], mcfg["attn_dim"]).cuda()
-    cnn.load_state_dict(torch.load(run_dir / "best.pt", map_location="cuda")["model"])
+    key, name = {"gru": ("gru_mil", "GRU"), "transformer": ("tf_mil", "Transformer")}.get(
+        mcfg.get("type"), ("cnn_mil", "CNN"))
+    mil = build_mil(len(CHANNELS), mcfg).cuda()
+    mil.load_state_dict(torch.load(run_dir / "best.pt", map_location="cuda")["model"])
     ae_cfg = yaml.safe_load((ae_dir / "config.yaml").read_text())
     ae = build_model(len(CHANNELS), ae_cfg["model"]).cuda()
     ae.load_state_dict(torch.load(ae_dir / "best.pt", map_location="cuda")["model"])
     ae.eval()
     norms = [json.loads((d / "norm_stats.json").read_text()) for d in (run_dir, ae_dir)]
-    val, y_val, _ = split_scores(splits["val"], Path(paths["windows_dir"]), cnn, norms[0], ae, norms[1], bs)
-    test, y_test, reviewed = split_scores(splits["test"], Path(paths["windows_dir"]), cnn, norms[0], ae, norms[1], bs)
+    val, y_val, _ = split_scores(splits["val"], Path(paths["windows_dir"]), mil, key, norms[0], ae, norms[1], bs)
+    test, y_test, reviewed = split_scores(splits["test"], Path(paths["windows_dir"]), mil, key, norms[0], ae, norms[1],
+                                          bs)
 
     # cut-off lines, fixed on val
-    cnn_fa50 = float((val["cnn_mil"][~y_val] > 0).mean())
+    mil_fa50 = float((val[key][~y_val] > 0).mean())
     rules = {f"{fa:.0%} false alarms": {m: line_at(val[m][~y_val], fa) for m in val} for fa in FALSE_ALARMS}
-    rules["CNN 50% line"] = {"cnn_mil": 0.0, "ae": line_at(val["ae"][~y_val], cnn_fa50)}
+    rules[f"{name} 50% line"] = {key: 0.0, "ae": line_at(val["ae"][~y_val], mil_fa50)}
 
-    result, rows = {"run": run_dir.name, "ae_run": ae_dir.name, "cnn_50_val_false_alarms": cnn_fa50, "rules": {}}, []
+    result, rows = {"run": run_dir.name, "ae_run": ae_dir.name, f"{key.split('_')[0]}_50_val_false_alarms": mil_fa50,
+                    "rules": {}}, []
     for rule, lines in rules.items():
         result["rules"][rule] = {}
         for m, t in lines.items():
@@ -80,7 +83,7 @@ def main() -> None:
                              "-" if r["precision"] is None else f"{r['precision']:.1%}"])
 
     (run_dir / "test_cutoffs.jsonl").write_text(json.dumps(result) + "\n")
-    print(f"CNN 50% line: {cnn_fa50:.1%} of val legit above it")
+    print(f"{name} 50% line: {mil_fa50:.1%} of val legit above it")
     print(table(["Rule", "Model", "Group", "Line", "Val false alarms", "Test cheaters yes", "Test legit yes",
                  "Real cheaters among yes"], rows))
 

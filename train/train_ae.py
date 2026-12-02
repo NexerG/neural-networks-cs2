@@ -17,6 +17,7 @@ from data.windows import fit_norm, load_split
 from features.channels import CHANNELS, CHANNELS_32HZ, cs2_to_32hz
 from models.cnn_ae import CnnAutoencoder
 from models.gru_ae import GruAutoencoder
+from models.tf_ae import TransformerAutoencoder
 
 log = logging.getLogger("train")
 
@@ -47,6 +48,9 @@ def seed_everything(seed: int) -> None:
 def build_model(n_channels: int, mcfg: dict) -> torch.nn.Module:
     if mcfg.get("type") == "gru":
         return GruAutoencoder(n_channels, mcfg["hidden"], mcfg["latent"], mcfg["layers"])
+    if mcfg.get("type") == "transformer":
+        return TransformerAutoencoder(n_channels, mcfg["d_model"], mcfg["heads"], mcfg["ff"], mcfg["layers"],
+                                      mcfg["latent"])
     return CnnAutoencoder(n_channels, mcfg["width"], mcfg["latent"], mcfg["dilations"])
 
 
@@ -103,9 +107,10 @@ def main() -> None:
 
     bs, log_every = tcfg["batch_size"], tcfg["log_every"]
     budget = tcfg["time_budget_min"] * 60
+    patience_s = tcfg.get("patience_min", 0) * 60
     steps_per_epoch = math.ceil(len(x_train) / bs)
     gen = torch.Generator(device=device).manual_seed(cfg["seed"])
-    best, best_epoch, step, epoch, stopped = float("inf"), 0, 0, 0, False
+    best, best_epoch, best_t, step, epoch, stopped = float("inf"), 0, 0.0, 0, 0, False
     metrics = (run_dir / "metrics.jsonl").open("a")
     t0 = time.monotonic()
     while not stopped:
@@ -132,27 +137,30 @@ def main() -> None:
                 log_loss.zero_()
                 t_log = time.monotonic()
 
-        # epoch end: validate, record, checkpoint; stop once the budget has run out
+        # epoch end: validate, record, checkpoint; stop on budget or patience
         val_loss = evaluate(model, x_val, bs)
         elapsed = time.monotonic() - t0
-        stopped = elapsed >= budget
+        improved = val_loss < best
+        reason = ("time_budget" if elapsed >= budget else
+                  "no_improvement" if not improved and patience_s and elapsed - best_t >= patience_s else None)
+        stopped = reason is not None
         train_loss = epoch_loss.item() / (b + 1)
         metrics.write(json.dumps({"epoch": epoch, "epoch_fraction": round((b + 1) / steps_per_epoch, 4),
                                   "step": step, "train_loss": train_loss, "val_loss": val_loss,
                                   "epoch_s": round(time.monotonic() - t_epoch, 1), "elapsed_s": round(elapsed, 1),
-                                  "stopped": "time_budget" if stopped else None}) + "\n")
+                                  "stopped": reason}) + "\n")
         metrics.flush()
         log.info(f"epoch {epoch} done | train {train_loss:.4f} val {val_loss:.4f} | "
                  f"{hms(time.monotonic() - t_epoch)} | {hms(elapsed)}/{hms(budget)}")
         ckpt = {"model": model.state_dict(), "optimizer": opt.state_dict(), "epoch": epoch, "step": step,
                 "val_loss": val_loss}
         torch.save(ckpt, run_dir / "last.pt")
-        if val_loss < best:
-            best, best_epoch = val_loss, epoch
+        if improved:
+            best, best_epoch, best_t = val_loss, epoch, elapsed
             torch.save(ckpt, run_dir / "best.pt")
 
     metrics.close()
-    log.info(f"stopped on time budget after {epoch} epochs ({step} steps) | training time "
+    log.info(f"stopped on {reason.replace('_', ' ')} after {epoch} epochs ({step} steps) | training time "
              f"{hms(time.monotonic() - t0)} | best val {best:.4f} at epoch {best_epoch}")
 
 

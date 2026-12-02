@@ -2,7 +2,7 @@
 
 ## Place in the sequence (set by the user)
 - Replaces test 3 (4 h on the best test-1 variants): longer CNN runs would only refine a model that isn't the end point.
-- Runs after test 1, before victim view (test 2), so victim view can be tried on whichever model wins.
+- Runs after test 1.
 - Next rung of the proposal's model ladder (CNN → GRU/LSTM → Transformer). GRU over LSTM: fewer gates, one design to defend.
 
 ## Direction: forward-only (set by the user)
@@ -22,3 +22,13 @@
 - Named `gru_base` so the run folder doesn't end in `_base` like CNN base's.
 - Training identical to test-1 base: seed 0, Adam lr 1e-3 constant, batch 256, 2 h wall clock, same split and windows.
 - `model.type` selects the model in `train.train_ae.build_model`; a config without it builds the CNN, so test-1 configs are unchanged.
+
+## Results (`runs/20261201-141521_gru_base`, 2026-12-01)
+| Run | Best val MSE (epoch) | CS2CD reviewed PR-AUC | CS2CD all PR-AUC | CS2CD reviewed recall@fpr0.01 | CS2CD all recall@fpr0.01 |
+|---|---|---|---|---|---|
+| `20261122-095255_dil_1_32` | 0.00197 (1110) | 0.6816 | 0.3296 | 0.1087 | 0.0688 |
+| `20261201-141521_gru_base` | 0.00453 (671) | 0.6188 | 0.2689 | 0.0876 | 0.0633 |
+
+- CS2CD = `eval.cs2cd_check` player-match ranking (reviewed 2,686 / 1,279 cheaters; all 7,247 / 1,279). Test-bag rows vs the supervised models: [gru-mil.md](gru-mil.md).
+- Val MSE unstable: spikes up to 0.44 in the first 30 min and up to 0.67 after epoch 671; `best.pt` = epoch 671.
+- Hardest channel at `best.pt`: `d_pitch` (val MSE 0.01407), then `d_xhair_err` (0.00854).

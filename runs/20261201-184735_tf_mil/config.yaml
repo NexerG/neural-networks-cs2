@@ -1,0 +1,24 @@
+paths:
+  windows_dir: Scraper/kaggle/CS2CD/windows/kill_5s1s
+  manifest: data/cs2cd_split_manifest.json
+  runs_dir: runs
+seed: 0
+model:
+  type: transformer
+  d_model: 64
+  heads: 4
+  ff: 256
+  layers: 2
+  attn_dim: 64
+train:
+  lr: 0.001
+  bags_per_batch: 32
+  time_budget_min: 120
+  patience_min: 30
+  log_every: 50
+env:
+  config_path: configs\mil\tf_mil.yaml
+  python: 3.13.3
+  torch: 2.11.0+cu128
+  cuda: '12.8'
+  gpu: NVIDIA GeForce RTX 3080

@@ -57,8 +57,6 @@ Each training example is one **window** around one kill, seen from the **killer'
 
 **Why kills:** windows centred on the moment an enemy first becomes visible would need per-player line-of-sight, i.e. our own ray-casting against the map; the dataset's `is_spotted` is team-level only. Kills are exact, already-labelled events.
 
-**Victim view:** the victim's aim toward their killer is planned as test 2. It needs its own alignment, because a victim has no data after death.
-
 ## 5. Channels
 
 | # | Channel | Definition | Unit |

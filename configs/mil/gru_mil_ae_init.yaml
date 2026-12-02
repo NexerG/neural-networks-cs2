@@ -1,0 +1,17 @@
+paths:
+  windows_dir: Scraper/kaggle/CS2CD/windows/kill_5s1s
+  manifest: data/cs2cd_split_manifest.json
+  runs_dir: runs
+  init_ae_run: runs/20261201-141521_gru_base
+seed: 0
+model:
+  type: gru
+  hidden: 96
+  layers: 2
+  attn_dim: 64
+train:
+  lr: 0.001
+  bags_per_batch: 32
+  time_budget_min: 120
+  patience_min: 30
+  log_every: 50

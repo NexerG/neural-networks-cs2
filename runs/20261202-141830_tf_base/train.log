@@ -1,0 +1,376 @@
+14:18:30 run 20261202-141830_tf_base | {'config_path': 'configs\\transformer\\tf_base.yaml', 'python': '3.13.3', 'torch': '2.11.0+cu128', 'cuda': '12.8', 'gpu': 'NVIDIA GeForce RTX 3080'} | seed 0
+14:18:39 data: train (86481, 384, 9) val (18315, 384, 9) | loaded in 0:00:09
+14:18:40 model: 203,545 parameters | {'type': 'transformer', 'd_model': 64, 'heads': 4, 'ff': 256, 'layers': 2, 'latent': 16} | {'lr': 0.001, 'batch_size': 256, 'time_budget_min': 120, 'patience_min': 30, 'log_every': 200}
+14:19:01 epoch 1 step 200/338 loss 0.6009 | 2,494 win/s | epoch eta 0:00:14 | 0:00:20/2:00:00 | gpu 2.85 GB
+14:19:18 epoch 1 done | train 0.5608 val 0.5029 | 0:00:37 | 0:00:37/2:00:00
+14:19:39 epoch 2 step 200/338 loss 0.4680 | 2,483 win/s | epoch eta 0:00:14 | 0:00:57/2:00:00 | gpu 2.85 GB
+14:19:55 epoch 2 done | train 0.4622 val 0.4395 | 0:00:37 | 0:01:14/2:00:00
+14:20:16 epoch 3 step 200/338 loss 0.4126 | 2,503 win/s | epoch eta 0:00:14 | 0:01:34/2:00:00 | gpu 2.85 GB
+14:20:32 epoch 3 done | train 0.4003 val 0.3769 | 0:00:36 | 0:01:51/2:00:00
+14:20:52 epoch 4 step 200/338 loss 0.3577 | 2,562 win/s | epoch eta 0:00:13 | 0:02:11/2:00:00 | gpu 2.85 GB
+14:21:08 epoch 4 done | train 0.3468 val 0.3408 | 0:00:36 | 0:02:27/2:00:00
+14:21:29 epoch 5 step 200/338 loss 0.3191 | 2,524 win/s | epoch eta 0:00:13 | 0:02:47/2:00:00 | gpu 2.85 GB
+14:21:45 epoch 5 done | train 0.3214 val 0.3215 | 0:00:36 | 0:03:04/2:00:00
+14:22:05 epoch 6 step 200/338 loss 0.3136 | 2,585 win/s | epoch eta 0:00:13 | 0:03:24/2:00:00 | gpu 2.85 GB
+14:22:21 epoch 6 done | train 0.3052 val 0.3013 | 0:00:35 | 0:03:40/2:00:00
+14:22:41 epoch 7 step 200/338 loss 0.2848 | 2,539 win/s | epoch eta 0:00:13 | 0:04:00/2:00:00 | gpu 2.85 GB
+14:22:57 epoch 7 done | train 0.2831 val 0.2800 | 0:00:36 | 0:04:16/2:00:00
+14:23:17 epoch 8 step 200/338 loss 0.2670 | 2,547 win/s | epoch eta 0:00:13 | 0:04:36/2:00:00 | gpu 2.85 GB
+14:23:33 epoch 8 done | train 0.2670 val 0.2663 | 0:00:36 | 0:04:52/2:00:00
+14:23:54 epoch 9 step 200/338 loss 0.2626 | 2,511 win/s | epoch eta 0:00:14 | 0:05:13/2:00:00 | gpu 2.85 GB
+14:24:10 epoch 9 done | train 0.2594 val 0.2593 | 0:00:36 | 0:05:29/2:00:00
+14:24:31 epoch 10 step 200/338 loss 0.2495 | 2,529 win/s | epoch eta 0:00:13 | 0:05:49/2:00:00 | gpu 2.85 GB
+14:24:48 epoch 10 done | train 0.2484 val 0.2633 | 0:00:37 | 0:06:07/2:00:00
+14:25:09 epoch 11 step 200/338 loss 0.2412 | 2,460 win/s | epoch eta 0:00:14 | 0:06:27/2:00:00 | gpu 2.85 GB
+14:25:25 epoch 11 done | train 0.2383 val 0.2399 | 0:00:37 | 0:06:44/2:00:00
+14:25:47 epoch 12 step 200/338 loss 0.2300 | 2,450 win/s | epoch eta 0:00:14 | 0:07:05/2:00:00 | gpu 2.85 GB
+14:26:03 epoch 12 done | train 0.2258 val 0.2343 | 0:00:37 | 0:07:22/2:00:00
+14:26:25 epoch 13 step 200/338 loss 0.2228 | 2,449 win/s | epoch eta 0:00:14 | 0:07:43/2:00:00 | gpu 2.85 GB
+14:26:41 epoch 13 done | train 0.2148 val 0.2154 | 0:00:37 | 0:08:01/2:00:00
+14:27:02 epoch 14 step 200/338 loss 0.2062 | 2,495 win/s | epoch eta 0:00:14 | 0:08:21/2:00:00 | gpu 2.85 GB
+14:27:19 epoch 14 done | train 0.2021 val 0.2219 | 0:00:37 | 0:08:38/2:00:00
+14:27:40 epoch 15 step 200/338 loss 0.1871 | 2,531 win/s | epoch eta 0:00:13 | 0:08:58/2:00:00 | gpu 2.85 GB
+14:27:57 epoch 15 done | train 0.1929 val 0.1992 | 0:00:37 | 0:09:16/2:00:00
+14:28:19 epoch 16 step 200/338 loss 0.1736 | 2,398 win/s | epoch eta 0:00:14 | 0:09:37/2:00:00 | gpu 2.85 GB
+14:28:36 epoch 16 done | train 0.1747 val 0.1811 | 0:00:38 | 0:09:55/2:00:00
+14:28:57 epoch 17 step 200/338 loss 0.1627 | 2,389 win/s | epoch eta 0:00:14 | 0:10:16/2:00:00 | gpu 2.85 GB
+14:29:15 epoch 17 done | train 0.1642 val 0.1725 | 0:00:38 | 0:10:34/2:00:00
+14:29:36 epoch 18 step 200/338 loss 0.1561 | 2,398 win/s | epoch eta 0:00:14 | 0:10:55/2:00:00 | gpu 2.85 GB
+14:29:54 epoch 18 done | train 0.1620 val 0.1621 | 0:00:38 | 0:11:13/2:00:00
+14:30:15 epoch 19 step 200/338 loss 0.1543 | 2,400 win/s | epoch eta 0:00:14 | 0:11:34/2:00:00 | gpu 2.85 GB
+14:30:32 epoch 19 done | train 0.1547 val 0.1787 | 0:00:38 | 0:11:51/2:00:00
+14:30:54 epoch 20 step 200/338 loss 0.1594 | 2,397 win/s | epoch eta 0:00:14 | 0:12:13/2:00:00 | gpu 2.85 GB
+14:31:11 epoch 20 done | train 0.1518 val 0.1462 | 0:00:38 | 0:12:30/2:00:00
+14:31:33 epoch 21 step 200/338 loss 0.1381 | 2,401 win/s | epoch eta 0:00:14 | 0:12:52/2:00:00 | gpu 2.85 GB
+14:31:50 epoch 21 done | train 0.1408 val 0.1601 | 0:00:38 | 0:13:09/2:00:00
+14:32:12 epoch 22 step 200/338 loss 0.1330 | 2,396 win/s | epoch eta 0:00:14 | 0:13:30/2:00:00 | gpu 2.85 GB
+14:32:29 epoch 22 done | train 0.1328 val 0.1401 | 0:00:38 | 0:13:48/2:00:00
+14:32:51 epoch 23 step 200/338 loss 0.1288 | 2,397 win/s | epoch eta 0:00:14 | 0:14:09/2:00:00 | gpu 2.85 GB
+14:33:08 epoch 23 done | train 0.1288 val 0.1320 | 0:00:38 | 0:14:27/2:00:00
+14:33:29 epoch 24 step 200/338 loss 0.1365 | 2,396 win/s | epoch eta 0:00:14 | 0:14:48/2:00:00 | gpu 2.85 GB
+14:33:47 epoch 24 done | train 0.1358 val 0.1272 | 0:00:38 | 0:15:06/2:00:00
+14:34:08 epoch 25 step 200/338 loss 0.1239 | 2,387 win/s | epoch eta 0:00:14 | 0:15:27/2:00:00 | gpu 2.85 GB
+14:34:26 epoch 25 done | train 0.1203 val 0.1220 | 0:00:39 | 0:15:45/2:00:00
+14:34:48 epoch 26 step 200/338 loss 0.1315 | 2,334 win/s | epoch eta 0:00:15 | 0:16:07/2:00:00 | gpu 2.85 GB
+14:35:06 epoch 26 done | train 0.1268 val 0.1308 | 0:00:39 | 0:16:25/2:00:00
+14:35:28 epoch 27 step 200/338 loss 0.1090 | 2,346 win/s | epoch eta 0:00:15 | 0:16:47/2:00:00 | gpu 2.85 GB
+14:35:45 epoch 27 done | train 0.1123 val 0.1136 | 0:00:39 | 0:17:04/2:00:00
+14:36:07 epoch 28 step 200/338 loss 0.1063 | 2,346 win/s | epoch eta 0:00:15 | 0:17:26/2:00:00 | gpu 2.85 GB
+14:36:25 epoch 28 done | train 0.1073 val 0.1119 | 0:00:39 | 0:17:44/2:00:00
+14:36:46 epoch 29 step 200/338 loss 0.0996 | 2,391 win/s | epoch eta 0:00:14 | 0:18:05/2:00:00 | gpu 2.85 GB
+14:37:04 epoch 29 done | train 0.0978 val 0.1052 | 0:00:39 | 0:18:23/2:00:00
+14:37:26 epoch 30 step 200/338 loss 0.0943 | 2,348 win/s | epoch eta 0:00:15 | 0:18:45/2:00:00 | gpu 2.85 GB
+14:37:43 epoch 30 done | train 0.1013 val 0.1044 | 0:00:39 | 0:19:03/2:00:00
+14:38:05 epoch 31 step 200/338 loss 0.1167 | 2,412 win/s | epoch eta 0:00:14 | 0:19:24/2:00:00 | gpu 2.85 GB
+14:38:22 epoch 31 done | train 0.1104 val 0.0994 | 0:00:38 | 0:19:41/2:00:00
+14:38:44 epoch 32 step 200/338 loss 0.1286 | 2,383 win/s | epoch eta 0:00:14 | 0:20:03/2:00:00 | gpu 2.85 GB
+14:39:01 epoch 32 done | train 0.1186 val 0.1025 | 0:00:38 | 0:20:20/2:00:00
+14:39:23 epoch 33 step 200/338 loss 0.0928 | 2,391 win/s | epoch eta 0:00:14 | 0:20:42/2:00:00 | gpu 2.85 GB
+14:39:41 epoch 33 done | train 0.0940 val 0.0963 | 0:00:39 | 0:21:00/2:00:00
+14:40:03 epoch 34 step 200/338 loss 0.0852 | 2,326 win/s | epoch eta 0:00:15 | 0:21:22/2:00:00 | gpu 2.85 GB
+14:40:21 epoch 34 done | train 0.0902 val 0.0960 | 0:00:40 | 0:21:40/2:00:00
+14:40:43 epoch 35 step 200/338 loss 0.0839 | 2,325 win/s | epoch eta 0:00:15 | 0:22:02/2:00:00 | gpu 2.85 GB
+14:41:01 epoch 35 done | train 0.0830 val 0.0962 | 0:00:39 | 0:22:20/2:00:00
+14:41:23 epoch 36 step 200/338 loss 0.1011 | 2,364 win/s | epoch eta 0:00:14 | 0:22:42/2:00:00 | gpu 2.85 GB
+14:41:40 epoch 36 done | train 0.0923 val 0.0877 | 0:00:39 | 0:22:59/2:00:00
+14:42:03 epoch 37 step 200/338 loss 0.0781 | 2,315 win/s | epoch eta 0:00:15 | 0:23:22/2:00:00 | gpu 2.85 GB
+14:42:20 epoch 37 done | train 0.0960 val 0.1225 | 0:00:40 | 0:23:40/2:00:00
+14:42:43 epoch 38 step 200/338 loss 0.1004 | 2,346 win/s | epoch eta 0:00:15 | 0:24:01/2:00:00 | gpu 2.85 GB
+14:43:00 epoch 38 done | train 0.0940 val 0.0871 | 0:00:39 | 0:24:19/2:00:00
+14:43:23 epoch 39 step 200/338 loss 0.0775 | 2,306 win/s | epoch eta 0:00:15 | 0:24:42/2:00:00 | gpu 2.85 GB
+14:43:41 epoch 39 done | train 0.0780 val 0.0790 | 0:00:40 | 0:25:00/2:00:00
+14:44:03 epoch 40 step 200/338 loss 0.0773 | 2,337 win/s | epoch eta 0:00:15 | 0:25:22/2:00:00 | gpu 2.85 GB
+14:44:20 epoch 40 done | train 0.0741 val 0.0761 | 0:00:39 | 0:25:39/2:00:00
+14:44:42 epoch 41 step 200/338 loss 0.0955 | 2,382 win/s | epoch eta 0:00:14 | 0:26:01/2:00:00 | gpu 2.85 GB
+14:45:00 epoch 41 done | train 0.0857 val 0.0748 | 0:00:39 | 0:26:19/2:00:00
+14:45:22 epoch 42 step 200/338 loss 0.0747 | 2,334 win/s | epoch eta 0:00:15 | 0:26:41/2:00:00 | gpu 2.85 GB
+14:45:40 epoch 42 done | train 0.0715 val 0.0743 | 0:00:39 | 0:26:59/2:00:00
+14:46:02 epoch 43 step 200/338 loss 0.0765 | 2,362 win/s | epoch eta 0:00:14 | 0:27:20/2:00:00 | gpu 2.85 GB
+14:46:19 epoch 43 done | train 0.0730 val 0.0703 | 0:00:39 | 0:27:38/2:00:00
+14:46:41 epoch 44 step 200/338 loss 0.0690 | 2,357 win/s | epoch eta 0:00:14 | 0:28:00/2:00:00 | gpu 2.85 GB
+14:46:58 epoch 44 done | train 0.0674 val 0.0682 | 0:00:39 | 0:28:17/2:00:00
+14:47:20 epoch 45 step 200/338 loss 0.0617 | 2,385 win/s | epoch eta 0:00:14 | 0:28:39/2:00:00 | gpu 2.85 GB
+14:47:37 epoch 45 done | train 0.0615 val 0.0662 | 0:00:39 | 0:28:56/2:00:00
+14:47:59 epoch 46 step 200/338 loss 0.1472 | 2,359 win/s | epoch eta 0:00:14 | 0:29:18/2:00:00 | gpu 2.85 GB
+14:48:17 epoch 46 done | train 0.1383 val 0.0990 | 0:00:39 | 0:29:36/2:00:00
+14:48:39 epoch 47 step 200/338 loss 0.0923 | 2,333 win/s | epoch eta 0:00:15 | 0:29:58/2:00:00 | gpu 2.85 GB
+14:48:56 epoch 47 done | train 0.0937 val 0.1075 | 0:00:39 | 0:30:15/2:00:00
+14:49:19 epoch 48 step 200/338 loss 0.0767 | 2,325 win/s | epoch eta 0:00:15 | 0:30:37/2:00:00 | gpu 2.85 GB
+14:49:36 epoch 48 done | train 0.0713 val 0.0699 | 0:00:40 | 0:30:56/2:00:00
+14:49:59 epoch 49 step 200/338 loss 0.0593 | 2,350 win/s | epoch eta 0:00:15 | 0:31:17/2:00:00 | gpu 2.85 GB
+14:50:16 epoch 49 done | train 0.0620 val 0.0620 | 0:00:39 | 0:31:35/2:00:00
+14:50:38 epoch 50 step 200/338 loss 0.0599 | 2,369 win/s | epoch eta 0:00:14 | 0:31:57/2:00:00 | gpu 2.85 GB
+14:50:55 epoch 50 done | train 0.0581 val 0.0598 | 0:00:39 | 0:32:14/2:00:00
+14:51:17 epoch 51 step 200/338 loss 0.0553 | 2,367 win/s | epoch eta 0:00:14 | 0:32:36/2:00:00 | gpu 2.85 GB
+14:51:35 epoch 51 done | train 0.0537 val 0.0540 | 0:00:39 | 0:32:54/2:00:00
+14:51:56 epoch 52 step 200/338 loss 0.0505 | 2,385 win/s | epoch eta 0:00:14 | 0:33:15/2:00:00 | gpu 2.85 GB
+14:52:14 epoch 52 done | train 0.0503 val 0.0531 | 0:00:39 | 0:33:33/2:00:00
+14:52:36 epoch 53 step 200/338 loss 0.0483 | 2,348 win/s | epoch eta 0:00:15 | 0:33:55/2:00:00 | gpu 2.85 GB
+14:52:53 epoch 53 done | train 0.0477 val 0.0513 | 0:00:39 | 0:34:12/2:00:00
+14:53:15 epoch 54 step 200/338 loss 0.0452 | 2,395 win/s | epoch eta 0:00:14 | 0:34:34/2:00:00 | gpu 2.85 GB
+14:53:32 epoch 54 done | train 0.0453 val 0.0513 | 0:00:38 | 0:34:51/2:00:00
+14:53:54 epoch 55 step 200/338 loss 0.1178 | 2,384 win/s | epoch eta 0:00:14 | 0:35:12/2:00:00 | gpu 2.85 GB
+14:54:11 epoch 55 done | train 0.1110 val 0.1056 | 0:00:38 | 0:35:30/2:00:00
+14:54:33 epoch 56 step 200/338 loss 0.0634 | 2,393 win/s | epoch eta 0:00:14 | 0:35:51/2:00:00 | gpu 2.85 GB
+14:54:50 epoch 56 done | train 0.0582 val 0.0517 | 0:00:38 | 0:36:09/2:00:00
+14:55:12 epoch 57 step 200/338 loss 0.0467 | 2,362 win/s | epoch eta 0:00:14 | 0:36:31/2:00:00 | gpu 2.85 GB
+14:55:29 epoch 57 done | train 0.0453 val 0.0463 | 0:00:39 | 0:36:48/2:00:00
+14:55:51 epoch 58 step 200/338 loss 0.0419 | 2,329 win/s | epoch eta 0:00:15 | 0:37:10/2:00:00 | gpu 2.85 GB
+14:56:09 epoch 58 done | train 0.0411 val 0.0441 | 0:00:40 | 0:37:28/2:00:00
+14:56:31 epoch 59 step 200/338 loss 0.0395 | 2,328 win/s | epoch eta 0:00:15 | 0:37:50/2:00:00 | gpu 2.85 GB
+14:56:49 epoch 59 done | train 0.0402 val 0.0446 | 0:00:39 | 0:38:08/2:00:00
+14:57:11 epoch 60 step 200/338 loss 0.0432 | 2,375 win/s | epoch eta 0:00:14 | 0:38:30/2:00:00 | gpu 2.85 GB
+14:57:28 epoch 60 done | train 0.0416 val 0.0410 | 0:00:39 | 0:38:47/2:00:00
+14:57:50 epoch 61 step 200/338 loss 0.0397 | 2,358 win/s | epoch eta 0:00:14 | 0:39:09/2:00:00 | gpu 2.85 GB
+14:58:07 epoch 61 done | train 0.0387 val 0.0403 | 0:00:39 | 0:39:26/2:00:00
+14:58:29 epoch 62 step 200/338 loss 0.0359 | 2,394 win/s | epoch eta 0:00:14 | 0:39:48/2:00:00 | gpu 2.85 GB
+14:58:46 epoch 62 done | train 0.0426 val 0.0520 | 0:00:38 | 0:40:05/2:00:00
+14:59:08 epoch 63 step 200/338 loss 0.0375 | 2,391 win/s | epoch eta 0:00:14 | 0:40:27/2:00:00 | gpu 2.85 GB
+14:59:25 epoch 63 done | train 0.0372 val 0.0383 | 0:00:38 | 0:40:44/2:00:00
+14:59:47 epoch 64 step 200/338 loss 0.0359 | 2,395 win/s | epoch eta 0:00:14 | 0:41:06/2:00:00 | gpu 2.85 GB
+15:00:04 epoch 64 done | train 0.0358 val 0.0395 | 0:00:38 | 0:41:23/2:00:00
+15:00:26 epoch 65 step 200/338 loss 0.0364 | 2,397 win/s | epoch eta 0:00:14 | 0:41:45/2:00:00 | gpu 2.85 GB
+15:00:43 epoch 65 done | train 0.0643 val 0.1505 | 0:00:38 | 0:42:02/2:00:00
+15:01:05 epoch 66 step 200/338 loss 0.0900 | 2,393 win/s | epoch eta 0:00:14 | 0:42:23/2:00:00 | gpu 2.85 GB
+15:01:22 epoch 66 done | train 0.0793 val 0.0481 | 0:00:38 | 0:42:41/2:00:00
+15:01:44 epoch 67 step 200/338 loss 0.0612 | 2,394 win/s | epoch eta 0:00:14 | 0:43:02/2:00:00 | gpu 2.85 GB
+15:02:01 epoch 67 done | train 0.0719 val 0.0666 | 0:00:38 | 0:43:20/2:00:00
+15:02:23 epoch 68 step 200/338 loss 0.0489 | 2,393 win/s | epoch eta 0:00:14 | 0:43:41/2:00:00 | gpu 2.85 GB
+15:02:40 epoch 68 done | train 0.0648 val 0.0643 | 0:00:38 | 0:43:59/2:00:00
+15:03:01 epoch 69 step 200/338 loss 0.0725 | 2,394 win/s | epoch eta 0:00:14 | 0:44:20/2:00:00 | gpu 2.85 GB
+15:03:19 epoch 69 done | train 0.0657 val 0.0489 | 0:00:38 | 0:44:38/2:00:00
+15:03:40 epoch 70 step 200/338 loss 0.0507 | 2,394 win/s | epoch eta 0:00:14 | 0:44:59/2:00:00 | gpu 2.85 GB
+15:03:58 epoch 70 done | train 0.0492 val 0.0419 | 0:00:38 | 0:45:17/2:00:00
+15:04:19 epoch 71 step 200/338 loss 0.0375 | 2,394 win/s | epoch eta 0:00:14 | 0:45:38/2:00:00 | gpu 2.85 GB
+15:04:36 epoch 71 done | train 0.0373 val 0.0380 | 0:00:38 | 0:45:56/2:00:00
+15:04:58 epoch 72 step 200/338 loss 0.0349 | 2,394 win/s | epoch eta 0:00:14 | 0:46:17/2:00:00 | gpu 2.85 GB
+15:05:15 epoch 72 done | train 0.0343 val 0.0363 | 0:00:38 | 0:46:34/2:00:00
+15:05:37 epoch 73 step 200/338 loss 0.0331 | 2,393 win/s | epoch eta 0:00:14 | 0:46:56/2:00:00 | gpu 2.85 GB
+15:05:54 epoch 73 done | train 0.0330 val 0.0346 | 0:00:38 | 0:47:13/2:00:00
+15:06:16 epoch 74 step 200/338 loss 0.0324 | 2,394 win/s | epoch eta 0:00:14 | 0:47:35/2:00:00 | gpu 2.85 GB
+15:06:33 epoch 74 done | train 0.0321 val 0.0338 | 0:00:38 | 0:47:52/2:00:00
+15:06:55 epoch 75 step 200/338 loss 0.0309 | 2,395 win/s | epoch eta 0:00:14 | 0:48:14/2:00:00 | gpu 2.85 GB
+15:07:12 epoch 75 done | train 0.0312 val 0.0344 | 0:00:38 | 0:48:31/2:00:00
+15:07:34 epoch 76 step 200/338 loss 0.0302 | 2,394 win/s | epoch eta 0:00:14 | 0:48:52/2:00:00 | gpu 2.85 GB
+15:07:51 epoch 76 done | train 0.0384 val 0.0647 | 0:00:38 | 0:49:10/2:00:00
+15:08:13 epoch 77 step 200/338 loss 0.0651 | 2,395 win/s | epoch eta 0:00:14 | 0:49:31/2:00:00 | gpu 2.85 GB
+15:08:30 epoch 77 done | train 0.0535 val 0.0351 | 0:00:38 | 0:49:49/2:00:00
+15:08:51 epoch 78 step 200/338 loss 0.0360 | 2,393 win/s | epoch eta 0:00:14 | 0:50:10/2:00:00 | gpu 2.85 GB
+15:09:09 epoch 78 done | train 0.0377 val 0.0350 | 0:00:38 | 0:50:28/2:00:00
+15:09:30 epoch 79 step 200/338 loss 0.0311 | 2,394 win/s | epoch eta 0:00:14 | 0:50:49/2:00:00 | gpu 2.85 GB
+15:09:48 epoch 79 done | train 0.0308 val 0.0308 | 0:00:38 | 0:51:07/2:00:00
+15:10:09 epoch 80 step 200/338 loss 0.0293 | 2,394 win/s | epoch eta 0:00:14 | 0:51:28/2:00:00 | gpu 2.85 GB
+15:10:26 epoch 80 done | train 0.0288 val 0.0307 | 0:00:38 | 0:51:46/2:00:00
+15:10:48 epoch 81 step 200/338 loss 0.0273 | 2,395 win/s | epoch eta 0:00:14 | 0:52:07/2:00:00 | gpu 2.85 GB
+15:11:05 epoch 81 done | train 0.0277 val 0.0298 | 0:00:38 | 0:52:24/2:00:00
+15:11:27 epoch 82 step 200/338 loss 0.0267 | 2,393 win/s | epoch eta 0:00:14 | 0:52:46/2:00:00 | gpu 2.85 GB
+15:11:44 epoch 82 done | train 0.0273 val 0.0328 | 0:00:38 | 0:53:03/2:00:00
+15:12:06 epoch 83 step 200/338 loss 0.0583 | 2,394 win/s | epoch eta 0:00:14 | 0:53:25/2:00:00 | gpu 2.85 GB
+15:12:23 epoch 83 done | train 0.0478 val 0.0356 | 0:00:38 | 0:53:42/2:00:00
+15:12:45 epoch 84 step 200/338 loss 0.0415 | 2,394 win/s | epoch eta 0:00:14 | 0:54:04/2:00:00 | gpu 2.85 GB
+15:13:02 epoch 84 done | train 0.0454 val 0.0433 | 0:00:38 | 0:54:21/2:00:00
+15:13:24 epoch 85 step 200/338 loss 0.0508 | 2,395 win/s | epoch eta 0:00:14 | 0:54:42/2:00:00 | gpu 2.85 GB
+15:13:41 epoch 85 done | train 0.0443 val 0.0380 | 0:00:38 | 0:55:00/2:00:00
+15:14:03 epoch 86 step 200/338 loss 0.0452 | 2,394 win/s | epoch eta 0:00:14 | 0:55:21/2:00:00 | gpu 2.85 GB
+15:14:20 epoch 86 done | train 0.0380 val 0.0289 | 0:00:38 | 0:55:39/2:00:00
+15:14:41 epoch 87 step 200/338 loss 0.0350 | 2,395 win/s | epoch eta 0:00:14 | 0:56:00/2:00:00 | gpu 2.85 GB
+15:14:59 epoch 87 done | train 0.0319 val 0.0295 | 0:00:38 | 0:56:18/2:00:00
+15:15:20 epoch 88 step 200/338 loss 0.0257 | 2,394 win/s | epoch eta 0:00:14 | 0:56:39/2:00:00 | gpu 2.85 GB
+15:15:38 epoch 88 done | train 0.0257 val 0.0285 | 0:00:38 | 0:56:57/2:00:00
+15:15:59 epoch 89 step 200/338 loss 0.0283 | 2,395 win/s | epoch eta 0:00:14 | 0:57:18/2:00:00 | gpu 2.85 GB
+15:16:16 epoch 89 done | train 0.0265 val 0.0266 | 0:00:38 | 0:57:36/2:00:00
+15:16:38 epoch 90 step 200/338 loss 0.0328 | 2,395 win/s | epoch eta 0:00:14 | 0:57:57/2:00:00 | gpu 2.85 GB
+15:16:55 epoch 90 done | train 0.0333 val 0.0270 | 0:00:38 | 0:58:14/2:00:00
+15:17:17 epoch 91 step 200/338 loss 0.0237 | 2,394 win/s | epoch eta 0:00:14 | 0:58:36/2:00:00 | gpu 2.85 GB
+15:17:34 epoch 91 done | train 0.0361 val 0.0578 | 0:00:38 | 0:58:53/2:00:00
+15:17:56 epoch 92 step 200/338 loss 0.0390 | 2,389 win/s | epoch eta 0:00:14 | 0:59:15/2:00:00 | gpu 2.85 GB
+15:18:13 epoch 92 done | train 0.0352 val 0.0347 | 0:00:38 | 0:59:32/2:00:00
+15:18:35 epoch 93 step 200/338 loss 0.0251 | 2,396 win/s | epoch eta 0:00:14 | 0:59:54/2:00:00 | gpu 2.85 GB
+15:18:52 epoch 93 done | train 0.0252 val 0.0254 | 0:00:38 | 1:00:11/2:00:00
+15:19:14 epoch 94 step 200/338 loss 0.0266 | 2,395 win/s | epoch eta 0:00:14 | 1:00:33/2:00:00 | gpu 2.85 GB
+15:19:31 epoch 94 done | train 0.0253 val 0.0245 | 0:00:38 | 1:00:50/2:00:00
+15:19:53 epoch 95 step 200/338 loss 0.0223 | 2,392 win/s | epoch eta 0:00:14 | 1:01:12/2:00:00 | gpu 2.85 GB
+15:20:10 epoch 95 done | train 0.0226 val 0.0248 | 0:00:38 | 1:01:29/2:00:00
+15:20:32 epoch 96 step 200/338 loss 0.0222 | 2,394 win/s | epoch eta 0:00:14 | 1:01:50/2:00:00 | gpu 2.85 GB
+15:20:49 epoch 96 done | train 0.0220 val 0.0238 | 0:00:38 | 1:02:08/2:00:00
+15:21:11 epoch 97 step 200/338 loss 0.0224 | 2,394 win/s | epoch eta 0:00:14 | 1:02:29/2:00:00 | gpu 2.85 GB
+15:21:28 epoch 97 done | train 0.0218 val 0.0235 | 0:00:38 | 1:02:47/2:00:00
+15:21:49 epoch 98 step 200/338 loss 0.0212 | 2,393 win/s | epoch eta 0:00:14 | 1:03:08/2:00:00 | gpu 2.85 GB
+15:22:07 epoch 98 done | train 0.0212 val 0.0248 | 0:00:38 | 1:03:26/2:00:00
+15:22:28 epoch 99 step 200/338 loss 0.0216 | 2,394 win/s | epoch eta 0:00:14 | 1:03:47/2:00:00 | gpu 2.85 GB
+15:22:46 epoch 99 done | train 0.0215 val 0.0236 | 0:00:38 | 1:04:05/2:00:00
+15:23:07 epoch 100 step 200/338 loss 0.0215 | 2,394 win/s | epoch eta 0:00:14 | 1:04:26/2:00:00 | gpu 2.85 GB
+15:23:24 epoch 100 done | train 0.0213 val 0.0238 | 0:00:38 | 1:04:43/2:00:00
+15:23:46 epoch 101 step 200/338 loss 0.0315 | 2,395 win/s | epoch eta 0:00:14 | 1:05:05/2:00:00 | gpu 2.85 GB
+15:24:03 epoch 101 done | train 0.0471 val 0.2215 | 0:00:38 | 1:05:22/2:00:00
+15:24:25 epoch 102 step 200/338 loss 0.1128 | 2,390 win/s | epoch eta 0:00:14 | 1:05:44/2:00:00 | gpu 2.85 GB
+15:24:42 epoch 102 done | train 0.0837 val 0.0536 | 0:00:38 | 1:06:01/2:00:00
+15:25:04 epoch 103 step 200/338 loss 0.0386 | 2,392 win/s | epoch eta 0:00:14 | 1:06:23/2:00:00 | gpu 2.85 GB
+15:25:21 epoch 103 done | train 0.0470 val 0.0501 | 0:00:38 | 1:06:40/2:00:00
+15:25:43 epoch 104 step 200/338 loss 0.0321 | 2,396 win/s | epoch eta 0:00:14 | 1:07:02/2:00:00 | gpu 2.85 GB
+15:26:00 epoch 104 done | train 0.0314 val 0.0418 | 0:00:38 | 1:07:19/2:00:00
+15:26:22 epoch 105 step 200/338 loss 0.0386 | 2,394 win/s | epoch eta 0:00:14 | 1:07:41/2:00:00 | gpu 2.85 GB
+15:26:39 epoch 105 done | train 0.0364 val 0.0292 | 0:00:38 | 1:07:58/2:00:00
+15:27:01 epoch 106 step 200/338 loss 0.0280 | 2,392 win/s | epoch eta 0:00:14 | 1:08:19/2:00:00 | gpu 2.85 GB
+15:27:18 epoch 106 done | train 0.0284 val 0.0430 | 0:00:38 | 1:08:37/2:00:00
+15:27:40 epoch 107 step 200/338 loss 0.0271 | 2,389 win/s | epoch eta 0:00:14 | 1:08:58/2:00:00 | gpu 2.85 GB
+15:27:57 epoch 107 done | train 0.0249 val 0.0248 | 0:00:38 | 1:09:16/2:00:00
+15:28:19 epoch 108 step 200/338 loss 0.0244 | 2,395 win/s | epoch eta 0:00:14 | 1:09:37/2:00:00 | gpu 2.85 GB
+15:28:36 epoch 108 done | train 0.0232 val 0.0241 | 0:00:38 | 1:09:55/2:00:00
+15:28:57 epoch 109 step 200/338 loss 0.0206 | 2,395 win/s | epoch eta 0:00:14 | 1:10:16/2:00:00 | gpu 2.85 GB
+15:29:15 epoch 109 done | train 0.0420 val 0.0414 | 0:00:38 | 1:10:34/2:00:00
+15:29:36 epoch 110 step 200/338 loss 0.0279 | 2,394 win/s | epoch eta 0:00:14 | 1:10:55/2:00:00 | gpu 2.85 GB
+15:29:54 epoch 110 done | train 0.0483 val 0.0919 | 0:00:38 | 1:11:13/2:00:00
+15:30:15 epoch 111 step 200/338 loss 0.0738 | 2,394 win/s | epoch eta 0:00:14 | 1:11:34/2:00:00 | gpu 2.85 GB
+15:30:32 epoch 111 done | train 0.0649 val 0.0400 | 0:00:38 | 1:11:51/2:00:00
+15:30:54 epoch 112 step 200/338 loss 0.0310 | 2,395 win/s | epoch eta 0:00:14 | 1:12:13/2:00:00 | gpu 2.85 GB
+15:31:11 epoch 112 done | train 0.0291 val 0.0279 | 0:00:38 | 1:12:30/2:00:00
+15:31:33 epoch 113 step 200/338 loss 0.0257 | 2,394 win/s | epoch eta 0:00:14 | 1:12:52/2:00:00 | gpu 2.85 GB
+15:31:50 epoch 113 done | train 0.0251 val 0.0257 | 0:00:38 | 1:13:09/2:00:00
+15:32:12 epoch 114 step 200/338 loss 0.0233 | 2,392 win/s | epoch eta 0:00:14 | 1:13:31/2:00:00 | gpu 2.85 GB
+15:32:29 epoch 114 done | train 0.0225 val 0.0244 | 0:00:38 | 1:13:48/2:00:00
+15:32:51 epoch 115 step 200/338 loss 0.0218 | 2,392 win/s | epoch eta 0:00:14 | 1:14:10/2:00:00 | gpu 2.85 GB
+15:33:08 epoch 115 done | train 0.0214 val 0.0232 | 0:00:38 | 1:14:27/2:00:00
+15:33:30 epoch 116 step 200/338 loss 0.0215 | 2,392 win/s | epoch eta 0:00:14 | 1:14:49/2:00:00 | gpu 2.85 GB
+15:33:47 epoch 116 done | train 0.0209 val 0.0227 | 0:00:38 | 1:15:06/2:00:00
+15:34:09 epoch 117 step 200/338 loss 0.0221 | 2,391 win/s | epoch eta 0:00:14 | 1:15:28/2:00:00 | gpu 2.85 GB
+15:34:26 epoch 117 done | train 0.0212 val 0.0219 | 0:00:38 | 1:15:45/2:00:00
+15:34:48 epoch 118 step 200/338 loss 0.0199 | 2,392 win/s | epoch eta 0:00:14 | 1:16:07/2:00:00 | gpu 2.85 GB
+15:35:05 epoch 118 done | train 0.0202 val 0.0230 | 0:00:38 | 1:16:24/2:00:00
+15:35:27 epoch 119 step 200/338 loss 0.0208 | 2,393 win/s | epoch eta 0:00:14 | 1:16:45/2:00:00 | gpu 2.85 GB
+15:35:44 epoch 119 done | train 0.0304 val 0.0672 | 0:00:38 | 1:17:03/2:00:00
+15:36:06 epoch 120 step 200/338 loss 0.0334 | 2,385 win/s | epoch eta 0:00:14 | 1:17:24/2:00:00 | gpu 2.85 GB
+15:36:23 epoch 120 done | train 0.0295 val 0.0407 | 0:00:39 | 1:17:42/2:00:00
+15:36:45 epoch 121 step 200/338 loss 0.0237 | 2,394 win/s | epoch eta 0:00:14 | 1:18:03/2:00:00 | gpu 2.85 GB
+15:37:02 epoch 121 done | train 0.0313 val 0.0541 | 0:00:38 | 1:18:21/2:00:00
+15:37:24 epoch 122 step 200/338 loss 0.0378 | 2,395 win/s | epoch eta 0:00:14 | 1:18:42/2:00:00 | gpu 2.85 GB
+15:37:41 epoch 122 done | train 0.0345 val 0.0245 | 0:00:38 | 1:19:00/2:00:00
+15:38:02 epoch 123 step 200/338 loss 0.0213 | 2,390 win/s | epoch eta 0:00:14 | 1:19:21/2:00:00 | gpu 2.85 GB
+15:38:20 epoch 123 done | train 0.0217 val 0.0265 | 0:00:39 | 1:19:39/2:00:00
+15:38:41 epoch 124 step 200/338 loss 0.0210 | 2,393 win/s | epoch eta 0:00:14 | 1:20:00/2:00:00 | gpu 2.85 GB
+15:38:59 epoch 124 done | train 0.0248 val 0.0388 | 0:00:38 | 1:20:18/2:00:00
+15:39:20 epoch 125 step 200/338 loss 0.0250 | 2,395 win/s | epoch eta 0:00:14 | 1:20:39/2:00:00 | gpu 2.85 GB
+15:39:38 epoch 125 done | train 0.0251 val 0.0247 | 0:00:38 | 1:20:57/2:00:00
+15:39:59 epoch 126 step 200/338 loss 0.0210 | 2,392 win/s | epoch eta 0:00:14 | 1:21:18/2:00:00 | gpu 2.85 GB
+15:40:16 epoch 126 done | train 0.0342 val 0.0314 | 0:00:38 | 1:21:36/2:00:00
+15:40:38 epoch 127 step 200/338 loss 0.0378 | 2,394 win/s | epoch eta 0:00:14 | 1:21:57/2:00:00 | gpu 2.85 GB
+15:40:55 epoch 127 done | train 0.0310 val 0.0226 | 0:00:38 | 1:22:14/2:00:00
+15:41:17 epoch 128 step 200/338 loss 0.0305 | 2,393 win/s | epoch eta 0:00:14 | 1:22:36/2:00:00 | gpu 2.85 GB
+15:41:34 epoch 128 done | train 0.0284 val 0.0221 | 0:00:38 | 1:22:53/2:00:00
+15:41:56 epoch 129 step 200/338 loss 0.0193 | 2,393 win/s | epoch eta 0:00:14 | 1:23:15/2:00:00 | gpu 2.85 GB
+15:42:13 epoch 129 done | train 0.0207 val 0.0472 | 0:00:38 | 1:23:32/2:00:00
+15:42:35 epoch 130 step 200/338 loss 0.0330 | 2,390 win/s | epoch eta 0:00:14 | 1:23:54/2:00:00 | gpu 2.85 GB
+15:42:52 epoch 130 done | train 0.0287 val 0.0248 | 0:00:38 | 1:24:11/2:00:00
+15:43:14 epoch 131 step 200/338 loss 0.0237 | 2,392 win/s | epoch eta 0:00:14 | 1:24:33/2:00:00 | gpu 2.85 GB
+15:43:31 epoch 131 done | train 0.0226 val 0.0220 | 0:00:38 | 1:24:50/2:00:00
+15:43:53 epoch 132 step 200/338 loss 0.0308 | 2,393 win/s | epoch eta 0:00:14 | 1:25:12/2:00:00 | gpu 2.85 GB
+15:44:10 epoch 132 done | train 0.0276 val 0.0224 | 0:00:38 | 1:25:29/2:00:00
+15:44:32 epoch 133 step 200/338 loss 0.0330 | 2,393 win/s | epoch eta 0:00:14 | 1:25:50/2:00:00 | gpu 2.85 GB
+15:44:49 epoch 133 done | train 0.0303 val 0.0222 | 0:00:38 | 1:26:08/2:00:00
+15:45:11 epoch 134 step 200/338 loss 0.0537 | 2,395 win/s | epoch eta 0:00:14 | 1:26:29/2:00:00 | gpu 2.85 GB
+15:45:28 epoch 134 done | train 0.0562 val 0.0533 | 0:00:38 | 1:26:47/2:00:00
+15:45:49 epoch 135 step 200/338 loss 0.0310 | 2,395 win/s | epoch eta 0:00:14 | 1:27:08/2:00:00 | gpu 2.85 GB
+15:46:07 epoch 135 done | train 0.0291 val 0.0292 | 0:00:38 | 1:27:26/2:00:00
+15:46:28 epoch 136 step 200/338 loss 0.0211 | 2,392 win/s | epoch eta 0:00:14 | 1:27:47/2:00:00 | gpu 2.85 GB
+15:46:46 epoch 136 done | train 0.0204 val 0.0208 | 0:00:38 | 1:28:05/2:00:00
+15:47:07 epoch 137 step 200/338 loss 0.0187 | 2,392 win/s | epoch eta 0:00:14 | 1:28:26/2:00:00 | gpu 2.85 GB
+15:47:24 epoch 137 done | train 0.0187 val 0.0201 | 0:00:38 | 1:28:43/2:00:00
+15:47:46 epoch 138 step 200/338 loss 0.0181 | 2,384 win/s | epoch eta 0:00:14 | 1:29:05/2:00:00 | gpu 2.85 GB
+15:48:03 epoch 138 done | train 0.0181 val 0.0200 | 0:00:38 | 1:29:22/2:00:00
+15:48:25 epoch 139 step 200/338 loss 0.0178 | 2,391 win/s | epoch eta 0:00:14 | 1:29:44/2:00:00 | gpu 2.85 GB
+15:48:42 epoch 139 done | train 0.0178 val 0.0199 | 0:00:38 | 1:30:01/2:00:00
+15:49:04 epoch 140 step 200/338 loss 0.0175 | 2,382 win/s | epoch eta 0:00:14 | 1:30:23/2:00:00 | gpu 2.85 GB
+15:49:21 epoch 140 done | train 0.0176 val 0.0193 | 0:00:38 | 1:30:40/2:00:00
+15:49:43 epoch 141 step 200/338 loss 0.0176 | 2,394 win/s | epoch eta 0:00:14 | 1:31:02/2:00:00 | gpu 2.85 GB
+15:50:00 epoch 141 done | train 0.0175 val 0.0192 | 0:00:38 | 1:31:19/2:00:00
+15:50:22 epoch 142 step 200/338 loss 0.0180 | 2,385 win/s | epoch eta 0:00:14 | 1:31:41/2:00:00 | gpu 2.85 GB
+15:50:39 epoch 142 done | train 0.0221 val 0.0215 | 0:00:38 | 1:31:58/2:00:00
+15:51:01 epoch 143 step 200/338 loss 0.0227 | 2,392 win/s | epoch eta 0:00:14 | 1:32:20/2:00:00 | gpu 2.85 GB
+15:51:18 epoch 143 done | train 0.0206 val 0.0189 | 0:00:38 | 1:32:37/2:00:00
+15:51:40 epoch 144 step 200/338 loss 0.0174 | 2,392 win/s | epoch eta 0:00:14 | 1:32:59/2:00:00 | gpu 2.85 GB
+15:51:57 epoch 144 done | train 0.0174 val 0.0195 | 0:00:38 | 1:33:16/2:00:00
+15:52:19 epoch 145 step 200/338 loss 0.0170 | 2,391 win/s | epoch eta 0:00:14 | 1:33:38/2:00:00 | gpu 2.85 GB
+15:52:36 epoch 145 done | train 0.0172 val 0.0187 | 0:00:38 | 1:33:55/2:00:00
+15:52:58 epoch 146 step 200/338 loss 0.0169 | 2,392 win/s | epoch eta 0:00:14 | 1:34:17/2:00:00 | gpu 2.85 GB
+15:53:15 epoch 146 done | train 0.0168 val 0.0193 | 0:00:38 | 1:34:34/2:00:00
+15:53:37 epoch 147 step 200/338 loss 0.0167 | 2,391 win/s | epoch eta 0:00:14 | 1:34:55/2:00:00 | gpu 2.85 GB
+15:53:54 epoch 147 done | train 0.0167 val 0.0185 | 0:00:38 | 1:35:13/2:00:00
+15:54:16 epoch 148 step 200/338 loss 0.0169 | 2,391 win/s | epoch eta 0:00:14 | 1:35:34/2:00:00 | gpu 2.85 GB
+15:54:33 epoch 148 done | train 0.0170 val 0.0188 | 0:00:38 | 1:35:52/2:00:00
+15:54:55 epoch 149 step 200/338 loss 0.0169 | 2,392 win/s | epoch eta 0:00:14 | 1:36:13/2:00:00 | gpu 2.85 GB
+15:55:12 epoch 149 done | train 0.0434 val 0.0666 | 0:00:38 | 1:36:31/2:00:00
+15:55:34 epoch 150 step 200/338 loss 0.0783 | 2,393 win/s | epoch eta 0:00:14 | 1:36:52/2:00:00 | gpu 2.85 GB
+15:55:51 epoch 150 done | train 0.0578 val 0.0276 | 0:00:38 | 1:37:10/2:00:00
+15:56:12 epoch 151 step 200/338 loss 0.0383 | 2,394 win/s | epoch eta 0:00:14 | 1:37:31/2:00:00 | gpu 2.85 GB
+15:56:30 epoch 151 done | train 0.0342 val 0.0323 | 0:00:38 | 1:37:49/2:00:00
+15:56:51 epoch 152 step 200/338 loss 0.0268 | 2,395 win/s | epoch eta 0:00:14 | 1:38:10/2:00:00 | gpu 2.85 GB
+15:57:08 epoch 152 done | train 0.0241 val 0.0211 | 0:00:38 | 1:38:28/2:00:00
+15:57:30 epoch 153 step 200/338 loss 0.0187 | 2,394 win/s | epoch eta 0:00:14 | 1:38:49/2:00:00 | gpu 2.85 GB
+15:57:47 epoch 153 done | train 0.0185 val 0.0194 | 0:00:38 | 1:39:07/2:00:00
+15:58:09 epoch 154 step 200/338 loss 0.0173 | 2,379 win/s | epoch eta 0:00:14 | 1:39:28/2:00:00 | gpu 2.85 GB
+15:58:27 epoch 154 done | train 0.0173 val 0.0184 | 0:00:39 | 1:39:46/2:00:00
+15:58:48 epoch 155 step 200/338 loss 0.0166 | 2,393 win/s | epoch eta 0:00:14 | 1:40:07/2:00:00 | gpu 2.85 GB
+15:59:05 epoch 155 done | train 0.0167 val 0.0180 | 0:00:38 | 1:40:25/2:00:00
+15:59:27 epoch 156 step 200/338 loss 0.0166 | 2,392 win/s | epoch eta 0:00:14 | 1:40:46/2:00:00 | gpu 2.85 GB
+15:59:44 epoch 156 done | train 0.0165 val 0.0179 | 0:00:38 | 1:41:03/2:00:00
+16:00:06 epoch 157 step 200/338 loss 0.0161 | 2,393 win/s | epoch eta 0:00:14 | 1:41:25/2:00:00 | gpu 2.85 GB
+16:00:23 epoch 157 done | train 0.0163 val 0.0185 | 0:00:38 | 1:41:42/2:00:00
+16:00:45 epoch 158 step 200/338 loss 0.0162 | 2,391 win/s | epoch eta 0:00:14 | 1:42:04/2:00:00 | gpu 2.85 GB
+16:01:02 epoch 158 done | train 0.0162 val 0.0182 | 0:00:38 | 1:42:21/2:00:00
+16:01:24 epoch 159 step 200/338 loss 0.0159 | 2,391 win/s | epoch eta 0:00:14 | 1:42:43/2:00:00 | gpu 2.85 GB
+16:01:41 epoch 159 done | train 0.0200 val 0.0454 | 0:00:38 | 1:43:00/2:00:00
+16:02:03 epoch 160 step 200/338 loss 0.0209 | 2,392 win/s | epoch eta 0:00:14 | 1:43:22/2:00:00 | gpu 2.85 GB
+16:02:20 epoch 160 done | train 0.0191 val 0.0177 | 0:00:38 | 1:43:39/2:00:00
+16:02:42 epoch 161 step 200/338 loss 0.0162 | 2,392 win/s | epoch eta 0:00:14 | 1:44:01/2:00:00 | gpu 2.85 GB
+16:02:59 epoch 161 done | train 0.0161 val 0.0187 | 0:00:38 | 1:44:18/2:00:00
+16:03:21 epoch 162 step 200/338 loss 0.0155 | 2,394 win/s | epoch eta 0:00:14 | 1:44:40/2:00:00 | gpu 2.85 GB
+16:03:38 epoch 162 done | train 0.0159 val 0.0177 | 0:00:38 | 1:44:57/2:00:00
+16:04:00 epoch 163 step 200/338 loss 0.0165 | 2,393 win/s | epoch eta 0:00:14 | 1:45:18/2:00:00 | gpu 2.85 GB
+16:04:17 epoch 163 done | train 0.0171 val 0.0184 | 0:00:38 | 1:45:36/2:00:00
+16:04:39 epoch 164 step 200/338 loss 0.0162 | 2,384 win/s | epoch eta 0:00:14 | 1:45:57/2:00:00 | gpu 2.85 GB
+16:04:56 epoch 164 done | train 0.0161 val 0.0178 | 0:00:39 | 1:46:15/2:00:00
+16:05:18 epoch 165 step 200/338 loss 0.0159 | 2,393 win/s | epoch eta 0:00:14 | 1:46:36/2:00:00 | gpu 2.85 GB
+16:05:35 epoch 165 done | train 0.0205 val 0.0487 | 0:00:38 | 1:46:54/2:00:00
+16:05:57 epoch 166 step 200/338 loss 0.0241 | 2,392 win/s | epoch eta 0:00:14 | 1:47:15/2:00:00 | gpu 2.85 GB
+16:06:14 epoch 166 done | train 0.0211 val 0.0184 | 0:00:38 | 1:47:33/2:00:00
+16:06:35 epoch 167 step 200/338 loss 0.0157 | 2,392 win/s | epoch eta 0:00:14 | 1:47:54/2:00:00 | gpu 2.85 GB
+16:06:53 epoch 167 done | train 0.0157 val 0.0169 | 0:00:38 | 1:48:12/2:00:00
+16:07:14 epoch 168 step 200/338 loss 0.0155 | 2,392 win/s | epoch eta 0:00:14 | 1:48:33/2:00:00 | gpu 2.85 GB
+16:07:32 epoch 168 done | train 0.0162 val 0.0262 | 0:00:38 | 1:48:51/2:00:00
+16:07:53 epoch 169 step 200/338 loss 0.0161 | 2,379 win/s | epoch eta 0:00:14 | 1:49:12/2:00:00 | gpu 2.85 GB
+16:08:11 epoch 169 done | train 0.0158 val 0.0177 | 0:00:39 | 1:49:30/2:00:00
+16:08:32 epoch 170 step 200/338 loss 0.0150 | 2,389 win/s | epoch eta 0:00:14 | 1:49:51/2:00:00 | gpu 2.85 GB
+16:08:50 epoch 170 done | train 0.0159 val 0.0167 | 0:00:38 | 1:50:09/2:00:00
+16:09:12 epoch 171 step 200/338 loss 0.0149 | 2,379 win/s | epoch eta 0:00:14 | 1:50:30/2:00:00 | gpu 2.85 GB
+16:09:29 epoch 171 done | train 0.0149 val 0.0174 | 0:00:39 | 1:50:48/2:00:00
+16:09:51 epoch 172 step 200/338 loss 0.0148 | 2,382 win/s | epoch eta 0:00:14 | 1:51:09/2:00:00 | gpu 2.85 GB
+16:10:08 epoch 172 done | train 0.0151 val 0.0176 | 0:00:39 | 1:51:27/2:00:00
+16:10:30 epoch 173 step 200/338 loss 0.0151 | 2,392 win/s | epoch eta 0:00:14 | 1:51:48/2:00:00 | gpu 2.85 GB
+16:10:47 epoch 173 done | train 0.0188 val 0.0191 | 0:00:38 | 1:52:06/2:00:00
+16:11:08 epoch 174 step 200/338 loss 0.0153 | 2,393 win/s | epoch eta 0:00:14 | 1:52:27/2:00:00 | gpu 2.85 GB
+16:11:26 epoch 174 done | train 0.0152 val 0.0172 | 0:00:38 | 1:52:45/2:00:00
+16:11:47 epoch 175 step 200/338 loss 0.0418 | 2,391 win/s | epoch eta 0:00:14 | 1:53:06/2:00:00 | gpu 2.85 GB
+16:12:05 epoch 175 done | train 0.0446 val 0.0703 | 0:00:38 | 1:53:24/2:00:00
+16:12:26 epoch 176 step 200/338 loss 0.0409 | 2,393 win/s | epoch eta 0:00:14 | 1:53:45/2:00:00 | gpu 2.85 GB
+16:12:44 epoch 176 done | train 0.0607 val 0.0480 | 0:00:38 | 1:54:03/2:00:00
+16:13:05 epoch 177 step 200/338 loss 0.0473 | 2,395 win/s | epoch eta 0:00:14 | 1:54:24/2:00:00 | gpu 2.85 GB
+16:13:22 epoch 177 done | train 0.0473 val 0.0296 | 0:00:38 | 1:54:41/2:00:00
+16:13:44 epoch 178 step 200/338 loss 0.0269 | 2,393 win/s | epoch eta 0:00:14 | 1:55:03/2:00:00 | gpu 2.85 GB
+16:14:01 epoch 178 done | train 0.0245 val 0.0211 | 0:00:38 | 1:55:20/2:00:00
+16:14:23 epoch 179 step 200/338 loss 0.0178 | 2,394 win/s | epoch eta 0:00:14 | 1:55:42/2:00:00 | gpu 2.85 GB
+16:14:40 epoch 179 done | train 0.0187 val 0.0207 | 0:00:38 | 1:55:59/2:00:00
+16:15:02 epoch 180 step 200/338 loss 0.0180 | 2,388 win/s | epoch eta 0:00:14 | 1:56:21/2:00:00 | gpu 2.85 GB
+16:15:19 epoch 180 done | train 0.0178 val 0.0182 | 0:00:38 | 1:56:38/2:00:00
+16:15:41 epoch 181 step 200/338 loss 0.0159 | 2,384 win/s | epoch eta 0:00:14 | 1:57:00/2:00:00 | gpu 2.85 GB
+16:15:58 epoch 181 done | train 0.0223 val 0.0402 | 0:00:39 | 1:57:18/2:00:00
+16:16:19 epoch 182 step 200/338 loss 0.0241 | 2,507 win/s | epoch eta 0:00:14 | 1:57:38/2:00:00 | gpu 2.85 GB
+16:16:36 epoch 182 done | train 0.0213 val 0.0181 | 0:00:37 | 1:57:55/2:00:00
+16:16:56 epoch 183 step 200/338 loss 0.0156 | 2,562 win/s | epoch eta 0:00:13 | 1:58:15/2:00:00 | gpu 2.85 GB
+16:17:12 epoch 183 done | train 0.0336 val 0.0302 | 0:00:36 | 1:58:31/2:00:00
+16:17:32 epoch 184 step 200/338 loss 0.0252 | 2,583 win/s | epoch eta 0:00:13 | 1:58:51/2:00:00 | gpu 2.85 GB
+16:17:49 epoch 184 done | train 0.0260 val 0.0372 | 0:00:37 | 1:59:08/2:00:00
+16:18:10 epoch 185 step 200/338 loss 0.0292 | 2,511 win/s | epoch eta 0:00:14 | 1:59:29/2:00:00 | gpu 2.85 GB
+16:18:26 epoch 185 done | train 0.0357 val 0.0559 | 0:00:36 | 1:59:45/2:00:00
+16:18:47 epoch 186 step 200/338 loss 0.0309 | 2,533 win/s | epoch eta 0:00:13 | 2:00:05/2:00:00 | gpu 2.85 GB
+16:19:04 epoch 186 done | train 0.0306 val 0.0244 | 0:00:37 | 2:00:23/2:00:00
+16:19:04 stopped on time budget after 186 epochs (62868 steps) | training time 2:00:23 | best val 0.0167 at epoch 170
