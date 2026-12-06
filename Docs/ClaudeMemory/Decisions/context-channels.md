@@ -73,7 +73,22 @@
 - Not separated: channels vs longer training vs V100 / CUDA 12.6. Per-channel contribution untested (no ablation in Stage 3 scope).
 - Written up: `transformer_report.md` §2/§4/§5/§6, `training_runs_report.md` §7.
 
+## Transformer fitted, context channels (job 260298, `runs/20261206-203901_tf_mil_ctx_ae_init`)
+- User (2026-12-06): "fit it"; VU MIF HPC (`train/slurm_train_mil.sh`); simple baseline on all 17 channels; committed first (`6930086`); name "Transformer fitted, context channels".
+- `configs/mil/tf_mil_ctx_ae_init.yaml`: as `tf_mil_ae_init`, 17 in, encoder + norm stats from `tf_ctx`; 28 encoder tensors copied, 0 skipped; 105,538 params.
+
+| Model | Val PR-AUC (epoch) | Test PR-AUC hand-checked (95% CI) | Test PR-AUC all (95% CI) | Recall@1% FPR hand-checked / all |
+|---|---|---|---|---|
+| Transformer fitted (9 ch) | 0.7566 (16) | 0.9019 (0.849–0.940) | 0.7118 (0.584–0.824) | 0.4309 / 0.3085 |
+| Transformer fitted, context channels | 0.7332 (13) | 0.9306 (0.882–0.963) | 0.7356 (0.606–0.863) | 0.5160 / 0.3883 |
+| Simple baseline (9 ch) | | 0.8293 (0.757–0.893) | 0.6356 (0.513–0.749) | 0.1755 / 0.1223 |
+| Simple baseline, 17 channels | | 0.9258 (0.877–0.960) | 0.7706 (0.653–0.863) | 0.5904 / 0.2926 |
+
+- The 17-channel baseline ties / beats the neural model → the gain is in per-player averages of the new channels, not in the time course.
+- Scratch check (not in a run folder, 2026-12-06): single per-player features on hand-checked test bags, ROC-AUC: mean `vic_in_view` 0.150 (low = cheater), mean `wall_kill` 0.812, mean `firing` 0.194. Read as wallhack behaviour, not label leakage, but CS2CD labels came from human demo review, which may favour exactly these cheaters. Not proven either way.
+- Eval change checked: `mil_eval` / `mil_cutoffs` on the 9-channel `tf_mil_ae_init` reproduce its `test_eval.jsonl` / `test_cutoffs.jsonl` byte for byte.
+
 ## Code
 - `extract_match(..., context)` in both extractors; `configs/extract_ctx.yaml`, `configs/extract_cs2cd_ctx.yaml` → `kill_5s1s_ctx/`. Old shards and configs unchanged.
 - `TransformerAutoencoder(..., n_out)`; `train_ae.build_model` passes `model.n_out` (default = input count); loss, `evaluate`, `window_errors`, `val_errors` compare with the first `n_out` / 9 channels; `data.context` picks the 17-channel list; eval scripts take the channel count from the run's `norm_stats.json`.
-- Not done: supervised / fitted models on the new channels; `mil_eval` / `mil_cutoffs` with the new autoencoder; CNN / GRU autoencoders; other enemies' sounds; walls muffling sound.
+- Not done: Supervised Transformer (random start) on the new channels; CNN / GRU autoencoders; other enemies' sounds; walls muffling sound.

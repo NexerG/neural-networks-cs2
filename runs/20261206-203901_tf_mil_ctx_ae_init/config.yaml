@@ -1,0 +1,27 @@
+paths:
+  windows_dir: Scraper/kaggle/CS2CD/windows/kill_5s1s_ctx
+  manifest: data/cs2cd_split_manifest.json
+  runs_dir: runs
+  init_ae_run: runs/20261206-161033_tf_ctx
+seed: 0
+data:
+  context: true
+model:
+  type: transformer
+  d_model: 64
+  heads: 4
+  ff: 256
+  layers: 2
+  attn_dim: 64
+train:
+  lr: 0.001
+  bags_per_batch: 32
+  time_budget_min: 120
+  patience_min: 30
+  log_every: 50
+env:
+  config_path: configs/mil/tf_mil_ctx_ae_init.yaml
+  python: 3.13.3
+  torch: 2.11.0+cu126
+  cuda: '12.6'
+  gpu: Tesla V100-SXM2-32GB
