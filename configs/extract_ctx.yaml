@@ -1,0 +1,5 @@
+csds_root: Scraper/kaggle/50GigDataset/csds
+out_dir: Scraper/kaggle/50GigDataset/windows/kill_5s1s_ctx
+ticks_before: 320
+ticks_after: 64
+context: true

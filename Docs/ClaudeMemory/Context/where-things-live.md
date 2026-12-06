@@ -7,11 +7,14 @@
 | Per-tick channel maths | `features/channels.py` | `CHANNELS`, `kill_channels`, `eye_positions`, `view_vectors` |
 | Kill-window extraction (50 GB pass) | `ingest/extract_windows.py` + `configs/extract.yaml` | resumable; log at `<out_dir>/extract.log` |
 | Window shards (current: 5 s + 1 s) | `Scraper/kaggle/50GigDataset/windows/kill_5s1s/<match_id>.parquet` | not in Git; `kill_v1` = old 3 s windows; `kill_5s1s_orphan_teleport_run` = unused |
+| Context channels (8, killer's POV) | `features/channels.py` | `CONTEXT_CHANNELS`, `context_channels`; definitions in `Decisions/context-channels.md` |
+| Context window shards (17 channels) | `configs/extract_ctx.yaml`, `configs/extract_cs2cd_ctx.yaml` (`context: true`) → `.../windows/kill_5s1s_ctx/` | `x` = 384 × 17 (`CHANNELS` + `CONTEXT_CHANNELS`); meta + `penetrations`, `reaction_s`; not in Git |
 | Split manifest | `data/split_manifest.json` (built by `data/split.py`, deduplicated) | committed; built once |
 | Window loading, normalisation | `data/windows.py` | `load_split`, `fit_norm` |
 | CNN autoencoder | `models/cnn_ae.py` | `CnnAutoencoder` |
 | GRU autoencoder (forward-only) | `models/gru_ae.py` | `GruAutoencoder` |
-| Transformer autoencoder | `models/tf_ae.py` | `TransformerAutoencoder`; `TickEncoder` shared with `TransformerMil` |
+| Transformer autoencoder | `models/tf_ae.py` | `TransformerAutoencoder`; `TickEncoder` shared with `TransformerMil`; `n_out` = channels reconstructed (first `n_out` of the input) |
+| Transformer autoencoder on context windows | `configs/transformer/tf_ctx.yaml` | `data.context: true` (17 in), `model.n_out: 9`; loss and scores on the 9 `CHANNELS` only |
 | Training loop, logging | `train/train_ae.py` | `python -m train.train_ae --config <yaml>`; `build_model` picks the model from `model.type` |
 | Run configs | `configs/cnn_ae.yaml` (30-min pilot), `configs/test1/*.yaml` (2 h variants), `configs/gru/gru_base.yaml`, `configs/transformer/tf_base.yaml` | |
 | Run outputs | `runs/<timestamp>_<config>/` | not in Git |
@@ -41,6 +44,7 @@
 | P3 part 2 (default-setting baselines) | `reports/p3/p3_part2.ipynb` → `p3_part2.pdf` | same execute and print steps as part 1; results only in the notebook, no `runs/` dir |
 | P3 part 1 (data first look) | `reports/p3/p3_part1.ipynb` → `p3_part1.pdf` | `.venv` `python -m nbconvert --to notebook --execute --inplace`; PDF = nbconvert HTML + print `<style>` before `</head>` (`@page` A4 landscape 10 mm; print: body zoom 0.85, overflow visible on `.jp-Cell, .jp-OutputArea-output, .jp-RenderedHTMLCommon` only (on `*` Edge shrinks pages to ~2/3), `pre-wrap` on `pre`, img max-height 180 mm) + Edge headless `--no-pdf-header-footer --print-to-pdf` |
 | Environment | `.venv` (Python 3.13), `requirements.txt` | torch from the cu128 index |
+| VU MIF HPC (V100) | `train/slurm_train_ae.sh`, `requirements-hpc.txt` | torch cu126 build for sm_70; recipe in `Patterns/run-on-mif-hpc.md` |
 
 ## CSDS columns used
 | Table | Columns |

@@ -34,15 +34,15 @@ class TickEncoder(nn.Module):
         return self.layers(h + positions(h.shape[1], h.shape[2], h.device))
 
 
-# Transformer autoencoder. (batch, window, channel) in and out; window divisible by 8.
+# Transformer autoencoder. (batch, window, n_channels) in, (batch, window, n_out) out; window divisible by 8.
 class TransformerAutoencoder(nn.Module):
-    def __init__(self, n_channels: int, d_model: int, heads: int, ff: int, layers: int, latent: int):
+    def __init__(self, n_channels: int, d_model: int, heads: int, ff: int, layers: int, latent: int, n_out: int):
         super().__init__()
         self.enc = TickEncoder(n_channels, d_model, heads, ff, layers)
         self.to_latent = nn.Linear(d_model, latent)
         self.from_latent = nn.Linear(latent, d_model)
         self.dec = layer_stack(d_model, heads, ff, layers)
-        self.out = nn.Linear(d_model, n_channels)
+        self.out = nn.Linear(d_model, n_out)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         h = self.enc(x)  # (batch, window, d_model)

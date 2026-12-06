@@ -18,10 +18,10 @@ META = ["match_id", "attacker", "cheater", "avg_rank"]
 
 
 # Windows and meta of every shard in a directory. Returns (n, window, channel) and a meta frame.
-def load_shards(files: list[Path], cols: list[str]) -> tuple[np.ndarray, pd.DataFrame]:
+def load_shards(files: list[Path], cols: list[str], n_channels: int = len(CHANNELS)) -> tuple[np.ndarray, pd.DataFrame]:
     tables = [pq.read_table(f, columns=cols + ["x"]) for f in files]
     tables = [t for t in tables if t.num_rows]
-    x = np.concatenate([t.column("x").combine_chunks().flatten().to_numpy().reshape(t.num_rows, -1, len(CHANNELS))
+    x = np.concatenate([t.column("x").combine_chunks().flatten().to_numpy().reshape(t.num_rows, -1, n_channels)
                         for t in tables])
     meta = pd.concat([t.drop(["x"]).to_pandas() for t in tables], ignore_index=True)
     return x, meta
@@ -38,7 +38,8 @@ def main() -> None:
     ap.add_argument("--windows", required=True)
     ap.add_argument("runs", nargs="+")
     args = ap.parse_args()
-    x_cd, meta_cd = load_shards(sorted(Path(args.windows).glob("*.parquet")), META)
+    n_ch = len(json.loads((Path(args.runs[0]) / "norm_stats.json").read_text())["channels"])
+    x_cd, meta_cd = load_shards(sorted(Path(args.windows).glob("*.parquet")), META, n_ch)
 
     ranking, flags, shift, ranks = [], [], [], []
     for run in args.runs:
@@ -47,14 +48,14 @@ def main() -> None:
         paths, bs, name = cfg["paths"], cfg["train"]["batch_size"], f"`{run_dir.name}`"
         norm = json.loads((run_dir / "norm_stats.json").read_text())
         mean, std = torch.tensor(norm["mean"]).cuda(), torch.tensor(norm["std"]).cuda()
-        model = build_model(len(CHANNELS), cfg["model"]).cuda()
+        model = build_model(len(norm["channels"]), cfg["model"]).cuda()
         model.load_state_dict(torch.load(run_dir / "best.pt", map_location="cuda")["model"])
         model.eval()
 
         # flag threshold from CSDS val player-matches
         val_ids = json.loads(Path(paths["manifest"]).read_text())["splits"]["val"]
         x_val, meta_val = load_shards([Path(paths["windows_dir"]) / f"{m}.parquet" for m in val_ids],
-                                      ["match_id", "attacker"])
+                                      ["match_id", "attacker"], len(norm["channels"]))
         err_val = window_errors(model, x_val, mean, std, bs)
         pm_val = player_matches(meta_val, err_val, [])
         threshold = np.percentile(pm_val["score"], FLAG_PERCENTILE)

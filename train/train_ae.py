@@ -14,7 +14,7 @@ import torch.nn.functional as F
 import yaml
 
 from data.windows import fit_norm, load_split
-from features.channels import CHANNELS, CHANNELS_32HZ, cs2_to_32hz
+from features.channels import CHANNELS, CHANNELS_32HZ, CONTEXT_CHANNELS, cs2_to_32hz
 from models.cnn_ae import CnnAutoencoder
 from models.gru_ae import GruAutoencoder
 from models.tf_ae import TransformerAutoencoder
@@ -50,7 +50,7 @@ def build_model(n_channels: int, mcfg: dict) -> torch.nn.Module:
         return GruAutoencoder(n_channels, mcfg["hidden"], mcfg["latent"], mcfg["layers"])
     if mcfg.get("type") == "transformer":
         return TransformerAutoencoder(n_channels, mcfg["d_model"], mcfg["heads"], mcfg["ff"], mcfg["layers"],
-                                      mcfg["latent"])
+                                      mcfg["latent"], mcfg.get("n_out", n_channels))
     return CnnAutoencoder(n_channels, mcfg["width"], mcfg["latent"], mcfg["dilations"])
 
 
@@ -58,12 +58,14 @@ def build_model(n_channels: int, mcfg: dict) -> torch.nn.Module:
 @torch.no_grad()
 def evaluate(model: torch.nn.Module, x: torch.Tensor, batch_size: int) -> float:
     model.eval()
-    total = torch.zeros((), device=x.device)
+    total, count = torch.zeros((), device=x.device), 0
     for i in range(0, len(x), batch_size):
         xb = x[i:i + batch_size]
-        total += F.mse_loss(model(xb), xb, reduction="sum")
+        out = model(xb)
+        total += F.mse_loss(out, xb[..., :out.shape[-1]], reduction="sum")
+        count += out.numel()
     model.train()
-    return total.item() / x.numel()
+    return total.item() / count
 
 
 def main() -> None:
@@ -87,8 +89,9 @@ def main() -> None:
     t_load = time.monotonic()
     manifest = json.loads(Path(paths["manifest"]).read_text())
     windows_dir = Path(paths["windows_dir"])
-    x_train = load_split(windows_dir, manifest["splits"]["train"])
-    x_val = load_split(windows_dir, manifest["splits"]["val"])
+    channels = CHANNELS + CONTEXT_CHANNELS if cfg.get("data", {}).get("context", False) else CHANNELS
+    x_train = load_split(windows_dir, manifest["splits"]["train"], len(channels))
+    x_val = load_split(windows_dir, manifest["splits"]["val"], len(channels))
     rate_32hz = cfg.get("data", {}).get("rate_32hz", False)
     if rate_32hz:
         x_train, x_val = cs2_to_32hz(x_train), cs2_to_32hz(x_val)
@@ -96,7 +99,7 @@ def main() -> None:
     if cfg.get("data", {}).get("raw", False):
         mean, std = np.zeros_like(mean), np.ones_like(std)
     (run_dir / "norm_stats.json").write_text(json.dumps(
-        {"channels": CHANNELS_32HZ if rate_32hz else CHANNELS, "mean": mean.tolist(), "std": std.tolist()}, indent=1))
+        {"channels": CHANNELS_32HZ if rate_32hz else channels, "mean": mean.tolist(), "std": std.tolist()}, indent=1))
     x_train = torch.from_numpy((x_train - mean) / std).to(device)  # (n, window, channel)
     x_val = torch.from_numpy((x_val - mean) / std).to(device)
     log.info(f"data: train {tuple(x_train.shape)} val {tuple(x_val.shape)} | loaded in {hms(time.monotonic() - t_load)}")
@@ -121,7 +124,8 @@ def main() -> None:
         log_loss = torch.zeros((), device=device)
         for b in range(steps_per_epoch):
             xb = x_train[perm[b * bs:(b + 1) * bs]]
-            loss = F.mse_loss(model(xb), xb)
+            out = model(xb)
+            loss = F.mse_loss(out, xb[..., :out.shape[-1]])
             opt.zero_grad(set_to_none=True)
             loss.backward()
             opt.step()

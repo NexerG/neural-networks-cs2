@@ -11,8 +11,9 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import yaml
 
-from features.channels import CHANNELS, LEAD, eye_positions, kill_channels
-from ingest.extract_windows import hms, setup_logging, track_slice
+from features.channels import (CHANNELS, CONTEXT_CHANNELS, LEAD, TICK_RATE, context_channels, eye_positions,
+                               kill_channels)
+from ingest.extract_windows import CONTEXT_META_COLS, hms, setup_logging, track_slice
 
 TICK_COLS = ["tick", "steamid", "X", "Y", "Z", "pitch", "yaw", "duck_amount", "is_alive", "team_num",
              "total_rounds_played"]
@@ -32,9 +33,11 @@ def match_files(root: Path) -> list[tuple[str, Path]]:
 
 
 # Kill-centred killer windows for one CS2CD match. Returns (shard table or None if ineligible, counts).
-def extract_match(match_id: str, base: Path, before: int, after: int) -> tuple[pa.Table | None, Counter]:
+def extract_match(match_id: str, base: Path, before: int, after: int,
+                  context: bool = False) -> tuple[pa.Table | None, Counter]:
     ev = json.loads(base.with_suffix(".json").read_text())
-    ticks = pq.read_table(base.with_suffix(".parquet"), columns=TICK_COLS).to_pandas()
+    ctx_cols = ["spotted", "accuracy_penalty"] if context else []
+    ticks = pq.read_table(base.with_suffix(".parquet"), columns=TICK_COLS + ctx_cols).to_pandas()
     n_players = ticks["steamid"].nunique()
     if n_players != 10:
         return None, Counter(players=n_players)
@@ -47,10 +50,17 @@ def extract_match(match_id: str, base: Path, before: int, after: int) -> tuple[p
     rounds = ticks.groupby("tick")["total_rounds_played"].first()
     alive = ticks[ticks["is_alive"]].rename(columns=RENAME).sort_values(["steamid", "tick"])
     alive["phi_ang"] = 90.0 + alive["pitch"]
-    tracks = {pid: {c: g[c].to_numpy() for c in TRACK_COLS} for pid, g in alive.groupby("steamid")}
-    fires = pd.DataFrame(ev.get("weapon_fire", []), columns=["tick", "user_steamid"])
+    tracks = {pid: {c: g[c].to_numpy() for c in TRACK_COLS + ctx_cols} for pid, g in alive.groupby("steamid")}
+    fires = pd.DataFrame(ev.get("weapon_fire", []), columns=["tick", "user_steamid"] + (
+        ["weapon", "silenced"] if context else []))
     fire_ticks = {pid: g["tick"].to_numpy() for pid, g in fires.groupby("user_steamid")}
     restarts = np.sort([e["tick"] for e in ev.get("round_prestart", [])])
+    if context:
+        sil = fires["silenced"].to_numpy(bool) | fires["weapon"].str.contains("mp5sd").to_numpy(bool)
+        loud_ticks = {pid: g["tick"].to_numpy() for pid, g in fires[~sil].groupby("user_steamid")}
+        sil_ticks = {pid: g["tick"].to_numpy() for pid, g in fires[sil].groupby("user_steamid")}
+        blinds = pd.DataFrame(ev.get("player_blind", []), columns=["tick", "user_steamid", "blind_duration"])
+        blind_ev = {pid: list(zip(g["tick"], g["blind_duration"])) for pid, g in blinds.groupby("user_steamid")}
 
     def team_at(pid: str, tick: int) -> float | None:
         v = team.at[tick, pid] if tick in team.index and pid in team.columns else np.nan
@@ -94,17 +104,31 @@ def extract_match(match_id: str, base: Path, before: int, after: int) -> tuple[p
         firing = np.isin(np.arange(start, stop), fire_ticks.get(att, [])).astype(np.float64)
         firing[cut - start:] = 0.0
         x = kill_channels(a, vic_eye, firing)
+        extra = []
+        if context:
+            flashed = np.zeros(stop - start)
+            for bt, bd in blind_ev.get(att, []):
+                flashed[max(bt - start, 0):max(bt + int(np.ceil(bd * TICK_RATE)) - start, 0)] = 1.0
+            flashed[cut - start:] = 0.0
+            vic_span = np.arange(start, tick)
+            c, reaction = context_channels(a, v, v["spotted"], np.isin(vic_span, loud_ticks.get(vic, [])),
+                                           np.isin(vic_span, sil_ticks.get(vic, [])), firing, flashed,
+                                           a["accuracy_penalty"], d["penetrated"] > 0, bool(d["thrusmoke"]))
+            x = np.concatenate([x, c], axis=1)
+            extra = [int(d["penetrated"]), reaction]
         if not np.isfinite(x).all():
             counts["nonfinite"] += 1
             continue
         xs.append(x)
         rows.append([match_id, info["map"], avg_rank, int(rounds.asof(tick)) + 1, tick,
                      int(att.split("_")[1]), int(vic.split("_")[1]), d["weapon"], bool(d["headshot"]),
-                     int(att in cheaters)])
+                     int(att in cheaters)] + extra)
 
-    table = pa.Table.from_pandas(pd.DataFrame(rows, columns=META_COLS), preserve_index=False)
+    cols = META_COLS + CONTEXT_META_COLS if context else META_COLS
+    n_ch = len(CHANNELS) + len(CONTEXT_CHANNELS) if context else len(CHANNELS)
+    table = pa.Table.from_pandas(pd.DataFrame(rows, columns=cols), preserve_index=False)
     flat = np.stack(xs).ravel() if xs else np.zeros(0, np.float32)
-    x_col = pa.FixedSizeListArray.from_arrays(pa.array(flat), (before + after) * len(CHANNELS))
+    x_col = pa.FixedSizeListArray.from_arrays(pa.array(flat), (before + after) * n_ch)
     return table.append_column("x", x_col), counts
 
 
@@ -127,7 +151,8 @@ def main() -> None:
             continue
         t = time.monotonic()
         try:
-            table, counts = extract_match(match_id, base, cfg["ticks_before"], cfg["ticks_after"])
+            table, counts = extract_match(match_id, base, cfg["ticks_before"], cfg["ticks_after"],
+                                          cfg.get("context", False))
         except Exception as e:
             failed.append(match_id)
             log.error(f"[{i}/{n}] {match_id} FAILED: {e!r}")

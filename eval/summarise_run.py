@@ -36,11 +36,13 @@ def val_errors(run_dir: Path, cfg: dict) -> tuple[np.ndarray, dict]:
     windows_dir = Path(paths["windows_dir"])
     norm = json.loads((run_dir / "norm_stats.json").read_text())
     mean, std = np.float32(norm["mean"]), np.float32(norm["std"])
-    x = torch.from_numpy((load_split(windows_dir, match_ids) - mean) / std).cuda()  # (n, window, channel)
-    model = build_model(len(CHANNELS), mcfg).cuda()
+    n_ch = len(norm["channels"])
+    x = torch.from_numpy((load_split(windows_dir, match_ids, n_ch) - mean) / std).cuda()  # (n, window, channel)
+    model = build_model(n_ch, mcfg).cuda()
     model.load_state_dict(torch.load(run_dir / "best.pt", map_location="cuda")["model"])
     model.eval()
-    err = torch.cat([((model(xb) - xb) ** 2).mean(dim=1).cpu() for xb in x.split(cfg["train"]["batch_size"])])
+    err = torch.cat([((model(xb) - xb[..., :len(CHANNELS)]) ** 2).mean(dim=1).cpu()
+                     for xb in x.split(cfg["train"]["batch_size"])])
     tables = [pq.read_table(windows_dir / f"{m}.parquet", columns=["map", "weapon"]) for m in match_ids]
     meta = {k: [v for t in tables for v in t.column(k).to_pylist()] for k in ("map", "weapon")}
     n_params = sum(p.numel() for p in model.parameters())

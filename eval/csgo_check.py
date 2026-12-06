@@ -33,7 +33,8 @@ def window_errors(model: torch.nn.Module, x: np.ndarray, mean: torch.Tensor, std
     out = []
     for i in range(0, len(x), batch_size):
         xb = (torch.from_numpy(x[i:i + batch_size]).cuda() - mean) / std  # (batch, window, channel)
-        out.append(((model(xb) - xb) ** 2).mean(dim=(1, 2)).cpu())
+        rec = model(xb)
+        out.append(((rec - xb[..., :rec.shape[-1]]) ** 2).mean(dim=(1, 2)).cpu())
     return torch.cat(out).numpy()
 
 
