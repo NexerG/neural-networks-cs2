@@ -34,6 +34,7 @@
 | Supervised MIL GRU from GRU AE encoder | `configs/mil/gru_mil_ae_init.yaml` | `load_ae_encoder` copies the GRU AE's `enc.*` |
 | Supervised MIL Transformer | `models/tf_mil.py` (`TransformerMil`), `configs/mil/tf_mil.yaml` | `train_mil.build_mil` picks it from `model.type: transformer` |
 | Supervised MIL Transformer from Transformer AE encoder | `configs/mil/tf_mil_ae_init.yaml` | `init_ae_run: runs/20261202-141830_tf_base`; `load_ae_encoder` copies `enc.*` |
+| Same, from the context-channel AE | `configs/mil/tf_mil_ctx_ae_init.yaml` | `data.context: true` (17 in), `init_ae_run: runs/20261206-161033_tf_ctx`; `mil_eval` / `mil_cutoffs` take the channel count from the run's `norm_stats.json` |
 | MIL test evaluation | `eval/mil_eval.py` | `python -m eval.mil_eval runs/<mil id> --ae-run runs/<ae id>`; writes `test_eval.jsonl`, `test_attention.parquet`; score key `cnn_mil`, `gru_mil` or `tf_mil` |
 | MIL yes/no cut-offs vs AE | `eval/mil_cutoffs.py` | `python -m eval.mil_cutoffs runs/<mil id> --ae-run runs/<ae id>`; lines fixed on val; writes `test_cutoffs.jsonl`; CNN, GRU or Transformer runs (`build_mil`), key `cnn_mil` / `gru_mil` / `tf_mil` |
 | Raw-input autoencoders | `configs/raw/*.yaml` (`data.raw: true`, 4 min) | norm_stats written as mean 0 / std 1 |
@@ -44,7 +45,7 @@
 | P3 part 2 (default-setting baselines) | `reports/p3/p3_part2.ipynb` → `p3_part2.pdf` | same execute and print steps as part 1; results only in the notebook, no `runs/` dir |
 | P3 part 1 (data first look) | `reports/p3/p3_part1.ipynb` → `p3_part1.pdf` | `.venv` `python -m nbconvert --to notebook --execute --inplace`; PDF = nbconvert HTML + print `<style>` before `</head>` (`@page` A4 landscape 10 mm; print: body zoom 0.85, overflow visible on `.jp-Cell, .jp-OutputArea-output, .jp-RenderedHTMLCommon` only (on `*` Edge shrinks pages to ~2/3), `pre-wrap` on `pre`, img max-height 180 mm) + Edge headless `--no-pdf-header-footer --print-to-pdf` |
 | Environment | `.venv` (Python 3.13), `requirements.txt` | torch from the cu128 index |
-| VU MIF HPC (V100) | `train/slurm_train_ae.sh`, `requirements-hpc.txt` | torch cu126 build for sm_70; recipe in `Patterns/run-on-mif-hpc.md` |
+| VU MIF HPC (V100) | `train/slurm_train_ae.sh`, `train/slurm_train_mil.sh`, `requirements-hpc.txt` | torch cu126 build for sm_70; recipe in `Patterns/run-on-mif-hpc.md` |
 
 ## CSDS columns used
 | Table | Columns |

@@ -1,6 +1,6 @@
 # All training runs: what they learned from, how they differ, what they gave
 
-**Status:** every run so far, 2026-11-20 to 2026-11-25 · **Seed:** 0 for all · **Hardware:** NVIDIA RTX 3080 (10 GB), Python 3.13.3, PyTorch 2.11.0 + CUDA 12.8 · **Commit:** none (the project isn't a git repository yet)
+**Status:** every run so far, 2026-11-20 to 2026-11-25, plus `tf_ctx` of 2026-12-06 (§7) · **Seed:** 0 for all · **Hardware:** NVIDIA RTX 3080 (10 GB), Python 3.13.3, PyTorch 2.11.0 + CUDA 12.8; §7 on the VU MIF HPC (below) · **Commit:** none (the project isn't a git repository yet); §7 at `91210c3`
 
 Runs are only compared with runs of the same length: 30 minutes with 30 minutes, 4 minutes with 4 minutes, 2 hours with 2 hours. No run is a reference that the others are measured against; every run is listed with its full settings. Config names such as `base` are just file names.
 
@@ -261,7 +261,24 @@ dil_1_32 fitted starts higher (val PR-AUC 0.690 after epoch 1, against 0.621 for
 - **The Supervised CNN is limited by data, not time.** It peaked at 1.3 minutes of the 2 h.
 - **dil_1_32 fitted ranks best on every measure in the ranking table, but its yes / no answers are mixed.** Hand-checked PR-AUC is 0.894, against 0.836 for the Supervised CNN and 0.829 for the simple baseline. The PR-AUC intervals still overlap and there is one seed, so this is not yet a clear win. Recall at 1% FPR draws its line on test itself. With the line fixed on val first, at 1% false alarms it catches fewer cheaters than the Supervised CNN (31 vs 36) and accuses fewer legit players (9 vs 14); at 5% it is better on both (123 vs 106 caught, 43 vs 50 accused).
 
-## 7. Limits
+## 7. 6-hour budget: Transformer autoencoder with context channels
+
+One run, `tf_ctx` (config `configs/transformer/tf_ctx.yaml`): the Transformer autoencoder of `transformer_report.md` §2, given 8 more channels per tick about the moment from the killer's view (victim in view, time in view, footsteps heard, shot heard, kill through a wall, kill through smoke, killer flashed, weapon spread). It reads 17 channels and rebuilds the 9 of §1; its loss and cheater score are the rebuild error on those 9. Budget 6 hours, stopping after 30 minutes without a lower val MSE. Trained on one NVIDIA V100-SXM2-32GB of the VU MIF HPC, Python 3.13.3, PyTorch 2.11.0 + CUDA 12.6.
+
+| Run | Params | Epochs | Training time | Best val MSE | Best epoch | Minutes to best | Stopped |
+|---|---|---|---|---|---|---|---|
+| `tf_ctx` | 204,057 | 447 | 3:48:21 | 0.00988 | 388 | 198.2 | 30 min without improvement |
+
+**Detecting CS2CD cheaters** (all 795 matches, never trained on):
+
+| Run | PR-AUC, hand-checked | ROC-AUC, hand-checked | Recall at 1% FPR, hand-checked | PR-AUC, all | ROC-AUC, all | Cheaters flagged | Legit flagged, all |
+|---|---|---|---|---|---|---|---|
+| Random guessing | 0.4762 | 0.5000 | 0.0100 | 0.1765 | 0.5000 | | |
+| `tf_ctx` | 0.5740 | 0.5670 | 0.0782 | 0.2414 | 0.5517 | 6.5% | 1.3% |
+
+No other run in this report has this length. Its comparison with the 2-hour Transformer autoencoder is in `transformer_report.md` §2.
+
+## 8. Limits
 
 - One seed per run; the spread between reruns is unknown.
 - Splits are by match only. Neither dataset links a person across matches, so the same player can be in train and val / test.
@@ -281,3 +298,4 @@ dil_1_32 fitted starts higher (val PR-AUC 0.690 after epoch 1, against 0.621 for
 | 2-hour autoencoders | `test1_report.md`, `cs2cd_check_report.md`, each run's `metrics.jsonl` and `cs2cd_check.jsonl` |
 | Supervised CNN | `runs/20261122-210637_cnn_mil/metrics.jsonl`, `test_eval.jsonl`, `test_cutoffs.jsonl`; `cs2cd_cnn_report.md` |
 | dil_1_32 fitted | `runs/20261125-163200_cnn_mil_ae_init/metrics.jsonl`, `test_eval.jsonl` (`python -m eval.mil_eval runs/20261125-163200_cnn_mil_ae_init --ae-run runs/20261122-095255_dil_1_32`), `test_cutoffs.jsonl` (`python -m eval.mil_cutoffs` with the same arguments) |
+| 6-hour run | `runs/20261206-161033_tf_ctx/metrics.jsonl`, `cs2cd_check.jsonl`; commands in `transformer_report.md` §6 |

@@ -1,0 +1,27 @@
+paths:
+  windows_dir: Scraper/kaggle/50GigDataset/windows/kill_5s1s_ctx
+  manifest: data/split_manifest.json
+  runs_dir: runs
+seed: 0
+data:
+  context: true
+model:
+  type: transformer
+  d_model: 64
+  heads: 4
+  ff: 256
+  layers: 2
+  latent: 16
+  n_out: 9
+train:
+  lr: 0.001
+  batch_size: 256
+  time_budget_min: 360
+  patience_min: 30
+  log_every: 200
+env:
+  config_path: configs/transformer/tf_ctx.yaml
+  python: 3.13.3
+  torch: 2.11.0+cu126
+  cuda: '12.6'
+  gpu: Tesla V100-SXM2-32GB

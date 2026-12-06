@@ -13,7 +13,6 @@ from sklearn.preprocessing import StandardScaler
 from eval.csgo_check import window_errors
 from eval.cs2cd_check import load_shards
 from eval.summarise_run import table
-from features.channels import CHANNELS
 from train.train_ae import build_model
 from train.train_mil import BAG_COLS, bag_outputs, build_bags, build_mil
 
@@ -67,16 +66,17 @@ def main() -> None:
     paths, mcfg, bs = cfg["paths"], cfg["model"], cfg["train"]["bags_per_batch"]
     splits = json.loads(Path(paths["manifest"]).read_text())["splits"]
     windows_dir = Path(paths["windows_dir"])
-    x_test, meta = load_shards([windows_dir / f"{m}.parquet" for m in splits["test"]], COLS)
+    norm = json.loads((run_dir / "norm_stats.json").read_text())
+    n_ch = len(norm["channels"])
+    x_test, meta = load_shards([windows_dir / f"{m}.parquet" for m in splits["test"]], COLS, n_ch)
     idx, y, keys = build_bags(meta)
     y = y.numpy().astype(int)
     first = idx[:, 0].numpy()
     keys["cheater"], keys["avg_rank"] = y, meta["avg_rank"].to_numpy()[first]
 
     # supervised MIL CNN
-    norm = json.loads((run_dir / "norm_stats.json").read_text())
     x = torch.from_numpy((x_test - np.float32(norm["mean"])) / np.float32(norm["std"])).cuda()
-    model = build_mil(len(CHANNELS), mcfg).cuda()
+    model = build_mil(n_ch, mcfg).cuda()
     ckpt = torch.load(run_dir / "best.pt", map_location="cuda")
     model.load_state_dict(ckpt["model"])
     logits, attn = bag_outputs(model, x, idx.cuda(), bs)
@@ -93,14 +93,14 @@ def main() -> None:
     # autoencoder baseline: mean window MSE per bag
     ae_cfg = yaml.safe_load((ae_dir / "config.yaml").read_text())
     ae_norm = json.loads((ae_dir / "norm_stats.json").read_text())
-    ae = build_model(len(CHANNELS), ae_cfg["model"]).cuda()
+    ae = build_model(n_ch, ae_cfg["model"]).cuda()
     ae.load_state_dict(torch.load(ae_dir / "best.pt", map_location="cuda")["model"])
     ae.eval()
     err = window_errors(ae, x_test, torch.tensor(ae_norm["mean"]).cuda(), torch.tensor(ae_norm["std"]).cuda(), 256)
     scores["ae_" + ae_dir.name.split("_", 1)[1]] = np.array([err[r[r >= 0]].mean() for r in idx.numpy()])
 
     # logistic regression on per-bag channel mean and std, fit on train bags
-    x_tr, meta_tr = load_shards([windows_dir / f"{m}.parquet" for m in splits["train"]], BAG_COLS)
+    x_tr, meta_tr = load_shards([windows_dir / f"{m}.parquet" for m in splits["train"]], BAG_COLS, n_ch)
     idx_tr, y_tr, _ = build_bags(meta_tr)
     scaler = StandardScaler().fit(bag_features(x_tr, idx_tr))
     lr = LogisticRegression(class_weight="balanced", max_iter=1000).fit(

@@ -17,7 +17,7 @@ from torch import nn
 
 from data.windows import fit_norm
 from eval.cs2cd_check import load_shards
-from features.channels import CHANNELS
+from features.channels import CHANNELS, CONTEXT_CHANNELS
 from models.cnn_mil import CnnMil
 from models.gru_mil import GruMil
 from models.tf_mil import TransformerMil
@@ -103,18 +103,19 @@ def main() -> None:
     t_load = time.monotonic()
     splits = json.loads(Path(paths["manifest"]).read_text())["splits"]
     windows_dir = Path(paths["windows_dir"])
-    x_train, meta_train = load_shards([windows_dir / f"{m}.parquet" for m in splits["train"]], BAG_COLS)
-    x_val, meta_val = load_shards([windows_dir / f"{m}.parquet" for m in splits["val"]], BAG_COLS)
+    channels = CHANNELS + CONTEXT_CHANNELS if cfg.get("data", {}).get("context", False) else CHANNELS
+    x_train, meta_train = load_shards([windows_dir / f"{m}.parquet" for m in splits["train"]], BAG_COLS, len(channels))
+    x_val, meta_val = load_shards([windows_dir / f"{m}.parquet" for m in splits["val"]], BAG_COLS, len(channels))
     mean, std = fit_norm(x_train)
     if cfg.get("data", {}).get("raw", False):
         mean, std = np.zeros_like(mean), np.ones_like(std)
     ae_dir = Path(paths["init_ae_run"]) if paths.get("init_ae_run") else None
     if ae_dir:
         ae_norm = json.loads((ae_dir / "norm_stats.json").read_text())
-        assert ae_norm["channels"] == CHANNELS
+        assert ae_norm["channels"] == channels
         mean, std = np.array(ae_norm["mean"], dtype=np.float32), np.array(ae_norm["std"], dtype=np.float32)
     (run_dir / "norm_stats.json").write_text(json.dumps(
-        {"channels": CHANNELS, "mean": mean.tolist(), "std": std.tolist()}, indent=1))
+        {"channels": channels, "mean": mean.tolist(), "std": std.tolist()}, indent=1))
     x_train = torch.from_numpy((x_train - mean) / std).to(device)  # (n, window, channel)
     x_val = torch.from_numpy((x_val - mean) / std).to(device)
     idx_train, y_train, _ = build_bags(meta_train)
@@ -125,7 +126,7 @@ def main() -> None:
              f"val {tuple(x_val.shape)} windows, {len(y_val)} bags ({int(y_val.sum())} cheater) | "
              f"pos_weight {pos_weight.item():.3f} | loaded in {hms(time.monotonic() - t_load)}")
 
-    model = build_mil(len(CHANNELS), mcfg).to(device)
+    model = build_mil(len(channels), mcfg).to(device)
     if ae_dir:
         ae_mcfg = yaml.safe_load((ae_dir / "config.yaml").read_text())["model"]
         shape = {"gru": ("hidden", "layers"), "transformer": ("d_model", "heads", "ff", "layers")}.get(

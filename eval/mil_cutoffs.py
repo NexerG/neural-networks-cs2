@@ -9,7 +9,6 @@ import yaml
 from eval.csgo_check import window_errors
 from eval.cs2cd_check import load_shards
 from eval.summarise_run import table
-from features.channels import CHANNELS
 from train.train_ae import build_model
 from train.train_mil import BAG_COLS, bag_outputs, build_bags, build_mil
 
@@ -18,8 +17,8 @@ FALSE_ALARMS = [0.01, 0.05]
 
 # MIL logit and AE mean window MSE per bag for one split. Returns (scores, labels, reviewed mask).
 def split_scores(matches: list[str], windows_dir: Path, mil: torch.nn.Module, key: str, mil_norm: dict,
-                 ae: torch.nn.Module, ae_norm: dict, bs: int) -> tuple[dict, np.ndarray, np.ndarray]:
-    x, meta = load_shards([windows_dir / f"{m}.parquet" for m in matches], BAG_COLS)
+                 ae: torch.nn.Module, ae_norm: dict, bs: int, n_channels: int) -> tuple[dict, np.ndarray, np.ndarray]:
+    x, meta = load_shards([windows_dir / f"{m}.parquet" for m in matches], BAG_COLS, n_channels)
     idx, y, keys = build_bags(meta)
     xt = torch.from_numpy((x - np.float32(mil_norm["mean"])) / np.float32(mil_norm["std"])).cuda()
     mil_score = bag_outputs(mil, xt, idx.cuda(), bs)[0].cpu().numpy()
@@ -48,16 +47,17 @@ def main() -> None:
 
     key, name = {"gru": ("gru_mil", "GRU"), "transformer": ("tf_mil", "Transformer")}.get(
         mcfg.get("type"), ("cnn_mil", "CNN"))
-    mil = build_mil(len(CHANNELS), mcfg).cuda()
+    norms = [json.loads((d / "norm_stats.json").read_text()) for d in (run_dir, ae_dir)]
+    n_ch = len(norms[0]["channels"])
+    mil = build_mil(n_ch, mcfg).cuda()
     mil.load_state_dict(torch.load(run_dir / "best.pt", map_location="cuda")["model"])
     ae_cfg = yaml.safe_load((ae_dir / "config.yaml").read_text())
-    ae = build_model(len(CHANNELS), ae_cfg["model"]).cuda()
+    ae = build_model(n_ch, ae_cfg["model"]).cuda()
     ae.load_state_dict(torch.load(ae_dir / "best.pt", map_location="cuda")["model"])
     ae.eval()
-    norms = [json.loads((d / "norm_stats.json").read_text()) for d in (run_dir, ae_dir)]
-    val, y_val, _ = split_scores(splits["val"], Path(paths["windows_dir"]), mil, key, norms[0], ae, norms[1], bs)
+    val, y_val, _ = split_scores(splits["val"], Path(paths["windows_dir"]), mil, key, norms[0], ae, norms[1], bs, n_ch)
     test, y_test, reviewed = split_scores(splits["test"], Path(paths["windows_dir"]), mil, key, norms[0], ae, norms[1],
-                                          bs)
+                                          bs, n_ch)
 
     # cut-off lines, fixed on val
     mil_fa50 = float((val[key][~y_val] > 0).mean())

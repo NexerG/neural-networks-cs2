@@ -63,6 +63,16 @@
 - Smoke (1 min, scratch config): train (86,481, 384, 17), val (18,315, 384, 17); 204,057 parameters; val MSE on the 9 channels 0.4865 → 0.4239 in 2 epochs (`tf_base` smoke 0.4976 → 0.4384); output (batch, 384, 9).
 - Run (user, 2026-12-06): `configs/transformer/tf_ctx.yaml` on the VU MIF HPC (V100), 6 h budget or 30 min without improvement, or stopped by hand (`scancel`). Compared with `tf_base` as is (user), though that run was 2 h on the RTX 3080.
 
+## Result (job 260242, `runs/20261206-161033_tf_ctx`)
+| Run | Epochs | Stop | Best val MSE (epoch, min) | Best in first 2 h | CS2CD PR-AUC hand-checked / all | ROC-AUC hand-checked / all | Recall@1% FPR hand-checked |
+|---|---|---|---|---|---|---|---|
+| `tf_base` | 186 | 2 h budget | 0.01671 (170, 110.2) | 0.01671 | 0.5531 / 0.2250 | 0.5377 / 0.5158 | 0.0672 |
+| `tf_ctx` | 447 | 30 min no improvement, 3:48:21 | 0.00988 (388, 198.2) | 0.01350 (234) | 0.5740 / 0.2414 | 0.5670 / 0.5517 | 0.0782 |
+
+- All 9 rebuilt channels lower on `best.pt`; largest drops `firing` 0.00748 → 0.00198, `d_pitch` 0.04306 → 0.02304.
+- Not separated: channels vs longer training vs V100 / CUDA 12.6. Per-channel contribution untested (no ablation in Stage 3 scope).
+- Written up: `transformer_report.md` §2/§4/§5/§6, `training_runs_report.md` §7.
+
 ## Code
 - `extract_match(..., context)` in both extractors; `configs/extract_ctx.yaml`, `configs/extract_cs2cd_ctx.yaml` → `kill_5s1s_ctx/`. Old shards and configs unchanged.
 - `TransformerAutoencoder(..., n_out)`; `train_ae.build_model` passes `model.n_out` (default = input count); loss, `evaluate`, `window_errors`, `val_errors` compare with the first `n_out` / 9 channels; `data.context` picks the 17-channel list; eval scripts take the channel count from the run's `norm_stats.json`.

@@ -29,6 +29,7 @@
 !/runs/*/*_eval.jsonl
 !/runs/*/*_cutoffs.jsonl
 !/runs/*/cs2cd_check.jsonl
+/runs/slurm-*.out
 
 # never committed
 __pycache__/

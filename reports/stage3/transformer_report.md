@@ -1,8 +1,8 @@
 # Transformer models: autoencoder, supervised, and supervised from the autoencoder
 
-**Status:** Transformer runs of 2026-12-01 and 2026-12-02 · **Seed:** 0 for all · **Hardware:** NVIDIA RTX 3080 (10 GB), Python 3.13.3, PyTorch 2.11.0 + CUDA 12.8 · **Commit:** Transformer code not yet committed (base `b1510e2`)
+**Status:** Transformer runs of 2026-12-01, 2026-12-02 and 2026-12-06 · **Seed:** 0 for all · **Hardware:** NVIDIA RTX 3080 (10 GB), Python 3.13.3, PyTorch 2.11.0 + CUDA 12.8; `tf_ctx` on one NVIDIA V100-SXM2-32GB of the VU MIF HPC, Python 3.13.3, PyTorch 2.11.0 + CUDA 12.6 · **Commit:** Transformer code not yet committed (base `b1510e2`); `tf_ctx` code at `91210c3`
 
-The Transformer counterparts of the CNN models in `training_runs_report.md` §6 and the GRU models in `gru_report.md`. Data, windows, channels, splits and measures are the same as there (§1 and §3 of `training_runs_report.md`). Every model here had a 2-hour budget.
+The Transformer counterparts of the CNN models in `training_runs_report.md` §6 and the GRU models in `gru_report.md`. Data, windows, channels, splits and measures are the same as there (§1 and §3 of `training_runs_report.md`). Every model here had a 2-hour budget, except `tf_ctx` in §2 (6 hours).
 
 Each Transformer is compared with the best CNN and the best GRU of the same kind, picked on each table's own measure: lowest val MSE for rebuilding (`latent32` among the CNNs), highest CS2CD hand-checked PR-AUC for detecting (`dil_1_32`), highest val PR-AUC for the supervised models (dil_1_32 fitted among the CNNs, the Supervised GRU among the GRUs; the same two are also the best of their kind on test). There is one GRU autoencoder, so it is the GRU row in both autoencoder tables. Their rows are copied from the same run files.
 
@@ -51,6 +51,59 @@ Ranked by best val MSE, the Transformer autoencoder is 9th of the ten 2-hour aut
 | Transformer autoencoder (`tf_base`) | 0.5531 | 0.5377 | 0.0672 | 0.2250 | 0.5158 | 6.1% | 1.1% |
 
 *Flagged* = score above the 99th percentile of CSDS val players. On hand-checked PR-AUC the Transformer autoencoder is last of the ten 2-hour autoencoders, below `latent8` (0.5671).
+
+### Transformer autoencoder with context channels (`tf_ctx`)
+
+Config `configs/transformer/tf_ctx.yaml`: the same Transformer autoencoder, but each tick carries 8 more channels about the moment, seen from the killer. It reads 17 channels and rebuilds only the original 9; its training loss and cheater score are the rebuild error on those 9, as for `tf_base`. The windows are the same kills (shards `kill_5s1s_ctx`, whose first 9 channels are identical to `kill_5s1s`).
+
+| Channel | Meaning |
+|---|---|
+| `vic_in_view` | 1 while the victim is spotted on the radar and on the killer's 16:9 screen |
+| `vic_view_s` | seconds since the victim came into view; 0 while out of view |
+| `vic_steps_heard` | 1 while the victim runs within footstep hearing range of the killer (1,100 units) |
+| `vic_shot_heard` | 1 from the victim's first shot the killer could hear to the end of the window |
+| `wall_kill` | 1 if the killing shot went through a wall |
+| `smoke_kill` | 1 if the killing shot went through smoke |
+| `att_flashed` | 1 while the killer is flashed |
+| `shot_spread` | the killer's weapon inaccuracy on each shot tick, 0 elsewhere |
+
+Hearing ranges and screen size come from CS2's own game files; full definitions and checks are in `Docs/ClaudeMemory/Decisions/context-channels.md`.
+
+Budget 6 hours, stopping early after 30 minutes without a lower val MSE. It trained on one V100 of the VU MIF HPC (Slurm job 260242) and stopped on the 30-minute rule after 3 h 48 min and 447 epochs; the saved model is from epoch 388.
+
+**Rebuilding CSDS val** (the 9 original channels):
+
+| Run | Channels in | Params | Epochs | Best val MSE | Best epoch | Minutes to best |
+|---|---|---|---|---|---|---|
+| Transformer autoencoder (`tf_base`) | 9 | 203,545 | 186 | 0.01671 | 170 | 110.2 |
+| With context channels (`tf_ctx`), first 2 h | 17 | 204,057 | 235 | 0.01350 | 234 | 119.6 |
+| With context channels (`tf_ctx`), full run | 17 | 204,057 | 447 | 0.00988 | 388 | 198.2 |
+
+The first-2-h row is the lowest val MSE `tf_ctx` reached within `tf_base`'s training time (2 h 0 min 23 s). No model was saved at that point, so the detection table below uses the full run.
+
+Val MSE per channel of the saved models:
+
+| Channel | `tf_base` | `tf_ctx` |
+|---|---|---|
+| `d_yaw` | 0.01509 | 0.01021 |
+| `d_pitch` | 0.04306 | 0.02304 |
+| `ang_speed` | 0.00445 | 0.00254 |
+| `ang_accel` | 0.01570 | 0.00831 |
+| `ang_jerk` | 0.01897 | 0.01044 |
+| `xhair_err` | 0.00226 | 0.00177 |
+| `d_xhair_err` | 0.02935 | 0.01966 |
+| `firing` | 0.00748 | 0.00198 |
+| `speed_2d` | 0.01403 | 0.01099 |
+
+**Detecting CS2CD cheaters** (all 795 matches, never trained on; CS2CD shards with the same 8 channels):
+
+| Run | PR-AUC, hand-checked | ROC-AUC, hand-checked | Recall at 1% FPR, hand-checked | PR-AUC, all | ROC-AUC, all | Cheaters flagged | Legit flagged, all |
+|---|---|---|---|---|---|---|---|
+| Random guessing | 0.4762 | 0.5000 | 0.0100 | 0.1765 | 0.5000 | | |
+| With context channels (`tf_ctx`) | 0.5740 | 0.5670 | 0.0782 | 0.2414 | 0.5517 | 6.5% | 1.3% |
+| Transformer autoencoder (`tf_base`) | 0.5531 | 0.5377 | 0.0672 | 0.2250 | 0.5158 | 6.1% | 1.1% |
+
+Next to the 2-hour autoencoders, `tf_ctx`'s hand-checked PR-AUC is above `tf_base` and `latent8` (0.5671) and below the other eight (the lowest of them `dil_1_2`, 0.6043; the GRU autoencoder 0.6188).
 
 ## 3. Supervised Transformer and Transformer fitted on CS2CD
 
@@ -120,6 +173,7 @@ Both Transformers memorise their training player-matches, as the CNN and GRU do.
 - **At the strictest line the Supervised Transformer is the most precise.** It has the highest test recall at 1% FPR on hand-checked matches (0.511, against 0.431 for Transformer fitted, 0.383 for dil_1_32 fitted and 0.186 for the Supervised GRU). With the 1% line fixed on val it catches 43 cheaters and wrongly accuses 8 legit players (84.3% of its "yes" are cheaters); the Supervised GRU catches 49 and accuses 14 (77.8%), dil_1_32 fitted 31 and 9 (77.5%). None of the three Transformer models accuses a hand-checked legit player at that line (dil_1_32 fitted: 0; Supervised GRU: 3 of 216).
 - **Starting from the autoencoder changed little for the Transformer.** Transformer fitted is a hair above the Supervised Transformer on val (0.757 vs 0.752) and test PR-AUC (0.902 vs 0.894 hand-checked), and starts at nearly the same val PR-AUC after epoch 1 (0.700 vs 0.694). At the lines it trades: fewer caught at 1% (34 vs 43), more caught at 5% (123 vs 108) with more accused (42 vs 30). Across the three families, the autoencoder start helped the CNN, hurt the GRU and roughly left the Transformer where it was.
 - **The Transformer autoencoder is the weakest autoencoder.** Its rebuild error is 3.7× the GRU autoencoder's and 28× `latent32`'s (0.01671 vs 0.00453 and 0.00059). Its CS2CD hand-checked PR-AUC (0.553) is the lowest of the ten 2-hour autoencoders, 0.077 above random guessing; `dil_1_32` reaches 0.682. It was still improving when the 2 hours ran out, after 186 epochs, against 937 for the GRU autoencoder and 1,572 for `latent32`.
+- **Context channels made the Transformer autoencoder rebuild better and detect slightly better.** With 8 more channels in, its best val MSE fell from 0.01671 to 0.01350 within the same 2 hours, and to 0.00988 in the full run. All 9 channels were rebuilt better, `firing` most of all (0.00748 → 0.00198). Hand-checked PR-AUC rose from 0.553 to 0.574 and PR-AUC on all matches from 0.225 to 0.241, still below the GRU autoencoder (0.619) and `dil_1_32` (0.682). As with the CNNs, a much lower rebuild error brought only a small detection gain. One seed each, and the run also trained longer, so the gain is not shown to come from the channels alone.
 - **Labels help far more than the autoencoder,** for the Transformer as for the CNN and GRU. On the same test players the Supervised Transformer catches 4.7–21.5× as many cheaters as the Transformer autoencoder at the same false-alarm rate (135 vs 29, 108 vs 19, 43 vs 2).
 - **Both Transformers are limited by data, not time,** as the CNN and GRU are: they peak at 2.4 and 3.8 minutes and then memorise. They have 105,026 parameters, between the Supervised GRU's 93,058 and the CNN's 129,538.
 
@@ -133,12 +187,14 @@ Both Transformers memorise their training player-matches, as the CNN and GRU do.
 - The Transformer autoencoder had not stopped improving at the 2-hour budget; the other autoencoders here had many more epochs in the same time.
 - The 50% lines flag different shares of val legit players per model (7.6%–11.7%), so that row compares models at slightly different false-alarm rates. Here `dil_1_32` uses dil_1_32 fitted's line (7.6%); `gru_report.md` pairs it with the Supervised CNN's (11.8%), so its 50% row differs between the two reports.
 - The autoencoders' CS2CD detection in §2 uses all 795 CS2CD matches; §3 uses the 119-match test split.
+- `tf_ctx` differs from `tf_base` in more than its input: it trained 3 h 48 min against 2 h, on a V100 with PyTorch 2.11.0 + CUDA 12.6 against the RTX 3080 with CUDA 12.8, and had 235 epochs by the 2-hour mark against 186. Its detection numbers come from the full run; there is no 2-hour model to score. Which of the 8 channels helps was not tested.
 
 ## 6. Sources
 
 | Numbers | Source |
 |---|---|
 | Transformer autoencoder | `runs/20261202-141830_tf_base/metrics.jsonl`, `cs2cd_check.jsonl` (`python -m eval.cs2cd_check --windows Scraper/kaggle/CS2CD/windows/kill_5s1s runs/20261202-141830_tf_base`); `python -m eval.summarise_run runs/20261202-141830_tf_base` |
+| Transformer autoencoder with context channels | `runs/20261206-161033_tf_ctx/metrics.jsonl` (first 2 h = lowest `val_loss` with `elapsed_s` ≤ 7223), `cs2cd_check.jsonl` (`python -m eval.cs2cd_check --windows Scraper/kaggle/CS2CD/windows/kill_5s1s_ctx runs/20261206-161033_tf_ctx`); `python -m eval.summarise_run runs/20261202-141830_tf_base runs/20261206-161033_tf_ctx`; Slurm log `runs/slurm-260242.out` |
 | GRU autoencoder | `runs/20261201-141521_gru_base/metrics.jsonl`, `cs2cd_check.jsonl` |
 | CNN autoencoders | `runs/20261121-192648_latent32/metrics.jsonl`, `runs/20261122-095255_dil_1_32/cs2cd_check.jsonl`; 2-hour rankings in `training_runs_report.md` §6a |
 | Supervised Transformer | `runs/20261201-184735_tf_mil/metrics.jsonl`, `test_eval.jsonl` (`python -m eval.mil_eval runs/20261201-184735_tf_mil --ae-run runs/20261202-141830_tf_base`), `test_cutoffs.jsonl` (`python -m eval.mil_cutoffs` with the same arguments) |
