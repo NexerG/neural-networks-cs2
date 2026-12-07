@@ -15,6 +15,7 @@
 | [csgo-32hz-check.md](csgo-32hz-check.md) | CS:GO labelled check: 32 Hz 8-channel format, pitch flip, xhair approximation, player-level metrics |
 | [raw-input-autoencoders.md](raw-input-autoencoders.md) | 4-min autoencoders on unscaled game values: aim channels unlearned, weak detection |
 | [gru-autoencoder.md](gru-autoencoder.md) | GRU replacing test 3, forward-only direction, bottleneck matched to CNN base, no teacher forcing |
+| [final-report.md](final-report.md) | final report: format, structure, headline counts vs secondary measures, simple-baseline counts in `mil_cutoffs`, figure script |
 | [context-channels.md](context-channels.md) | 8 killer's-POV input channels (visibility, time on screen, hearing, wall/smoke kill, flashed, spread at shot): looked-up game values and sources, user's choices, recoil aim error dropped, 17 in / 9 out Transformer autoencoder |
 
 ## Mistakes

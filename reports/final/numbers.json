@@ -1,0 +1,1770 @@
+{
+ "csds": {
+  "folders": 1215,
+  "eligible_folders": 1162,
+  "duplicates_dropped": 168,
+  "distinct_eligible": 994,
+  "with_windows": 970,
+  "splits": {
+   "train": {
+    "matches": 679,
+    "windows": 86481
+   },
+   "val": {
+    "matches": 146,
+    "windows": 18315
+   },
+   "test": {
+    "matches": 145,
+    "windows": 18810
+   }
+  }
+ },
+ "cs2cd": {
+  "splits": {
+   "train": {
+    "matches": 555,
+    "reviewed_matches": 222,
+    "windows": 60256,
+    "bags": 5074,
+    "cheaters": 891
+   },
+   "val": {
+    "matches": 119,
+    "reviewed_matches": 48,
+    "windows": 13430,
+    "bags": 1084,
+    "cheaters": 200
+   },
+   "test": {
+    "matches": 119,
+    "reviewed_matches": 47,
+    "windows": 13048,
+    "bags": 1089,
+    "cheaters": 188
+   }
+  }
+ },
+ "example_window": {
+  "match_id": "004a7a65-e9df-4ae3-9a27-4a8122ec901d",
+  "map": "de_nuke",
+  "weapon": "deagle"
+ },
+ "around_kill": {
+  "windows_legit": 48129,
+  "windows_cheaters": 12127,
+  "legit": {
+   "xhair_median_at_-5s": 29.151296615600586,
+   "xhair_median_at_kill": 2.2547247409820557,
+   "speed_mean_-5s_to_-1s": 0.5412808060646057
+  },
+  "cheaters": {
+   "xhair_median_at_-5s": 23.35417938232422,
+   "xhair_median_at_kill": 1.9955692291259766,
+   "speed_mean_-5s_to_-1s": 0.4944053888320923
+  }
+ },
+ "per_channel_val_mse": {
+  "channels": [
+   "d_yaw",
+   "d_pitch",
+   "ang_speed",
+   "ang_accel",
+   "ang_jerk",
+   "xhair_err",
+   "d_xhair_err",
+   "firing",
+   "speed_2d"
+  ],
+  "base": [
+   0.0018874637316912413,
+   0.0070130485109984875,
+   0.0003800814738497138,
+   0.000982819008640945,
+   0.0010752798989415169,
+   0.0001591624168213457,
+   0.005485483445227146,
+   0.0014932170743122697,
+   0.002288823714479804
+  ],
+  "width32": [
+   0.0016665513394400477,
+   0.007221445441246033,
+   0.0005826776614412665,
+   0.0009524867637082934,
+   0.0011875182390213013,
+   0.0001396237057633698,
+   0.008361142128705978,
+   0.0024176219012588263,
+   0.0030746941920369864
+  ],
+  "width128": [
+   0.0010765373008325696,
+   0.00591593561694026,
+   0.0006581174675375223,
+   0.001618928276002407,
+   0.0020273723639547825,
+   0.0001383833441650495,
+   0.004701672121882439,
+   0.000821002118755132,
+   0.001664291019551456
+  ],
+  "latent8": [
+   0.019337184727191925,
+   0.05784498527646065,
+   0.015169532038271427,
+   0.04038533195853233,
+   0.0391249842941761,
+   0.001377193839289248,
+   0.02976471744477749,
+   0.003574529429897666,
+   0.018560519441962242
+  ],
+  "latent32": [
+   0.0005230802926234901,
+   0.0007594035705551505,
+   9.352060442324728e-05,
+   0.00024484822642989457,
+   0.00031721097184345126,
+   6.329363532131538e-05,
+   0.002376888645812869,
+   0.00016414749552495778,
+   0.0007309853681363165
+  ],
+  "dil_1_2": [
+   0.0017401593504473567,
+   0.006029287353157997,
+   0.0001321718591498211,
+   0.00047626422019675374,
+   0.0007144740084186196,
+   6.288594158831984e-05,
+   0.00432784017175436,
+   0.0002958220720756799,
+   0.001477689016610384
+  ],
+  "dil_1_32": [
+   0.0018237027106806636,
+   0.0051790704019367695,
+   0.0002694719296414405,
+   0.0006786914309486747,
+   0.000947685563005507,
+   0.00021987243962939829,
+   0.005449763033539057,
+   0.0004382946062833071,
+   0.0027339186053723097
+  ],
+  "lr3e-4": [
+   0.0008350190473720431,
+   0.005643631797283888,
+   0.0004522643284872174,
+   0.0008989069028757513,
+   0.0008562497678212821,
+   6.857981497887522e-05,
+   0.004319695755839348,
+   0.000650813162792474,
+   0.0017646446358412504
+  ],
+  "GRU autoencoder": [
+   0.005161052104085684,
+   0.014068100601434708,
+   0.0012637394247576594,
+   0.003700787900015712,
+   0.003786092158406973,
+   0.00022614357294514775,
+   0.008535530418157578,
+   0.0010118565987795591,
+   0.0030438334215432405
+  ],
+  "Transformer autoencoder": [
+   0.015094342641532421,
+   0.0430588498711586,
+   0.004448860418051481,
+   0.015701359137892723,
+   0.01897381618618965,
+   0.0022588009014725685,
+   0.029351668432354927,
+   0.007478139828890562,
+   0.014033252373337746
+  ],
+  "Transformer autoencoder, context channels": [
+   0.010208161547780037,
+   0.02303684502840042,
+   0.0025439071469008923,
+   0.008311244659125805,
+   0.010440235026180744,
+   0.0017732208361849189,
+   0.019659776240587234,
+   0.0019845073111355305,
+   0.01098755281418562
+  ],
+  "raw dil_1_32": [
+   2.457594633102417,
+   0.08586201816797256,
+   0.7558611631393433,
+   0.9133068323135376,
+   2.5888512134552,
+   0.9837671518325806,
+   0.5662600994110107,
+   0.027756446972489357,
+   3.030233860015869
+  ],
+  "raw width32": [
+   2.437962770462036,
+   0.08342244476079941,
+   0.49676766991615295,
+   0.8497345447540283,
+   2.571152925491333,
+   0.2774028182029724,
+   0.3272708058357239,
+   0.02367621287703514,
+   0.7769824266433716
+  ],
+  "raw base": [
+   2.4422104358673096,
+   0.08681375533342361,
+   0.4950389564037323,
+   0.8465630412101746,
+   2.5725367069244385,
+   0.3561132848262787,
+   0.33206528425216675,
+   0.024916384369134903,
+   1.0989344120025635
+  ],
+  "raw latent32": [
+   2.453559637069702,
+   0.08742138743400574,
+   0.512529194355011,
+   0.8420663475990295,
+   2.571413278579712,
+   0.33665069937705994,
+   0.34315359592437744,
+   0.025839006528258324,
+   1.127806305885315
+  ]
+ },
+ "raw_share_left": {
+  "channels": [
+   "d_yaw",
+   "d_pitch",
+   "ang_speed",
+   "ang_accel",
+   "ang_jerk",
+   "xhair_err",
+   "d_xhair_err",
+   "firing",
+   "speed_2d"
+  ],
+  "mean": [
+   1.035156634676322,
+   1.054701221264982,
+   0.2746996450975417,
+   0.968629086871,
+   1.053350195174553,
+   0.0005969476263471403,
+   0.1928792130419057,
+   1.1118602959101975,
+   0.0002301675213434577
+  ],
+  "min": [
+   1.030983119702325,
+   1.024520905487271,
+   0.24066402460917388,
+   0.9452233572485124,
+   1.0513728625647594,
+   0.0003389980577573314,
+   0.16095297304318737,
+   1.0304391115430742,
+   0.00011855312799422403
+  ],
+  "max": [
+   1.0392851820782454,
+   1.0736323931725402,
+   0.3674631808542537,
+   1.0251911297712581,
+   1.0586098882175647,
+   0.0012022053557966814,
+   0.2784887771556442,
+   1.2080195724911051,
+   0.0004623575647789814
+  ]
+ },
+ "ae_check": {
+  "base": {
+   "run": "20261120-174513_base",
+   "best_val_mse": 0.0023072665271015964,
+   "cheaters": 1279,
+   "legit_all": 5968,
+   "legit_reviewed": 1407,
+   "flag_cheaters": 97,
+   "flag_legit_all": 89,
+   "flag_legit_reviewed": 12,
+   "pr_auc_reviewed": 0.6575834103694858,
+   "pr_auc_all": 0.30361661208359203,
+   "roc_auc_reviewed": 0.6452908027715771,
+   "roc_auc_all": 0.6120843613161253,
+   "chance_reviewed": 0.4761727475800447,
+   "chance_all": 0.17648682213329653
+  },
+  "width32": {
+   "run": "20261120-194845_width32",
+   "best_val_mse": 0.0028448614630255257,
+   "cheaters": 1279,
+   "legit_all": 5968,
+   "legit_reviewed": 1407,
+   "flag_cheaters": 110,
+   "flag_legit_all": 83,
+   "flag_legit_reviewed": 10,
+   "pr_auc_reviewed": 0.6742910021085742,
+   "pr_auc_all": 0.32412686547631775,
+   "roc_auc_reviewed": 0.6530327253490172,
+   "roc_auc_all": 0.6201531965111818,
+   "chance_reviewed": 0.4761727475800447,
+   "chance_all": 0.17648682213329653
+  },
+  "width128": {
+   "run": "20261121-134031_width128",
+   "best_val_mse": 0.0020691375264942974,
+   "cheaters": 1279,
+   "legit_all": 5968,
+   "legit_reviewed": 1407,
+   "flag_cheaters": 89,
+   "flag_legit_all": 83,
+   "flag_legit_reviewed": 7,
+   "pr_auc_reviewed": 0.6045066537213887,
+   "pr_auc_all": 0.25298136944657656,
+   "roc_auc_reviewed": 0.597638969232915,
+   "roc_auc_all": 0.5586352388658197,
+   "chance_reviewed": 0.4761727475800447,
+   "chance_all": 0.17648682213329653
+  },
+  "latent8": {
+   "run": "20261121-154536_latent8",
+   "best_val_mse": 0.025015419459863904,
+   "cheaters": 1279,
+   "legit_all": 5968,
+   "legit_reviewed": 1407,
+   "flag_cheaters": 68,
+   "flag_legit_all": 84,
+   "flag_legit_reviewed": 9,
+   "pr_auc_reviewed": 0.5671443527278404,
+   "pr_auc_all": 0.2238902314029455,
+   "roc_auc_reviewed": 0.5761464096917401,
+   "roc_auc_all": 0.5330030949531198,
+   "chance_reviewed": 0.4761727475800447,
+   "chance_all": 0.17648682213329653
+  },
+  "latent32": {
+   "run": "20261121-192648_latent32",
+   "best_val_mse": 0.0005859314520881361,
+   "cheaters": 1279,
+   "legit_all": 5968,
+   "legit_reviewed": 1407,
+   "flag_cheaters": 129,
+   "flag_legit_all": 109,
+   "flag_legit_reviewed": 14,
+   "pr_auc_reviewed": 0.6533381270055447,
+   "pr_auc_all": 0.3006121801256215,
+   "roc_auc_reviewed": 0.6329999727710159,
+   "roc_auc_all": 0.599278639059084,
+   "chance_reviewed": 0.4761727475800447,
+   "chance_all": 0.17648682213329653
+  },
+  "dil_1_2": {
+   "run": "20261121-215530_dil_1_2",
+   "best_val_mse": 0.00169517822648248,
+   "cheaters": 1279,
+   "legit_all": 5968,
+   "legit_reviewed": 1407,
+   "flag_cheaters": 89,
+   "flag_legit_all": 90,
+   "flag_legit_reviewed": 10,
+   "pr_auc_reviewed": 0.6042668587619865,
+   "pr_auc_all": 0.25374624553940317,
+   "roc_auc_reviewed": 0.595816294379771,
+   "roc_auc_all": 0.5576093740501857,
+   "chance_reviewed": 0.4761727475800447,
+   "chance_all": 0.17648682213329653
+  },
+  "dil_1_32": {
+   "run": "20261122-095255_dil_1_32",
+   "best_val_mse": 0.001971164563395466,
+   "cheaters": 1279,
+   "legit_all": 5968,
+   "legit_reviewed": 1407,
+   "flag_cheaters": 132,
+   "flag_legit_all": 106,
+   "flag_legit_reviewed": 13,
+   "pr_auc_reviewed": 0.6815738711471405,
+   "pr_auc_all": 0.32958690991353207,
+   "roc_auc_reviewed": 0.6636142419812031,
+   "roc_auc_all": 0.6316545946376505,
+   "chance_reviewed": 0.4761727475800447,
+   "chance_all": 0.17648682213329653
+  },
+  "lr3e-4": {
+   "run": "20261122-121755_lr3e-4",
+   "best_val_mse": 0.0017210895791624958,
+   "cheaters": 1279,
+   "legit_all": 5968,
+   "legit_reviewed": 1407,
+   "flag_cheaters": 89,
+   "flag_legit_all": 76,
+   "flag_legit_reviewed": 11,
+   "pr_auc_reviewed": 0.6045618446443163,
+   "pr_auc_all": 0.25803876976426543,
+   "roc_auc_reviewed": 0.5928800096468401,
+   "roc_auc_all": 0.5570825219518433,
+   "chance_reviewed": 0.4761727475800447,
+   "chance_all": 0.17648682213329653
+  },
+  "GRU autoencoder": {
+   "run": "20261201-141521_gru_base",
+   "best_val_mse": 0.004533014114177308,
+   "cheaters": 1279,
+   "legit_all": 5968,
+   "legit_reviewed": 1407,
+   "flag_cheaters": 92,
+   "flag_legit_all": 77,
+   "flag_legit_reviewed": 11,
+   "pr_auc_reviewed": 0.6188496650875295,
+   "pr_auc_all": 0.26891795619301906,
+   "roc_auc_reviewed": 0.6023348576007486,
+   "roc_auc_all": 0.5697282168961593,
+   "chance_reviewed": 0.4761727475800447,
+   "chance_all": 0.17648682213329653
+  },
+  "Transformer autoencoder": {
+   "run": "20261202-141830_tf_base",
+   "best_val_mse": 0.01671102328654412,
+   "cheaters": 1279,
+   "legit_all": 5968,
+   "legit_reviewed": 1407,
+   "flag_cheaters": 78,
+   "flag_legit_all": 67,
+   "flag_legit_reviewed": 9,
+   "pr_auc_reviewed": 0.5530969937462323,
+   "pr_auc_all": 0.225031553939044,
+   "roc_auc_reviewed": 0.5376763007257914,
+   "roc_auc_all": 0.5157686184540118,
+   "chance_reviewed": 0.4761727475800447,
+   "chance_all": 0.17648682213329653
+  },
+  "Transformer autoencoder, context channels": {
+   "run": "20261206-161033_tf_ctx",
+   "best_val_mse": 0.009882840937528437,
+   "cheaters": 1279,
+   "legit_all": 5968,
+   "legit_reviewed": 1407,
+   "flag_cheaters": 83,
+   "flag_legit_all": 80,
+   "flag_legit_reviewed": 12,
+   "pr_auc_reviewed": 0.574044464684133,
+   "pr_auc_all": 0.24142100602071512,
+   "roc_auc_reviewed": 0.5669646851190268,
+   "roc_auc_all": 0.5517048705946963,
+   "chance_reviewed": 0.4761727475800447,
+   "chance_all": 0.17648682213329653
+  }
+ },
+ "cutoffs": {
+  "Simple baseline": {
+   "group": "Baseline",
+   "family": null,
+   "run": "20261122-210637_cnn_mil",
+   "1%": {
+    "caught": 6,
+    "cheaters": 188,
+    "accused": 3,
+    "legit": 901,
+    "accused_reviewed": 1,
+    "legit_reviewed": 216,
+    "precision": 0.6666666666666666,
+    "val_false_alarms": 0.007918552036199095
+   },
+   "5%": {
+    "caught": 86,
+    "cheaters": 188,
+    "accused": 36,
+    "legit": 901,
+    "accused_reviewed": 13,
+    "legit_reviewed": 216,
+    "precision": 0.7049180327868853,
+    "val_false_alarms": 0.048642533936651584
+   },
+   "50": {
+    "rule": "CNN 50% line",
+    "caught": 139,
+    "accused": 97,
+    "accused_reviewed": 35,
+    "precision": 0.5889830508474576,
+    "val_false_alarms": 0.11764705882352941
+   }
+  },
+  "Simple baseline, 17 channels": {
+   "group": "Baseline",
+   "family": null,
+   "run": "20261206-203901_tf_mil_ctx_ae_init",
+   "1%": {
+    "caught": 7,
+    "cheaters": 188,
+    "accused": 0,
+    "legit": 901,
+    "accused_reviewed": 0,
+    "legit_reviewed": 216,
+    "precision": 1.0,
+    "val_false_alarms": 0.007918552036199095
+   },
+   "5%": {
+    "caught": 114,
+    "cheaters": 188,
+    "accused": 28,
+    "legit": 901,
+    "accused_reviewed": 4,
+    "legit_reviewed": 216,
+    "precision": 0.8028169014084507,
+    "val_false_alarms": 0.048642533936651584
+   },
+   "50": {
+    "rule": "Transformer 50% line",
+    "caught": 163,
+    "accused": 114,
+    "accused_reviewed": 40,
+    "precision": 0.5884476534296029,
+    "val_false_alarms": 0.14705882352941177
+   }
+  },
+  "dil_1_32": {
+   "group": "Autoencoder",
+   "family": "CNN",
+   "run": "20261122-210637_cnn_mil",
+   "1%": {
+    "caught": 5,
+    "cheaters": 188,
+    "accused": 5,
+    "legit": 901,
+    "accused_reviewed": 0,
+    "legit_reviewed": 216,
+    "precision": 0.5,
+    "val_false_alarms": 0.007918552036199095
+   },
+   "5%": {
+    "caught": 29,
+    "cheaters": 188,
+    "accused": 37,
+    "legit": 901,
+    "accused_reviewed": 6,
+    "legit_reviewed": 216,
+    "precision": 0.4393939393939394,
+    "val_false_alarms": 0.048642533936651584
+   },
+   "50": {
+    "rule": "CNN 50% line",
+    "caught": 53,
+    "accused": 102,
+    "accused_reviewed": 19,
+    "precision": 0.3419354838709677,
+    "val_false_alarms": 0.11764705882352941
+   }
+  },
+  "GRU autoencoder": {
+   "group": "Autoencoder",
+   "family": "GRU",
+   "run": "20261201-162513_gru_mil",
+   "1%": {
+    "caught": 2,
+    "cheaters": 188,
+    "accused": 4,
+    "legit": 901,
+    "accused_reviewed": 0,
+    "legit_reviewed": 216,
+    "precision": 0.3333333333333333,
+    "val_false_alarms": 0.007918552036199095
+   },
+   "5%": {
+    "caught": 28,
+    "cheaters": 188,
+    "accused": 33,
+    "legit": 901,
+    "accused_reviewed": 4,
+    "legit_reviewed": 216,
+    "precision": 0.45901639344262296,
+    "val_false_alarms": 0.048642533936651584
+   },
+   "50": {
+    "rule": "GRU 50% line",
+    "caught": 43,
+    "accused": 86,
+    "accused_reviewed": 15,
+    "precision": 0.3333333333333333,
+    "val_false_alarms": 0.10407239819004525
+   }
+  },
+  "Transformer autoencoder": {
+   "group": "Autoencoder",
+   "family": "Transformer",
+   "run": "20261201-184735_tf_mil",
+   "1%": {
+    "caught": 2,
+    "cheaters": 188,
+    "accused": 4,
+    "legit": 901,
+    "accused_reviewed": 0,
+    "legit_reviewed": 216,
+    "precision": 0.3333333333333333,
+    "val_false_alarms": 0.007918552036199095
+   },
+   "5%": {
+    "caught": 19,
+    "cheaters": 188,
+    "accused": 35,
+    "legit": 901,
+    "accused_reviewed": 6,
+    "legit_reviewed": 216,
+    "precision": 0.35185185185185186,
+    "val_false_alarms": 0.048642533936651584
+   },
+   "50": {
+    "rule": "Transformer 50% line",
+    "caught": 29,
+    "accused": 71,
+    "accused_reviewed": 16,
+    "precision": 0.29,
+    "val_false_alarms": 0.083710407239819
+   }
+  },
+  "Transformer autoencoder, context channels": {
+   "group": "Autoencoder",
+   "family": "Transformer",
+   "run": "20261206-203901_tf_mil_ctx_ae_init",
+   "1%": {
+    "caught": 2,
+    "cheaters": 188,
+    "accused": 4,
+    "legit": 901,
+    "accused_reviewed": 0,
+    "legit_reviewed": 216,
+    "precision": 0.3333333333333333,
+    "val_false_alarms": 0.007918552036199095
+   },
+   "5%": {
+    "caught": 21,
+    "cheaters": 188,
+    "accused": 34,
+    "legit": 901,
+    "accused_reviewed": 6,
+    "legit_reviewed": 216,
+    "precision": 0.38181818181818183,
+    "val_false_alarms": 0.048642533936651584
+   },
+   "50": {
+    "rule": "Transformer 50% line",
+    "caught": 41,
+    "accused": 122,
+    "accused_reviewed": 24,
+    "precision": 0.25153374233128833,
+    "val_false_alarms": 0.14705882352941177
+   }
+  },
+  "Supervised CNN": {
+   "group": "Supervised",
+   "family": "CNN",
+   "run": "20261122-210637_cnn_mil",
+   "1%": {
+    "caught": 36,
+    "cheaters": 188,
+    "accused": 14,
+    "legit": 901,
+    "accused_reviewed": 3,
+    "legit_reviewed": 216,
+    "precision": 0.72,
+    "val_false_alarms": 0.007918552036199095
+   },
+   "5%": {
+    "caught": 106,
+    "cheaters": 188,
+    "accused": 50,
+    "legit": 901,
+    "accused_reviewed": 17,
+    "legit_reviewed": 216,
+    "precision": 0.6794871794871795,
+    "val_false_alarms": 0.048642533936651584
+   },
+   "50": {
+    "rule": "CNN 50% line",
+    "caught": 150,
+    "accused": 105,
+    "accused_reviewed": 40,
+    "precision": 0.5882352941176471,
+    "val_false_alarms": 0.11877828054298642
+   }
+  },
+  "Supervised GRU": {
+   "group": "Supervised",
+   "family": "GRU",
+   "run": "20261201-162513_gru_mil",
+   "1%": {
+    "caught": 49,
+    "cheaters": 188,
+    "accused": 14,
+    "legit": 901,
+    "accused_reviewed": 3,
+    "legit_reviewed": 216,
+    "precision": 0.7777777777777778,
+    "val_false_alarms": 0.007918552036199095
+   },
+   "5%": {
+    "caught": 115,
+    "cheaters": 188,
+    "accused": 35,
+    "legit": 901,
+    "accused_reviewed": 10,
+    "legit_reviewed": 216,
+    "precision": 0.7666666666666667,
+    "val_false_alarms": 0.048642533936651584
+   },
+   "50": {
+    "rule": "GRU 50% line",
+    "caught": 158,
+    "accused": 99,
+    "accused_reviewed": 32,
+    "precision": 0.6147859922178989,
+    "val_false_alarms": 0.10520361990950226
+   }
+  },
+  "Supervised Transformer": {
+   "group": "Supervised",
+   "family": "Transformer",
+   "run": "20261201-184735_tf_mil",
+   "1%": {
+    "caught": 43,
+    "cheaters": 188,
+    "accused": 8,
+    "legit": 901,
+    "accused_reviewed": 0,
+    "legit_reviewed": 216,
+    "precision": 0.8431372549019608,
+    "val_false_alarms": 0.007918552036199095
+   },
+   "5%": {
+    "caught": 108,
+    "cheaters": 188,
+    "accused": 30,
+    "legit": 901,
+    "accused_reviewed": 7,
+    "legit_reviewed": 216,
+    "precision": 0.782608695652174,
+    "val_false_alarms": 0.048642533936651584
+   },
+   "50": {
+    "rule": "Transformer 50% line",
+    "caught": 135,
+    "accused": 71,
+    "accused_reviewed": 23,
+    "precision": 0.6553398058252428,
+    "val_false_alarms": 0.08484162895927602
+   }
+  },
+  "dil_1_32 fitted": {
+   "group": "Fitted",
+   "family": "CNN",
+   "run": "20261125-163200_cnn_mil_ae_init",
+   "1%": {
+    "caught": 31,
+    "cheaters": 188,
+    "accused": 9,
+    "legit": 901,
+    "accused_reviewed": 0,
+    "legit_reviewed": 216,
+    "precision": 0.775,
+    "val_false_alarms": 0.007918552036199095
+   },
+   "5%": {
+    "caught": 123,
+    "cheaters": 188,
+    "accused": 43,
+    "legit": 901,
+    "accused_reviewed": 12,
+    "legit_reviewed": 216,
+    "precision": 0.7409638554216867,
+    "val_false_alarms": 0.048642533936651584
+   },
+   "50": {
+    "rule": "CNN 50% line",
+    "caught": 139,
+    "accused": 78,
+    "accused_reviewed": 26,
+    "precision": 0.6405529953917051,
+    "val_false_alarms": 0.07692307692307693
+   }
+  },
+  "GRU fitted": {
+   "group": "Fitted",
+   "family": "GRU",
+   "run": "20261201-165725_gru_mil_ae_init",
+   "1%": {
+    "caught": 43,
+    "cheaters": 188,
+    "accused": 15,
+    "legit": 901,
+    "accused_reviewed": 1,
+    "legit_reviewed": 216,
+    "precision": 0.7413793103448276,
+    "val_false_alarms": 0.007918552036199095
+   },
+   "5%": {
+    "caught": 120,
+    "cheaters": 188,
+    "accused": 51,
+    "legit": 901,
+    "accused_reviewed": 20,
+    "legit_reviewed": 216,
+    "precision": 0.7017543859649122,
+    "val_false_alarms": 0.048642533936651584
+   },
+   "50": {
+    "rule": "GRU 50% line",
+    "caught": 146,
+    "accused": 138,
+    "accused_reviewed": 52,
+    "precision": 0.5140845070422535,
+    "val_false_alarms": 0.1255656108597285
+   }
+  },
+  "Transformer fitted": {
+   "group": "Fitted",
+   "family": "Transformer",
+   "run": "20261202-162647_tf_mil_ae_init",
+   "1%": {
+    "caught": 34,
+    "cheaters": 188,
+    "accused": 7,
+    "legit": 901,
+    "accused_reviewed": 0,
+    "legit_reviewed": 216,
+    "precision": 0.8292682926829268,
+    "val_false_alarms": 0.007918552036199095
+   },
+   "5%": {
+    "caught": 123,
+    "cheaters": 188,
+    "accused": 42,
+    "legit": 901,
+    "accused_reviewed": 8,
+    "legit_reviewed": 216,
+    "precision": 0.7454545454545455,
+    "val_false_alarms": 0.048642533936651584
+   },
+   "50": {
+    "rule": "Transformer 50% line",
+    "caught": 148,
+    "accused": 109,
+    "accused_reviewed": 33,
+    "precision": 0.5758754863813229,
+    "val_false_alarms": 0.1165158371040724
+   }
+  },
+  "Transformer fitted, context channels": {
+   "group": "Fitted",
+   "family": "Transformer",
+   "run": "20261206-203901_tf_mil_ctx_ae_init",
+   "1%": {
+    "caught": 29,
+    "cheaters": 188,
+    "accused": 8,
+    "legit": 901,
+    "accused_reviewed": 0,
+    "legit_reviewed": 216,
+    "precision": 0.7837837837837838,
+    "val_false_alarms": 0.007918552036199095
+   },
+   "5%": {
+    "caught": 112,
+    "cheaters": 188,
+    "accused": 27,
+    "legit": 901,
+    "accused_reviewed": 3,
+    "legit_reviewed": 216,
+    "precision": 0.8057553956834532,
+    "val_false_alarms": 0.048642533936651584
+   },
+   "50": {
+    "rule": "Transformer 50% line",
+    "caught": 168,
+    "accused": 147,
+    "accused_reviewed": 53,
+    "precision": 0.5333333333333333,
+    "val_false_alarms": 0.14819004524886878
+   }
+  }
+ },
+ "test": {
+  "Simple baseline": {
+   "reviewed": {
+    "pr_auc": 0.829293979602785,
+    "roc_auc": 0.8567769897557133,
+    "precision@50": 0.92,
+    "precision@100": 0.87,
+    "recall@fpr0.01": 0.17553191489361702,
+    "ci95": {
+     "pr_auc": [
+      0.7570899808743429,
+      0.8927145841065008
+     ],
+     "roc_auc": [
+      0.8098976577665403,
+      0.898201336051477
+     ]
+    },
+    "chance": 0.46534653465346537,
+    "n_bags": 404,
+    "n_cheaters": 188
+   },
+   "all": {
+    "pr_auc": 0.6355875589221691,
+    "roc_auc": 0.8968640045339693,
+    "precision@50": 0.72,
+    "precision@100": 0.72,
+    "recall@fpr0.01": 0.12234042553191489,
+    "ci95": {
+     "pr_auc": [
+      0.5128565880158577,
+      0.7488878205924699
+     ],
+     "roc_auc": [
+      0.859699331510974,
+      0.9282267859790517
+     ]
+    },
+    "chance": 0.17263544536271808,
+    "n_bags": 1089,
+    "n_cheaters": 188
+   }
+  },
+  "Simple baseline, 17 channels": {
+   "reviewed": {
+    "pr_auc": 0.9257706862748705,
+    "roc_auc": 0.9201635145784082,
+    "precision@50": 1.0,
+    "precision@100": 0.98,
+    "recall@fpr0.01": 0.5904255319148937,
+    "ci95": {
+     "pr_auc": [
+      0.8770090143577027,
+      0.9603975038040822
+     ],
+     "roc_auc": [
+      0.8846145919852817,
+      0.9512124350806245
+     ]
+    },
+    "chance": 0.46534653465346537,
+    "n_bags": 404,
+    "n_cheaters": 188
+   },
+   "all": {
+    "pr_auc": 0.7705809868914887,
+    "roc_auc": 0.9281472123172834,
+    "precision@50": 0.84,
+    "precision@100": 0.84,
+    "recall@fpr0.01": 0.2925531914893617,
+    "ci95": {
+     "pr_auc": [
+      0.6528373993984508,
+      0.8630438911883005
+     ],
+     "roc_auc": [
+      0.8928941698208545,
+      0.9556391065627784
+     ]
+    },
+    "chance": 0.17263544536271808,
+    "n_bags": 1089,
+    "n_cheaters": 188
+   }
+  },
+  "dil_1_32": {
+   "reviewed": {
+    "pr_auc": 0.6768389161366979,
+    "roc_auc": 0.6658047675334909,
+    "precision@50": 0.82,
+    "precision@100": 0.7,
+    "recall@fpr0.01": 0.14361702127659576,
+    "ci95": {
+     "pr_auc": [
+      0.5936874241049864,
+      0.7582281977502802
+     ],
+     "roc_auc": [
+      0.6037438120395517,
+      0.7231537298200703
+     ]
+    },
+    "chance": 0.46534653465346537,
+    "n_bags": 404,
+    "n_cheaters": 188
+   },
+   "all": {
+    "pr_auc": 0.2990873844257661,
+    "roc_auc": 0.6222046425956975,
+    "precision@50": 0.5,
+    "precision@100": 0.4,
+    "recall@fpr0.01": 0.047872340425531915,
+    "ci95": {
+     "pr_auc": [
+      0.20861872502194934,
+      0.41173507656001174
+     ],
+     "roc_auc": [
+      0.5681446678810094,
+      0.6809869776378138
+     ]
+    },
+    "chance": 0.17263544536271808,
+    "n_bags": 1089,
+    "n_cheaters": 188
+   }
+  },
+  "GRU autoencoder": {
+   "reviewed": {
+    "pr_auc": 0.6365046567924838,
+    "roc_auc": 0.6304176516942475,
+    "precision@50": 0.8,
+    "precision@100": 0.63,
+    "recall@fpr0.01": 0.11170212765957446,
+    "ci95": {
+     "pr_auc": [
+      0.557056911495835,
+      0.7160214611133735
+     ],
+     "roc_auc": [
+      0.5648656054143931,
+      0.690523938049692
+     ]
+    },
+    "chance": 0.46534653465346537,
+    "n_bags": 404,
+    "n_cheaters": 188
+   },
+   "all": {
+    "pr_auc": 0.2705237365877174,
+    "roc_auc": 0.5896049306916664,
+    "precision@50": 0.46,
+    "precision@100": 0.4,
+    "recall@fpr0.01": 0.06382978723404255,
+    "ci95": {
+     "pr_auc": [
+      0.19165389792790882,
+      0.3680237712209831
+     ],
+     "roc_auc": [
+      0.5234782407903676,
+      0.6516436237945955
+     ]
+    },
+    "chance": 0.17263544536271808,
+    "n_bags": 1089,
+    "n_cheaters": 188
+   }
+  },
+  "Transformer autoencoder": {
+   "reviewed": {
+    "pr_auc": 0.5681810570311812,
+    "roc_auc": 0.5729659180457054,
+    "precision@50": 0.64,
+    "precision@100": 0.55,
+    "recall@fpr0.01": 0.0851063829787234,
+    "ci95": {
+     "pr_auc": [
+      0.4869023341859476,
+      0.6586979842898928
+     ],
+     "roc_auc": [
+      0.5153129185903764,
+      0.624452717327788
+     ]
+    },
+    "chance": 0.46534653465346537,
+    "n_bags": 404,
+    "n_cheaters": 188
+   },
+   "all": {
+    "pr_auc": 0.22326295112933375,
+    "roc_auc": 0.5403570500861927,
+    "precision@50": 0.36,
+    "precision@100": 0.29,
+    "recall@fpr0.01": 0.0425531914893617,
+    "ci95": {
+     "pr_auc": [
+      0.15741208563157455,
+      0.3102633605840066
+     ],
+     "roc_auc": [
+      0.49141175197351666,
+      0.5913001311321282
+     ]
+    },
+    "chance": 0.17263544536271808,
+    "n_bags": 1089,
+    "n_cheaters": 188
+   }
+  },
+  "Transformer autoencoder, context channels": {
+   "reviewed": {
+    "pr_auc": 0.5888044385980707,
+    "roc_auc": 0.5966558313632782,
+    "precision@50": 0.66,
+    "precision@100": 0.56,
+    "recall@fpr0.01": 0.0851063829787234,
+    "ci95": {
+     "pr_auc": [
+      0.5077709111910296,
+      0.6734037318458068
+     ],
+     "roc_auc": [
+      0.543594312430355,
+      0.6480386179929937
+     ]
+    },
+    "chance": 0.46534653465346537,
+    "n_bags": 404,
+    "n_cheaters": 188
+   },
+   "all": {
+    "pr_auc": 0.24150778210337465,
+    "roc_auc": 0.567549058965216,
+    "precision@50": 0.42,
+    "precision@100": 0.29,
+    "recall@fpr0.01": 0.0425531914893617,
+    "ci95": {
+     "pr_auc": [
+      0.17143544195908086,
+      0.3328150584520071
+     ],
+     "roc_auc": [
+      0.518018991124559,
+      0.6182224602982993
+     ]
+    },
+    "chance": 0.17263544536271808,
+    "n_bags": 1089,
+    "n_cheaters": 188
+   }
+  },
+  "Supervised CNN": {
+   "reviewed": {
+    "pr_auc": 0.8362522999790047,
+    "roc_auc": 0.8565061071710007,
+    "precision@50": 0.94,
+    "precision@100": 0.88,
+    "recall@fpr0.01": 0.1595744680851064,
+    "ci95": {
+     "pr_auc": [
+      0.7626425024977911,
+      0.89352806896634
+     ],
+     "roc_auc": [
+      0.8099968694432967,
+      0.8976399865686335
+     ]
+    },
+    "chance": 0.46534653465346537,
+    "n_bags": 404,
+    "n_cheaters": 188
+   },
+   "all": {
+    "pr_auc": 0.6292513348713287,
+    "roc_auc": 0.8916806385340166,
+    "precision@50": 0.72,
+    "precision@100": 0.71,
+    "recall@fpr0.01": 0.09574468085106383,
+    "ci95": {
+     "pr_auc": [
+      0.5053174252008323,
+      0.7496436757066036
+     ],
+     "roc_auc": [
+      0.8554365225508938,
+      0.9238298099984478
+     ]
+    },
+    "chance": 0.17263544536271808,
+    "n_bags": 1089,
+    "n_cheaters": 188
+   }
+  },
+  "Supervised GRU": {
+   "reviewed": {
+    "pr_auc": 0.8983511713389292,
+    "roc_auc": 0.908343183609141,
+    "precision@50": 0.94,
+    "precision@100": 0.95,
+    "recall@fpr0.01": 0.18617021276595744,
+    "ci95": {
+     "pr_auc": [
+      0.8307139187907121,
+      0.9475998099182166
+     ],
+     "roc_auc": [
+      0.8695927015634397,
+      0.9414042391150009
+     ]
+    },
+    "chance": 0.46534653465346537,
+    "n_bags": 404,
+    "n_cheaters": 188
+   },
+   "all": {
+    "pr_auc": 0.7108935059871375,
+    "roc_auc": 0.9214348123834037,
+    "precision@50": 0.76,
+    "precision@100": 0.8,
+    "recall@fpr0.01": 0.1702127659574468,
+    "ci95": {
+     "pr_auc": [
+      0.5955578895555657,
+      0.8251016238769129
+     ],
+     "roc_auc": [
+      0.8895615739003295,
+      0.9486223625731777
+     ]
+    },
+    "chance": 0.17263544536271808,
+    "n_bags": 1089,
+    "n_cheaters": 188
+   }
+  },
+  "Supervised Transformer": {
+   "reviewed": {
+    "pr_auc": 0.894171334930806,
+    "roc_auc": 0.8828802206461782,
+    "precision@50": 1.0,
+    "precision@100": 0.97,
+    "recall@fpr0.01": 0.5106382978723404,
+    "ci95": {
+     "pr_auc": [
+      0.8376386006130346,
+      0.9341405420731436
+     ],
+     "roc_auc": [
+      0.8407543147034201,
+      0.9160942739883737
+     ]
+    },
+    "chance": 0.46534653465346537,
+    "n_bags": 404,
+    "n_cheaters": 188
+   },
+   "all": {
+    "pr_auc": 0.7084743010344059,
+    "roc_auc": 0.9052943537912957,
+    "precision@50": 0.86,
+    "precision@100": 0.82,
+    "recall@fpr0.01": 0.25,
+    "ci95": {
+     "pr_auc": [
+      0.5916660963953255,
+      0.820936582724018
+     ],
+     "roc_auc": [
+      0.866238699359185,
+      0.9356338850867376
+     ]
+    },
+    "chance": 0.17263544536271808,
+    "n_bags": 1089,
+    "n_cheaters": 188
+   }
+  },
+  "dil_1_32 fitted": {
+   "reviewed": {
+    "pr_auc": 0.8944367397157102,
+    "roc_auc": 0.8888396375098503,
+    "precision@50": 1.0,
+    "precision@100": 0.96,
+    "recall@fpr0.01": 0.3829787234042553,
+    "ci95": {
+     "pr_auc": [
+      0.8391456243062287,
+      0.9344452211737776
+     ],
+     "roc_auc": [
+      0.8521010914760914,
+      0.9210630008226879
+     ]
+    },
+    "chance": 0.46534653465346537,
+    "n_bags": 404,
+    "n_cheaters": 188
+   },
+   "all": {
+    "pr_auc": 0.6849472203698534,
+    "roc_auc": 0.9045150778095261,
+    "precision@50": 0.78,
+    "precision@100": 0.78,
+    "recall@fpr0.01": 0.19148936170212766,
+    "ci95": {
+     "pr_auc": [
+      0.5636566620995223,
+      0.8050175117716161
+     ],
+     "roc_auc": [
+      0.8695470621025375,
+      0.9346367979034167
+     ]
+    },
+    "chance": 0.17263544536271808,
+    "n_bags": 1089,
+    "n_cheaters": 188
+   }
+  },
+  "GRU fitted": {
+   "reviewed": {
+    "pr_auc": 0.8530984178092014,
+    "roc_auc": 0.8459909377462569,
+    "precision@50": 0.98,
+    "precision@100": 0.93,
+    "recall@fpr0.01": 0.3191489361702128,
+    "ci95": {
+     "pr_auc": [
+      0.78210453700871,
+      0.9069935065463532
+     ],
+     "roc_auc": [
+      0.7988756618390823,
+      0.8893659077158306
+     ]
+    },
+    "chance": 0.46534653465346537,
+    "n_bags": 404,
+    "n_cheaters": 188
+   },
+   "all": {
+    "pr_auc": 0.6377866315000938,
+    "roc_auc": 0.8830672774930928,
+    "precision@50": 0.74,
+    "precision@100": 0.76,
+    "recall@fpr0.01": 0.1702127659574468,
+    "ci95": {
+     "pr_auc": [
+      0.5227209239788186,
+      0.7584278869705037
+     ],
+     "roc_auc": [
+      0.8458905124360261,
+      0.9175681541848758
+     ]
+    },
+    "chance": 0.17263544536271808,
+    "n_bags": 1089,
+    "n_cheaters": 188
+   }
+  },
+  "Transformer fitted": {
+   "reviewed": {
+    "pr_auc": 0.9018636430420094,
+    "roc_auc": 0.8940602836879433,
+    "precision@50": 1.0,
+    "precision@100": 0.96,
+    "recall@fpr0.01": 0.4308510638297872,
+    "ci95": {
+     "pr_auc": [
+      0.8490187926336225,
+      0.9402184723560892
+     ],
+     "roc_auc": [
+      0.8550413007830923,
+      0.9277585032153726
+     ]
+    },
+    "chance": 0.46534653465346537,
+    "n_bags": 404,
+    "n_cheaters": 188
+   },
+   "all": {
+    "pr_auc": 0.7118330992168251,
+    "roc_auc": 0.9092615769712139,
+    "precision@50": 0.86,
+    "precision@100": 0.81,
+    "recall@fpr0.01": 0.30851063829787234,
+    "ci95": {
+     "pr_auc": [
+      0.5840343288341989,
+      0.8236745849470897
+     ],
+     "roc_auc": [
+      0.8724984108245776,
+      0.9395339530462412
+     ]
+    },
+    "chance": 0.17263544536271808,
+    "n_bags": 1089,
+    "n_cheaters": 188
+   }
+  },
+  "Transformer fitted, context channels": {
+   "reviewed": {
+    "pr_auc": 0.9305590414397258,
+    "roc_auc": 0.926098305752561,
+    "precision@50": 1.0,
+    "precision@100": 0.97,
+    "recall@fpr0.01": 0.5159574468085106,
+    "ci95": {
+     "pr_auc": [
+      0.8824170065329979,
+      0.9632906374905004
+     ],
+     "roc_auc": [
+      0.8879601295073928,
+      0.955403348457125
+     ]
+    },
+    "chance": 0.46534653465346537,
+    "n_bags": 404,
+    "n_cheaters": 188
+   },
+   "all": {
+    "pr_auc": 0.7355987156389999,
+    "roc_auc": 0.9346529860438756,
+    "precision@50": 0.82,
+    "precision@100": 0.84,
+    "recall@fpr0.01": 0.3882978723404255,
+    "ci95": {
+     "pr_auc": [
+      0.6063976739656625,
+      0.8628154140199548
+     ],
+     "roc_auc": [
+      0.9019472247158544,
+      0.9612352201762614
+     ]
+    },
+    "chance": 0.17263544536271808,
+    "n_bags": 1089,
+    "n_cheaters": 188
+   }
+  }
+ },
+ "terciles": {
+  "3359-6700": {
+   "n_bags": 146,
+   "n_cheaters": 8,
+   "pr_auc": {
+    "Supervised CNN": 0.5515176006363847,
+    "Simple baseline": 0.511909866862697,
+    "Supervised GRU": 0.5816609491137792,
+    "Supervised Transformer": 0.615497591087022
+   }
+  },
+  "6700-11319": {
+   "n_bags": 127,
+   "n_cheaters": 14,
+   "pr_auc": {
+    "Supervised CNN": 0.5534690835499078,
+    "Simple baseline": 0.5863400283351021,
+    "Supervised GRU": 0.5457054563942966,
+    "Supervised Transformer": 0.6377420938269571
+   }
+  },
+  "11319-24856": {
+   "n_bags": 131,
+   "n_cheaters": 46,
+   "pr_auc": {
+    "Supervised CNN": 0.8423601489826693,
+    "Simple baseline": 0.8593395475792595,
+    "Supervised GRU": 0.9533381397186118,
+    "Supervised Transformer": 0.9176857557036513
+   }
+  }
+ },
+ "runs": {
+  "base": {
+   "run": "20261120-174513_base",
+   "epochs": 1629,
+   "best_epoch": 581,
+   "best": 0.0023072665271015964,
+   "min_to_best": 42.855000000000004,
+   "total_min": 120.06,
+   "params": 202009,
+   "speed_median": 21386.0,
+   "speed_unit": "windows/s",
+   "gpu_peak_gb": 1.71,
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "width32": {
+   "run": "20261120-194845_width32",
+   "epochs": 3041,
+   "best_epoch": 2547,
+   "best": 0.0028448614630255257,
+   "min_to_best": 100.61833333333334,
+   "total_min": 120.025,
+   "params": 51865,
+   "speed_median": 39953.0,
+   "speed_unit": "windows/s",
+   "gpu_peak_gb": 1.53,
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "width128": {
+   "run": "20261121-134031_width128",
+   "epochs": 606,
+   "best_epoch": 546,
+   "best": 0.0020691375264942974,
+   "min_to_best": 108.265,
+   "total_min": 120.09333333333333,
+   "params": 797209,
+   "speed_median": 7897.5,
+   "speed_unit": "windows/s",
+   "gpu_peak_gb": 2.06,
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "latent8": {
+   "run": "20261121-154536_latent8",
+   "epochs": 1580,
+   "best_epoch": 1217,
+   "best": 0.025015419459863904,
+   "min_to_best": 92.43,
+   "total_min": 120.03666666666666,
+   "params": 200977,
+   "speed_median": 20996.0,
+   "speed_unit": "windows/s",
+   "gpu_peak_gb": 1.71,
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "latent32": {
+   "run": "20261121-192648_latent32",
+   "epochs": 1572,
+   "best_epoch": 1535,
+   "best": 0.0005859314520881361,
+   "min_to_best": 117.10833333333333,
+   "total_min": 120.055,
+   "params": 204073,
+   "speed_median": 20575.0,
+   "speed_unit": "windows/s",
+   "gpu_peak_gb": 1.71,
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "dil_1_2": {
+   "run": "20261121-215530_dil_1_2",
+   "epochs": 2408,
+   "best_epoch": 2154,
+   "best": 0.00169517822648248,
+   "min_to_best": 107.34666666666666,
+   "total_min": 120.0,
+   "params": 152601,
+   "speed_median": 31785.0,
+   "speed_unit": "windows/s",
+   "gpu_peak_gb": 1.61,
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "dil_1_32": {
+   "run": "20261122-095255_dil_1_32",
+   "epochs": 1237,
+   "best_epoch": 1110,
+   "best": 0.001971164563395466,
+   "min_to_best": 107.76333333333334,
+   "total_min": 120.075,
+   "params": 251417,
+   "speed_median": 16203.0,
+   "speed_unit": "windows/s",
+   "gpu_peak_gb": 1.8,
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "lr3e-4": {
+   "run": "20261122-121755_lr3e-4",
+   "epochs": 1610,
+   "best_epoch": 1586,
+   "best": 0.0017210895791624958,
+   "min_to_best": 118.3,
+   "total_min": 120.06833333333334,
+   "params": 202009,
+   "speed_median": 21378.0,
+   "speed_unit": "windows/s",
+   "gpu_peak_gb": 1.71,
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "GRU autoencoder": {
+   "run": "20261201-141521_gru_base",
+   "epochs": 937,
+   "best_epoch": 671,
+   "best": 0.004533014114177308,
+   "min_to_best": 75.87833333333333,
+   "total_min": 105.95333333333333,
+   "params": 202489,
+   "speed_median": 15097.0,
+   "speed_unit": "windows/s",
+   "gpu_peak_gb": 3.28,
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "Transformer autoencoder": {
+   "run": "20261202-141830_tf_base",
+   "epochs": 186,
+   "best_epoch": 170,
+   "best": 0.01671102328654412,
+   "min_to_best": 110.15333333333334,
+   "total_min": 120.385,
+   "params": 203545,
+   "speed_median": 2393.0,
+   "speed_unit": "windows/s",
+   "gpu_peak_gb": 2.85,
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "Transformer autoencoder, context channels": {
+   "run": "20261206-161033_tf_ctx",
+   "epochs": 447,
+   "best_epoch": 388,
+   "best": 0.009882840937528437,
+   "min_to_best": 198.22166666666666,
+   "total_min": 228.36166666666668,
+   "params": 204057,
+   "speed_median": 3045.0,
+   "speed_unit": "windows/s",
+   "gpu_peak_gb": 4.05,
+   "gpu": "Tesla V100-SXM2-32GB"
+  },
+  "Supervised CNN": {
+   "run": "20261122-210637_cnn_mil",
+   "epochs": 1277,
+   "best_epoch": 9,
+   "best": 0.7178659816113565,
+   "min_to_best": 1.3483333333333334,
+   "total_min": 120.05666666666666,
+   "params": 129538,
+   "speed_median": 1094.0,
+   "speed_unit": "bags/s",
+   "gpu_peak_gb": 2.76,
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "dil_1_32 fitted": {
+   "run": "20261125-163200_cnn_mil_ae_init",
+   "epochs": 368,
+   "best_epoch": 22,
+   "best": 0.7245891378149143,
+   "min_to_best": 1.99,
+   "total_min": 32.02166666666667,
+   "params": 129538,
+   "speed_median": 1092.0,
+   "speed_unit": "bags/s",
+   "gpu_peak_gb": 2.76,
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "Supervised GRU": {
+   "run": "20261201-162513_gru_mil",
+   "epochs": 689,
+   "best_epoch": 43,
+   "best": 0.7558645084056079,
+   "min_to_best": 2.03,
+   "total_min": 32.056666666666665,
+   "params": 93058,
+   "speed_median": 2091.0,
+   "speed_unit": "bags/s",
+   "gpu_peak_gb": 4.06,
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "GRU fitted": {
+   "run": "20261201-165725_gru_mil_ae_init",
+   "epochs": 1023,
+   "best_epoch": 390,
+   "best": 0.7056223760878392,
+   "min_to_best": 17.805,
+   "total_min": 47.83833333333334,
+   "params": 93058,
+   "speed_median": 2090.0,
+   "speed_unit": "bags/s",
+   "gpu_peak_gb": 4.06,
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "Supervised Transformer": {
+   "run": "20261201-184735_tf_mil",
+   "epochs": 152,
+   "best_epoch": 11,
+   "best": 0.7519121860831889,
+   "min_to_best": 2.3833333333333333,
+   "total_min": 32.53333333333333,
+   "params": 105026,
+   "speed_median": 431.0,
+   "speed_unit": "bags/s",
+   "gpu_peak_gb": 2.81,
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "Transformer fitted": {
+   "run": "20261202-162647_tf_mil_ae_init",
+   "epochs": 147,
+   "best_epoch": 16,
+   "best": 0.7565592805989655,
+   "min_to_best": 3.795,
+   "total_min": 33.79833333333333,
+   "params": 105026,
+   "speed_median": 396.0,
+   "speed_unit": "bags/s",
+   "gpu_peak_gb": 2.81,
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "Transformer fitted, context channels": {
+   "run": "20261206-203901_tf_mil_ctx_ae_init",
+   "epochs": 173,
+   "best_epoch": 13,
+   "best": 0.7331583265058104,
+   "min_to_best": 2.4633333333333334,
+   "total_min": 32.525,
+   "params": 105538,
+   "speed_median": 494.0,
+   "speed_unit": "bags/s",
+   "gpu_peak_gb": 3.68,
+   "gpu": "Tesla V100-SXM2-32GB"
+  }
+ },
+ "runs_raw": {
+  "dil_1_32": {
+   "run": "20261123-003102_dil_1_32",
+   "epochs": 41,
+   "best_epoch": 41,
+   "best": 1.2677206246650692,
+   "min_to_best": 4.01,
+   "total_min": 4.01,
+   "params": 251417,
+   "speed_median": 16128.0,
+   "speed_unit": "windows/s",
+   "gpu_peak_gb": 1.8,
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "width32": {
+   "run": "20261123-003513_width32",
+   "epochs": 99,
+   "best_epoch": 97,
+   "best": 0.8715960910405355,
+   "min_to_best": 3.9466666666666668,
+   "total_min": 4.028333333333333,
+   "params": 51865,
+   "speed_median": 38972.0,
+   "speed_unit": "windows/s",
+   "gpu_peak_gb": 1.53,
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "base": {
+   "run": "20261123-003922_base",
+   "epochs": 53,
+   "best_epoch": 53,
+   "best": 0.9172434429378874,
+   "min_to_best": 4.075,
+   "total_min": 4.075,
+   "params": 202009,
+   "speed_median": 20641.0,
+   "speed_unit": "windows/s",
+   "gpu_peak_gb": 1.71,
+   "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "latent32": {
+   "run": "20261123-004334_latent32",
+   "epochs": 53,
+   "best_epoch": 51,
+   "best": 0.9222701868535201,
+   "min_to_best": 3.915,
+   "total_min": 4.076666666666666,
+   "params": 204073,
+   "speed_median": 20236.0,
+   "speed_unit": "windows/s",
+   "gpu_peak_gb": 1.71,
+   "gpu": "NVIDIA GeForce RTX 3080"
+  }
+ }
+}
