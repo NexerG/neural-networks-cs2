@@ -11,7 +11,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 import yaml
 from matplotlib.colors import LinearSegmentedColormap, LogNorm
-from matplotlib.patches import FancyBboxPatch
+from matplotlib.patches import FancyBboxPatch, Rectangle
 from matplotlib.ticker import FuncFormatter, NullFormatter
 
 from eval.cs2cd_check import load_shards
@@ -26,6 +26,7 @@ W = 6.3
 # palette
 TEXT, TEXT2, GRID, EDGE, FILL = "#191919", "#666666", "#e6e6e6", "#bdbdbd", "#f5f5f5"
 BLUE, ORANGE, AQUA, GRAY = "#257de0", "#f47230", "#00b894", "#9c9c9c"
+RED, PURPLE = "#d62828", "#7b2cbf"
 FAMILY_COLOR = {"CNN": BLUE, "GRU": ORANGE, "Transformer": AQUA}
 RAMP = LinearSegmentedColormap.from_list("blue", ["#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"])
 
@@ -522,11 +523,29 @@ def paired_bars(cc: dict, labels: list[str], rules: list[tuple[str, str, str]], 
                 ax.text(v + top * 0.015, yi, str(v), va="center", fontsize=6.8)
         ax.set_title(f"{title} (of {total})")
         ax.grid(axis="y", visible=False)
-    axes[0].set_yticks(y, labels)
+    caught, accused = (np.array([cc[l]["5%"][key] for l in labels]) for key in ("caught", "accused"))
+    axes[0].set_yticks(y, [f"{l}  #{1 + (caught > c).sum()}" for l, c in zip(labels, caught)])
     axes[0].invert_yaxis()
-    fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", ncol=n, bbox_to_anchor=(0.55, 0.985),
-               handlelength=1)
+    handles, names = axes[0].get_legend_handles_labels()
+    for rows, color, lab in ((y[caught == caught.max()], RED, "most cheaters caught, 5% line"),
+                             (y[accused == accused.min()], PURPLE, "fewest legit accused, 5% line")):
+        box_rows(fig, axes, rows, color)
+        handles.append(Rectangle((0, 0), 1, 1, fill=False, ec=color, lw=1.3))
+        names.append(lab)
+    fig.legend(handles, names, loc="upper center", ncol=n + 2, bbox_to_anchor=(0.42, 0.985), handlelength=1,
+               columnspacing=1.2, fontsize=7.5)
     save(fig, name)
+
+
+# Outlines whole model rows, name included, across both panels.
+def box_rows(fig: plt.Figure, axes, rows, color: str) -> None:
+    fig.canvas.draw()
+    to_fig = fig.transFigure.inverted().transform
+    left = min(to_fig(t.get_window_extent())[0, 0] for t in axes[0].get_yticklabels()) - 0.008
+    right = axes[1].get_position().x1 + 0.006
+    for r in rows:
+        low, high = (to_fig(axes[0].transData.transform((0, v)))[1] for v in (r + 0.44, r - 0.44))
+        fig.add_artist(Rectangle((left, low), right - left, high - low, fill=False, ec=color, lw=1.3))
 
 
 def fig_headline(cc: dict) -> None:
@@ -574,8 +593,9 @@ def test_metrics() -> dict:
 def fig_pr_auc(tm: dict) -> None:
     labels = [s[0] for s in SCORED]
     y = np.array(row_positions(labels, [s[3] for s in SCORED]))
-    fig, axes = plt.subplots(1, 2, figsize=(W, 4.3), sharey=True, gridspec_kw={"wspace": 0.08})
-    for ax, g, title in ((axes[0], "reviewed", "Hand-checked test matches"), (axes[1], "all", "All test matches")):
+    for g, title, name in (("reviewed", "Hand-checked test matches", "pr_auc_checked"),
+                           ("all", "All test matches", "pr_auc_all")):
+        fig, ax = plt.subplots(figsize=(W, 3.2))
         v = np.array([tm[l][g]["pr_auc"] for l in labels])
         ci = np.array([tm[l][g]["ci95"]["pr_auc"] for l in labels])
         ax.errorbar(v, y, xerr=[v - ci[:, 0], ci[:, 1] - v], fmt="o", ms=4.5, color=BLUE, ecolor=BLUE,
@@ -587,9 +607,9 @@ def fig_pr_auc(tm: dict) -> None:
         ax.set_title(title)
         ax.set_xlabel("PR-AUC with 95% interval")
         ax.grid(axis="y", visible=False)
-    axes[0].set_yticks(y, labels)
-    axes[0].set_ylim(y[-1] + 1.6, -0.6)
-    save(fig, "pr_auc")
+        ax.set_yticks(y, labels)
+        ax.set_ylim(y[-1] + 1.6, -0.6)
+        save(fig, name)
 
 
 def terciles() -> dict:
@@ -606,14 +626,19 @@ def terciles() -> dict:
 
 def fig_terciles(tc: dict) -> None:
     bands = list(tc)
-    fig, axes = plt.subplots(1, 2, figsize=(W, 2.3), gridspec_kw={"wspace": 0.3, "width_ratios": [0.8, 1.2]})
+    fig, axes = plt.subplots(1, 2, figsize=(W, 2.6), gridspec_kw={"wspace": 0.3, "width_ratios": [1, 1.2]})
     share = [tc[b]["n_cheaters"] / tc[b]["n_bags"] for b in bands]
+    ticks = ["{} third\n{:,}–{:,}".format(third, *map(int, b.split("-")))
+             for third, b in zip(("lowest", "middle", "highest"), bands)]
     ax = axes[0]
-    ax.bar(range(3), share, width=0.55, color=BLUE)
+    ax.bar(range(3), [100 * s for s in share], width=0.55, color=BLUE)
     for i, b in enumerate(bands):
-        ax.text(i, share[i] + 0.01, f"{tc[b]['n_cheaters']} of {tc[b]['n_bags']}", ha="center", fontsize=7)
-    ax.set_xticks(range(3), [b.replace("-", "–") for b in bands])
-    ax.set_xlabel("match CS Rating")
+        ax.text(i, 100 * share[i] + 0.8, f"{share[i]:.1%}\n{tc[b]['n_cheaters']} of {tc[b]['n_bags']}", ha="center",
+                fontsize=7)
+    ax.set_xticks(range(3), ticks)
+    ax.set_xlabel("matches by CS Rating")
+    ax.set_ylabel("cheaters, % of player-matches")
+    ax.set_ylim(0, 45)
     ax.set_title("Share of cheaters")
     ax.grid(axis="x", visible=False)
     ax = axes[1]
@@ -625,10 +650,11 @@ def fig_terciles(tc: dict) -> None:
     for i in range(3):
         ax.plot([i - 0.32, i + 0.32], [share[i]] * 2, color=TEXT, lw=0.9)
     ax.text(2.36, share[2], "random\nguessing", fontsize=6.5, color=TEXT2, va="center")
-    ax.set_xticks(range(3), [b.replace("-", "–") for b in bands])
-    ax.set_xlabel("match CS Rating")
+    ax.set_xticks(range(3), ticks)
+    ax.set_xlabel("matches by CS Rating")
+    ax.set_ylabel("PR-AUC")
     ax.set_ylim(0, 1)
-    ax.set_title("PR-AUC within the band")
+    ax.set_title("PR-AUC within each third")
     ax.grid(axis="x", visible=False)
     ax.legend(loc="upper left", fontsize=7, handletextpad=0.2)
     save(fig, "terciles")
