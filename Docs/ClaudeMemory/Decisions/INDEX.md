@@ -11,6 +11,8 @@
 | [cnn-mil-ae-init.md](cnn-mil-ae-init.md) | supervised CNN started from the `dil_1_32` autoencoder's encoder: weight copy, CSDS norm stats, 30-min early stop, results |
 | [p3-baselines.md](p3-baselines.md) | P3 part 2: default-setting scikit-learn baselines and IsolationForest on 18 bag aggregates; part 1 / part 2 boundary |
 | [p3-eda.md](p3-eda.md) | P3 part 3: EDA on train-only bag features, no models, what was left out, findings, weapon check (firing gap = weapon choice); course part 4 scope |
+| [p3-networks.md](p3-networks.md) | P3 part 4: our networks from saved runs, no new training, choice by val PR-AUC, rescoring checks, raw-match pipeline |
+| [p3-package.md](p3-package.md) | P3 part 5: shared folder, what is copied and tracked, data included, licences, limits |
 | [cs2cd-extraction.md](cs2cd-extraction.md) | CS2CD labelled check: not CSDS, label semantics, pitch/reset conventions, Premier-only rank, player-match metrics |
 | [csgo-32hz-check.md](csgo-32hz-check.md) | CS:GO labelled check: 32 Hz 8-channel format, pitch flip, xhair approximation, player-level metrics |
 | [raw-input-autoencoders.md](raw-input-autoencoders.md) | 4-min autoencoders on unscaled game values: aim channels unlearned, weak detection |

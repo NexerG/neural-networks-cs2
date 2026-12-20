@@ -32,6 +32,12 @@
 !/runs/*/cs2cd_check.jsonl
 /runs/slurm-*.out
 
+# P3 part 5 package: copies of tracked files and data
+/reports/p3/p3_part5/*
+!/reports/p3/p3_part5/README.md
+!/reports/p3/p3_part5/main.py
+!/reports/p3/p3_part5/requirements.txt
+
 # never committed
 __pycache__/
 *.pt
