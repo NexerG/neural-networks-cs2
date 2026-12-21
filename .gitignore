@@ -38,6 +38,10 @@
 !/reports/p3/p3_part5/main.py
 !/reports/p3/p3_part5/requirements.txt
 
+# P3 part 6: the reviewed project and its zip
+/reports/p3/Part6/vu-data-analysis-main/
+/reports/p3/Part6/vu-data-analysis-main.zip
+
 # never committed
 __pycache__/
 *.pt
